@@ -1454,6 +1454,7 @@ async function battleCheck(browser) {
   // ダンジョンの一人称視点: 層ごとの色・奥に見える敵・なめらかさ
   const V = await page.evaluate(async () => {
     const fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    DPAL.forEach(P => { if (P) DVL[P.d] = 2; }); window.DGVIEW = {}; // 通路の絵を読まず、コードで描く通路(dcave)で測る
     S.dg = null; openDungeon(); dstop();
     const avg = () => { const c = document.getElementById('dcv'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let r = 0, g = 0, b = 0;
       for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } const n = d.length / 4; return [r / n, g / n, b / n].map(Math.round); };
@@ -1779,6 +1780,7 @@ async function battleCheck(browser) {
   add('バトル中にオートを切り替えても壊れない', AT.sw.ok, `ON→${AT.sw.t1}ターン目で OFF→待っても${AT.sw.t2}ターン(こうげき${AT.sw.en ? '押せる' : '押せない'})→ON→${AT.sw.t3}ターン`);
   // 分かれ道
   const FK = await page.evaluate(async () => {
+    DPAL.forEach(P => { if (P) DVL[P.d] = 2; }); window.DGVIEW = {}; // 通路の絵を読まず、コードで描く通路(dcave)で測る
     const w = ms => new Promise(r => setTimeout(r, ms)), until = async (f, n = 300) => { for (let i = 0; i < n && !f(); i++) await w(40); return f(); },
       $ = id => document.getElementById(id), oA = window.DAUTO, oR = Math.random, r = { bad: [] };
     if (DAU) dauto(); S.dg = null; openDungeon(); dstop(); clearInterval(DG.iv);
@@ -2203,6 +2205,27 @@ async function dgCheck(browser) {
     await p2.screenshot({ path: path.join(OUT, `dungeon-walk-${size.w}.png`) });
     await c2.close();
     add('ダンジョン: 止まっているとき(イベント・歩数切れ)は揺れない', BB.walk > 0 && BB.stop == 0 && BB.nost == 0, `揺れの最大(画面のドット) 歩いている間 ${BB.walk}・止まったとき ${BB.stop}・歩数切れ ${BB.nost}`);
+  }
+  // 通路の絵(dgview_エリア.js): 入ったエリアのファイルだけ読み込み、歩くと拡大しても画面の下に黒い帯が出ない。2本の分かれ道では使わない入口が暗い
+  {
+    const { ctx: c3, page: p3 } = await newPage(browser, size, { reduce: false });
+    await p3.evaluate(k => __T.setup(k, 12), k);
+    const GV = await p3.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), fr = () => new Promise(r => requestAnimationFrame(r)), c = document.getElementById('dcv');
+      DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); DG.evs = [{ at: 200, k: 'box', done: 0 }];
+      for (let i = 0; i < 300 && !c.classList.contains('im'); i++) await w(20);
+      const r = { im: c.classList.contains('im'), sc: [...document.scripts].map(e => e.getAttribute('src') || '').filter(x => /dgview_/.test(x)), band: 0 };
+      const x = c.getContext('2d'), dark = () => { const d = x.getImageData(0, c.height - 2, c.width, 1).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 6) n++; return n / (d.length / 4); };
+      for (let i = 0; i < 90; i++) { await fr(); r.band = Math.max(r.band, dark()); }
+      await w(2400); dstop(); await w(300);
+      const mid = () => { const G = DGVIEW.water, K = DVFK.water[1], L = dvLay(G, 0, c.width, c.height), s = Math.max(c.width / G.fi.naturalWidth, c.height / G.fi.naturalHeight) * 1.04, X0 = (c.width - G.fi.naturalWidth * s) / 2, Y0 = (c.height - G.fi.naturalHeight * s) / 2;
+        const d = x.getImageData(Math.round(X0 + K[0] * G.fi.naturalWidth * s) - 4, Math.round(Y0 + K[1] * G.fi.naturalHeight * s) - 4, 8, 8).data; let t = 0; for (let i = 0; i < d.length; i += 4) t += d[i] + d[i + 1] + d[i + 2]; return t / 64; };
+      DG.fkCur = { k: 'frk', p: ['l', 'm', 'r'] }; DG.evs = [{ at: DG.pg, k: 'frk', p: ['l', 'm', 'r'], done: 0 }]; await fr(); await fr(); r.m3 = mid();
+      DG.fkCur.p = DG.evs[0].p = ['l', 'r']; await fr(); await fr(); r.m2 = mid(); DG.fkCur = null; return r;
+    });
+    await c3.close();
+    add('ダンジョン: 通路は水の洞窟の絵(そのファイルだけ読み込む・下に黒い帯なし・2本の分かれ道は使わない入口が暗い)', GV.im && GV.sc.join() == 'dgview_water.js' && GV.band == 0 && GV.m2 < GV.m3 * .5,
+      `絵 ${GV.im ? 'あり' : 'なし'}・読み込んだファイル ${GV.sc.join(',') || 'なし'}・下のはしの黒 ${Math.round(GV.band * 100)}%・まん中の入口の明るさ 3本 ${Math.round(GV.m3)} → 2本 ${Math.round(GV.m2)}`);
   }
   add('ダンジョン(冒険)のエラー', !errors.length, errors.length ? errors.slice(0, 3).join(' / ') : 'エラーなし');
   await ctx.close();

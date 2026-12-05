@@ -919,6 +919,7 @@ html[data-ty=rob] :is(.pet,.tpet,.dpet,#psp) svg{filter:grayscale(.75) brightnes
 /* 使わないときの選択パネル・枠は完全に消す */
 .dch[hidden],.dgn[hidden],.aut[hidden]{display:none!important}
 .dob{position:absolute;inset:0;z-index:1;pointer-events:none}
+.dcv.im{image-rendering:auto}
 .dcv.fd{animation:dfd .8s}
 @keyframes dfd{40%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.dcv.fd{animation:none}}
@@ -3861,21 +3862,47 @@ const dpx=k=>{const s=DPS[k]||(DPS[k]=dpxSheet(k));return`<i class="dpx${s.n>1?'
 dpxFx=k=>`<span class="dpw">${dpx(k)}${dpx('fx')}</span>`;
 // たき火の奥の扉の色(守護者の登場エフェクトごと): [扉の暗い色, 明るい色, 枠の色]
 const DDOOR={water:['#123c8a','#3f8cff','#9fd8ff'],wind:['#0f5a2e','#3fbf6a','#b0f0c0'],fire:['#6a1008','#d0301a','#ffb070'],earth:['#3e2412','#8a5a2e','#d0a060'],thunder:['#8a6a00','#e8c418','#fff6a0'],light:['#b8ac80','#fff8e0','#e8c860'],dark:['#2a0e50','#7a3ad0','#d0a0ff'],star:['#0a1238','#1e2e78','#c8d4ff'],ring:['#5a0a0a','#c02020','#e0e4ec'],king:['#5a1010','#9a2020','#d8a83a']};
+// ダンジョンの一人称の通路の絵(dgview_エリア.js。600x800。DGVIEW[エリア]={br,vy,fe,f:1〜5階,fork})。入ったエリアのファイルだけを1回読み込む。読み込み中・失敗のときは dcave で描く
+// DVZ: cam が s 進むごとに拡大率 z 倍、w=前の大きさの絵に切りかえる長さ(1周に対する割合)。DVFL=床の基準(画面の高さの割合)
+const DVL={},DVZ={s:2.4,z:1.25,w:.14},DVFL=.86,
+// 分かれ道の絵の入口(左・まっすぐ・右): [横, 縦, 幅, 高さ](絵に対する割合)。2本の分かれ道で使わない入口を暗くする
+DVFK={water:[[.2,.5,.13,.15],[.5,.5,.13,.15],[.81,.5,.13,.15]],wind:[[.12,.5,.15,.2],[.5,.45,.13,.17],[.87,.5,.15,.2]],lava:[[.23,.47,.16,.16],[.5,.4,.13,.13],[.8,.47,.16,.16]],earth:[[.12,.47,.13,.13],[.5,.45,.15,.15],[.88,.47,.13,.13]],
+thunder:[[.11,.56,.11,.2],[.5,.53,.13,.15],[.89,.56,.11,.2]],light:[[.12,.5,.15,.2],[.5,.46,.13,.2],[.87,.5,.15,.2]],dark:[[.18,.48,.11,.2],[.5,.5,.13,.15],[.82,.48,.11,.2]],
+star:[[.12,.5,.15,.2],[.5,.5,.11,.17],[.87,.5,.15,.2]],arena:[[.16,.51,.11,.11],[.5,.5,.11,.11],[.84,.51,.11,.11]],king:[[.1,.5,.14,.15],[.5,.47,.13,.19],[.9,.5,.14,.15]]};
+function dvImg(d){const G=window.DGVIEW&&DGVIEW[d];if(G){if(!G.im){const mk=u=>{const i=new Image();i.src=u;return i};G.im=G.f.map(mk);G.fi=mk(G.fork)}return G.im.concat(G.fi).every(i=>i.complete&&i.naturalWidth)?G:null}
+if(!DVL[d]){DVL[d]=1;const e=document.createElement('script');e.src='dgview_'+d+'.js';e.onerror=()=>{DVL[d]=2};document.head.appendChild(e)}return null}
+// 絵の置き方(画面いっぱい・少し大きめで揺れても端が出ない): 消失点は横がまん中・縦が vy。o: fi=何階目 cam fa=分かれ道の絵の濃さ fp=分かれ道の道 ox,oy=揺れ R=画素の倍率
+function dvLay(G,fi,CW,CH){const im=G.im[fi],iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(CW/iw,CH/ih)*1.04,X0=(CW-iw*s)/2,Y0=(CH-ih*s)/2;return{iw,ih,s,X0,Y0,VX:CW/2,VY:Y0+G.vy[fi]*ih*s,FE:Y0+G.fe[fi]*ih*s}}
+function dvDraw(x,G,CW,CH,o){const L=dvLay(G,o.fi,CW,CH),im=G.im[o.fi],u=dfr(o.cam/DVZ.s),
+dr=(m,sc,a)=>{if(a<=0)return;x.globalAlpha=Math.min(1,a);x.drawImage(m,L.VX+(L.X0-L.VX)*sc+o.ox,L.VY+(L.Y0-L.VY)*sc+o.oy,L.iw*L.s*sc,L.ih*L.s*sc)};
+x.fillStyle='#000';x.fillRect(0,0,CW,CH);x.imageSmoothingEnabled=true;
+// 拡大した絵(1〜1.25倍)の上に、終わりぎわだけ前の大きさの絵(0.8〜1倍)を重ねて切りかえる
+const b=u>1-DVZ.w?(u-1+DVZ.w)/DVZ.w:0,bb=b*b*(3-2*b);dr(im,Math.pow(DVZ.z,u),1);dr(im,Math.pow(DVZ.z,u-1),bb);
+if(o.fa>0){const fl=G.fi,fw=fl.naturalWidth,fh=fl.naturalHeight,s=Math.max(CW/fw,CH/fh)*1.04,X0=(CW-fw*s)/2+o.ox,Y0=(CH-fh*s)/2+o.oy;x.globalAlpha=Math.min(1,o.fa);x.drawImage(fl,X0,Y0,fw*s,fh*s);
+const K=DVFK[o.d];if(K&&o.fp)['l','m','r'].forEach((k,i)=>{if(o.fp.includes(k))return;const[ex,ey,ew,eh]=K[i],cx=X0+ex*fw*s,cy=Y0+ey*fh*s,rx=ew*fw*s*.75,ry=eh*fh*s*.75;
+x.save();x.translate(cx,cy);x.scale(1,ry/rx);const g=x.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(.6,'rgba(0,0,0,.82)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-rx,-rx,rx*2,rx*2);x.restore()})}
+x.globalAlpha=1;return L}
 let DGV=null;
 function dview(){if(DGV)cancelAnimationFrame(DGV.raf);const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,V=DGV={n:0,pg:-1,tc:0};
 const go=T=>{if(DGV!=V)return;if(!DG||!DG.run){DGV=null;$('od').classList.remove('para');return}V.raf=requestAnimationFrame(go);if($('od').hidden)return;
 const a=$('dsc'),c=$('dcv'),AW=a.clientWidth,AH=a.clientHeight,W=Math.max(96,Math.min(200,Math.round(AW/2))),k=AW/W;if(!k)return;const H=Math.ceil(AH/k);
-if(c.width!=W||c.height!=H){c.width=W;c.height=H}if(c.style.height!=AH+'px')c.style.height=AH+'px';
+// 通路の絵(読み込めていれば。ボス部屋は dcave のまま)。絵のときはキャンバスを画面の画素の大きさにする
+const P=DPAL[dfp().pal],GV=!DG.bs&&!DG.para?dvImg(P.d):null,R=Math.min(2,devicePixelRatio||1),CW=GV?Math.round(AW*R):W,CH=GV?Math.round(AH*R):H;c.classList.toggle('im',!!GV);
+if(c.width!=CW||c.height!=CH){c.width=CW;c.height=CH}if(c.style.height!=AH+'px')c.style.height=AH+'px';
 $('od').classList.toggle('para',!!DG.para);if(DG.para){dparaTick(T/1000,AW,AH);V.n++;return}
 if(DG.pg!=V.pg||DG.sk!=V.sk){V.pg=DG.pg;V.sk=DG.sk;V.tc=T}
 // 0.05秒ごとの進行の間をなめらかにつなぐ。歩いている間は左右(足ごとに交互)と上下に少し揺れ、着地で少し沈んで戻る(足音)
 const bs=!!DG.bs,fw=bs?null:DG.fkCur||DG.evs.find(e=>!e.done&&e.k=='frk'),fk=Math.min(1,(T-V.tc)/50),mv=!DG.pause&&DG.sk<DSN()&&DG.s1>DG.s0,pg=bs?0:mv?dsp(DG.sk+fk):DG.pg,
 ld=(DG.sk-DSN()+fk)*.05,t=T/1000,still=rm||bs||DG.pause,ph=mv?Math.min(1,(DG.sk+fk)/DSN()):0,side=Math.floor(DG.s0||0)%2?1:-1,
 by=still?0:mv?-Math.sin(Math.PI*ph)*W*DBOB.up:DG.s1>DG.s0&&ld>=0&&ld<.2?Math.sin(Math.PI*ld/.2)*W*DBOB.dip:0,bx=still||!mv?0:side*Math.sin(Math.PI*ph)*W*DBOB.x,cy=H*.42+by;V.bx=bx;V.by=by;
-dcave(c.getContext('2d'),W,H,{P:DPAL[dfp().pal],cam:pg*DK,hw:bs?2.2:1,ch:bs?1.7:.7,end:bs?12:fw?fw.at*DK+DEV+1:dLen()*DK+DEV+1.2,st:!bs&&!fw,fork:fw&&fw.p,cy,t,boss:bs,sx:bx});
+const fi=(DG.fl-1)%5,dl=fw?fw.at-pg:9,fa=DG.fkCur?1:Math.max(0,Math.min(1,1-dl/1.5)),GL=GV&&dvDraw(c.getContext('2d'),GV,CW,CH,{fi,cam:pg*DK,fa:fw?fa:0,fp:fw&&(fw.p||['l','m','r']),d:P.d,ox:bx*k*R,oy:by*k*R});
+if(!GV)dcave(c.getContext('2d'),W,H,{P,cam:pg*DK,hw:bs?2.2:1,ch:bs?1.7:.7,end:bs?12:fw?fw.at*DK+DEV+1:dLen()*DK+DEV+1.2,st:!bs&&!fw,fork:fw&&fw.p,cy,t,boss:bs,sx:bx});
 // イベント: 止まる位置(DEV)でちょうど目の前。奥ほど小さく暗い
-const f=W*DF,S0=Math.min(AW*.42,AH*.62,190),put=(el,z,m,dv)=>{const s=S0*DEV/z*(m||1);el.style.left=AW/2+bx*k-s/2+'px';el.style.top=(cy+f*DCH/z)*k-s+'px';el.style.width=el.style.height=s+'px';el.style.fontSize=s*.45+'px';
-if(!dv){el.style.zIndex=1000-Math.round(z*10);el.style.filter=z>DEV+.05?`brightness(${Math.min(1,Math.exp(-(z-DEV)*.09)+.05).toFixed(2)})`:''}};
+// 絵のとき: 床の高さ=画面の高さ×DVFL−消失点の高さ を基準に、奥(fe の高さ)から出てきて近づくほど大きく・はっきり(br=1 は暗くしない)
+const f=W*DF,S0=Math.min(AW*.42,AH*.62,190),VY=GL?(GL.VY+by*k*R)/R:0,G0=AH*DVFL-VY,ZM=GL?G0*DEV/Math.max(1,GL.FE/R+by*k-VY):0,
+put=(el,z,m,dv)=>{const s=S0*DEV/z*(m||1);el.style.left=AW/2+bx*k-s/2+'px';el.style.top=(GL?VY+G0*DEV/z:(cy+f*DCH/z)*k)-s+'px';el.style.width=el.style.height=s+'px';el.style.fontSize=s*.45+'px';
+if(!dv){el.style.zIndex=1000-Math.round(z*10);if(GL){const q=Math.max(0,Math.min(1,(ZM-z)/Math.max(.3,(ZM-DEV)*.3)));el.style.opacity=q.toFixed(2);el.style.filter=GV.br||z<=DEV+.05?'':`brightness(${(.4+.6*Math.max(0,1-(z-DEV)/Math.max(.1,ZM-DEV))).toFixed(2)})`}
+else{el.style.opacity='';el.style.filter=z>DEV+.05?`brightness(${Math.min(1,Math.exp(-(z-DEV)*.09)+.05).toFixed(2)})`:''}}};
 put($('dev'),DEV,bs?.6:1,1);const ob=$('dob'),keep=new Set();
 // たき火の間はボスを見せない: 守護者の階層は属性の色の大きな扉(50階層は王の間の扉)、普通のボスは広間の奥の小さな黒い影
 if(bs&&DG.fw){const be=dbe(),A=be.ga&&gA(be.ga),c=A?'ddr':'dbsh';let b=ob.querySelector('.'+c);if(!b){b=document.createElement('div');b.className=c;if(A){const D=A.door?DDOOR.king:DDOOR[A.fx]||DDOOR.king;b.style.cssText=`--d0:${D[0]};--d1:${D[1]};--df:${D[2]}`;b.innerHTML='<i class="dd'+(A.fx=='star'?' st':'')+'"><i></i><i></i></i>'}else b.innerHTML=esv(be,2);ob.appendChild(b)}if(A)put(b,5.5,4,1);else put(b,8,2.6);keep.add(b)}
