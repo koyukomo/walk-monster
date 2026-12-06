@@ -2258,6 +2258,20 @@ async function dgCheck(browser) {
     await c5.close();
     add('ダンジョン: 守護者の登場は 扉が開く→影→姿を現す(鳴き声)→名前 の順', GI.seen == 'cv>sh>rv>cut' && GI.roar == 'roar:170' && GI.door && !GI.gdoor, `順番 ${GI.seen || 'なし'}・鳴き声 ${GI.roar || 'なし'}・扉の音 ${GI.door ? 'あり' : 'なし'}`);
   }
+  // テストメニュー「守護者戦を試す」: 10体のボタン → 選んだ階層(第35階層)のたき火の選択から始まる(HP・MP 満タン)
+  {
+    const { ctx: c6, page: p6 } = await newPage(browser, size, { reduce: true });
+    await p6.evaluate(k => __T.setup(k, 12), k);
+    const GT = await p6.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)); window.DAUTO = null; tab = 'ts'; render(); $('tsga').click(); await w(100);
+      const bs = [...document.querySelectorAll('#gaq [data-f]')].map(b => b.textContent); document.querySelector('#gaq [data-f="35"]').click();
+      for (let i = 0; i < 200 && $('dch').hidden; i++) await w(25);
+      return { bs, fl: DG.fl, bs2: DG.bs, fw: DG.fw, ch: $('dch').hidden ? '' : $('dch').innerText, full: DG.hp == DG.mx && DG.mp == DG.mmx, ga: dbe().ga, q: !!$('gaq') };
+    });
+    await c6.close();
+    add('テストメニュー: 守護者戦を試す(10体から選ぶ → その階層のたき火から)', GT.bs.length == 10 && GT.bs[0] == '第5階層 ミズチ' && GT.fl == 35 && GT.bs2 && GT.fw && /ボスに挑む/.test(GT.ch) && /ここで帰る/.test(GT.ch) && GT.full && GT.ga == 'noxbane' && !GT.q,
+      `ボタン ${GT.bs.length}個(${GT.bs[0]})・第${GT.fl}階層・たき火 ${GT.fw ? 'あり' : 'なし'}・選択 ${GT.ch.replace(/\s+/g, ' ').slice(0, 30)}・HP/MP ${GT.full ? '満タン' : 'NG'}`);
+  }
   add('ダンジョン(冒険)のエラー', !errors.length, errors.length ? errors.slice(0, 3).join(' / ') : 'エラーなし');
   await ctx.close();
 }
