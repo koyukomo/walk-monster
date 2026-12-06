@@ -848,9 +848,13 @@ html[data-ty=rob] :is(.pet,.tpet,.dpet,#psp) svg{filter:grayscale(.75) brightnes
 .gst{width:40px;height:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(30deg);box-shadow:0 0 6px #cfe0ff;animation:gst .8s ease-in infinite both}@keyframes gst{0%{translate:-60px -40px;opacity:0}20%{opacity:1}100%{translate:80px 60px;opacity:0}}
 .grg{left:50%;top:44%;width:70%;aspect-ratio:1;border-radius:50%;border:8px solid #ff6a2a;box-shadow:0 0 20px #ff3a1a,inset 0 0 20px #ffb030;transform:translate(-50%,-50%);animation:grg 1.6s ease-out both}@keyframes grg{0%{transform:translate(-50%,-50%) scale(0) rotate(0)}40%{transform:translate(-50%,-50%) scale(1.05) rotate(180deg)}100%{transform:translate(-50%,-50%) scale(1) rotate(360deg);opacity:.5}}
 .gkg{left:50%;top:44%;width:180%;aspect-ratio:1;background:repeating-conic-gradient(rgba(255,215,80,.55) 0 8deg,transparent 8deg 22deg);border-radius:50%;transform:translate(-50%,-50%);animation:gkg 6s linear infinite,gfo 2.2s both}@keyframes gkg{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.gdoor{position:absolute;inset:0;display:flex;background:#000}.gdoor i{flex:1;background:linear-gradient(90deg,#5a1010,#9a2020 40%,#5a1010),#7a1a1a;border:6px solid #d8a83a;box-shadow:inset 0 0 0 4px #7a5010;animation:gdl 1.2s cubic-bezier(.6,0,.4,1) .35s both}.gdoor i+i{animation-name:gdr}
-@keyframes gdl{to{transform:translateX(-100%)}}@keyframes gdr{to{transform:translateX(100%)}}
-.gdoor::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:0;background:radial-gradient(closest-side,#fff7c0,transparent);transform:translateX(-50%);animation:gdlt 1.2s .35s both}@keyframes gdlt{to{width:100%}}
+/* 守護者の登場(gIntro): 扉に近づく絵(キャンバス)→ まっくら → 影 → 姿を現す(白く光る・のけぞって飛びかかる・光の輪・強いゆれ) */
+.gcv{position:absolute;z-index:1}.gov.dk{background:#000}.gov.dk .gcut{animation-delay:.05s}
+.gimg.gsh{filter:brightness(0) drop-shadow(0 0 2px var(--gc)) drop-shadow(0 0 8px var(--gc));animation:gsha var(--gsh,1.2s) ease-out both}@keyframes gsha{from{opacity:0;transform:translate(-50%,-50%) scale(.45)}30%{opacity:1}to{transform:translate(-50%,-50%) scale(.72)}}
+.gov.grv .gimg{animation:grv 1.3s ease-out both}@keyframes grv{0%{transform:translate(-50%,-50%) scale(.72);filter:brightness(0) drop-shadow(0 0 8px var(--gc))}12%{filter:brightness(8) drop-shadow(0 0 30px #fff)}24%{transform:translate(-50%,-45%) scale(.66) rotate(-5deg);filter:brightness(3) drop-shadow(0 0 24px var(--gc))}46%{transform:translate(-50%,-53%) scale(1.35) rotate(2deg);filter:brightness(1.3) drop-shadow(0 0 22px var(--gc))}70%{transform:translate(-50%,-50%) scale(.95)}100%{transform:translate(-50%,-50%) scale(1);filter:drop-shadow(0 0 14px var(--gc))}}
+.gflash{position:absolute;inset:0;z-index:4;background:#fff;pointer-events:none;animation:gfla .5s ease-out both}@keyframes gfla{from{opacity:.95}to{opacity:0}}
+.gring{position:absolute;left:50%;top:44%;z-index:2;width:30%;aspect-ratio:1;border-radius:50%;border:6px solid var(--gc);box-shadow:0 0 24px var(--gc),inset 0 0 18px var(--gc);pointer-events:none;animation:gring .9s cubic-bezier(.2,.8,.3,1) .45s both}@keyframes gring{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}100%{transform:translate(-50%,-50%) scale(4.5);opacity:0}}
+.box.gshk2{animation:gshk2 .07s linear .45s 10}@keyframes gshk2{25%{transform:translate(-9px,6px)}50%{transform:translate(8px,-7px)}75%{transform:translate(-6px,-8px)}}
 .ggem{position:absolute;left:50%;top:42%;z-index:6;width:48px;height:48px;margin:-24px 0 0 -24px;filter:drop-shadow(0 0 10px var(--gc)) drop-shadow(0 0 22px #fff);animation:ggem 1.4s ease-out both}.ggem img,.ggem canvas,.ggem i{width:100%;height:100%}
 @keyframes ggem{0%{transform:scale(.3);opacity:0}30%{opacity:1}100%{transform:translateY(-70px) scale(1.6)}}
 #ar.ghk #esp img{animation:ghk .7s ease-in-out infinite alternate}@keyframes ghk{from{filter:drop-shadow(0 0 4px var(--gc))}to{filter:drop-shadow(0 0 18px var(--gc)) drop-shadow(0 0 6px #fff) brightness(1.15)}}
@@ -1622,7 +1626,7 @@ if(n=='evo'){tone(180,t,1.4,'sawtooth',.045,2600,d);for(let i=0;i<24;i++)tone(hz
 [84,88,91,96].forEach(m=>tone(hz(m),t+1.4,.9,'square',.07,0,d));[2093,2637,3136,4186].forEach((f,i)=>tone(f,t+1.45+i*.07,.1,'square',.05,0,d))}
 else if(n=='win'){arp([84,88,91,96],t,.06,.07,'square',.08,d);[96,91,88].forEach(m=>tone(hz(m),t+.3,.6,'square',.07,0,d));[3136,4186].forEach((f,i)=>tone(f,t+.34+i*.07,.08,'square',.04,0,d))}
 else if(n=='jp'){tone(220,t,1.0,'sawtooth',.05,3000,d);arp([72,76,79,84,88,91,96,100],t,.07,.08,'square',.07,d);[84,88,91,96,100].forEach(m=>tone(hz(m),t+.7,1.0,'square',.06,0,d));[0,.2,.4].forEach(o=>noise(t+o,.08,.07,6000,d))}}
-function sfx(n){if(!ctx||!on)return;const t=ctx.currentTime,d=sg;
+function sfx(n,o){if(!ctx||!on)return;const t=ctx.currentTime,d=sg;
 switch(n){
 case'ui':tone(1568,t,.03,'square',.06,0,d);tone(2093,t+.035,.04,'square',.06,0,d);break;
 case'tap':tone(1760+Math.random()*440,t,.035,'square',.08,0,d);break;case'step':tone(300+Math.random()*80,t,.03,'triangle',.06,0,d);break;
@@ -1654,6 +1658,11 @@ case'fork':tone(hz(57),t,.6,'triangle',.07,0,d);tone(hz(52),t+.28,1,'triangle',.
 case'stair':[0,.3,.6].forEach(o=>step1(t+o));arp([57,60,64,69],t+.95,.09,.16,'triangle',.08,d);tone(hz(72),t+1.31,.7,'triangle',.08,0,d);tone(hz(76),t+1.31,.7,'sine',.04,0,d);break;
 // 魔王の登場: 低い衝撃音
 case'rumble':noiseLP(t,1.6,.35,180,d);tone(42,t,1.6,'sawtooth',.1,30,d);tone(60,t+.3,1.2,'sine',.25,32,d);break;
+// 重い扉のきしみ: 低いギギギ(少しずつ高さの変わる短い音の連なり)と、こすれる音、最後にゴトン
+case'door':for(let i=0;i<16;i++){const f=68+Math.sin(i*.9)*14+i*1.5;tone(f,t+i*.075,.1,'sawtooth',.07,f*.85,d)}noiseLP(t,1.3,.12,320,d);tone(48,t+1.25,.5,'sine',.3,30,d);noiseLP(t+1.25,.3,.2,200,d);break;
+// 守護者の鳴き声: o=GROAR の値(f=高さ d=長さ w=波の形 n=ざらつき)。立ち上がって伸び、下がって消える
+case'roar':{const r=o||{f:150,d:1.2,w:'sawtooth',n:.25},f=r.f,u=r.d;tone(f*.75,t,.14,r.w,.12,f,d);tone(f,t+.14,u-.14,r.w,.14,f*.55,d);tone(f*1.5,t+.1,u*.8,r.w,.05,f*.85,d);tone(f*2.02,t+.14,u*.6,'triangle',.04,f*1.1,d);
+for(let i=0;i<6;i++)tone(f*(i%2?1.06:.96),t+.2+i*u/8,u/8,'sine',.05,0,d);noiseLP(t,u,r.n,Math.min(6000,f*5),d)}break;
 case'boom':tone(90,t,1.4,'sine',.4,28,d);tone(55,t,1.1,'sawtooth',.12,30,d);noiseLP(t,.9,.3,400,d);break}}
 // 足音「ザッ」: 短いノイズをローパスで丸く。左右の足で音程と音量を少し変える
 function step1(t){ft^=1;noiseLP(t,.09,ft?.2:.15,ft?1100:800,sg);tone(ft?130:110,t,.06,'sine',.06,60,sg)}
@@ -2966,7 +2975,7 @@ function dgBossLook(n){const{a,gs}=dlB(n),i=(n-1)%DFL.area,g=gs[i],A=dlAt(n);let
 function dgBoss(n){const r=dgst(n),A=GUA[n],b=dlSet(BOSS,A?null:dgBossLook(n),r.b);
 if(A&&window.GUARDART&&GUARDART[A.k]){const g=Object.assign(b,{n:A.t+' '+GUARDART[A.k].n,ty:'mao',h:'第'+n+'階層の守護者',au:r.au?2:1,ga:A.k,gg:r.b,at:A.at});delete g.sp;return g}
 return Object.assign(b,{n:'👑 '+b.n,ty:'mao',h:'第'+n+'階層のボス',au:r.au?2:n%5==0?1:0})}
-// 守護者: 5の倍数の階層の強ボス。k=絵(guardart.js) t=称号 at=属性(星・闘志・王者はなし=等倍) c=色 fx=登場のエフェクト l=セリフ(登場・本気・倒されたとき) door=王の間の扉 sp=守護者の必殺技 p=そのダメージ(最大HPの割合。ないときは GFX.spp)
+// 守護者: 5の倍数の階層の強ボス。k=絵(guardart.js) t=称号 at=属性(星・闘志・王者はなし=等倍) c=色 fx=登場のエフェクト l=セリフ(登場・本気・倒されたとき) door=王の間の扉(絵がないときの扉の色) sp=守護者の必殺技 p=そのダメージ(最大HPの割合。ないときは GFX.spp)
 const GUA={
 5:{k:'mizuchi',t:'水の守護者',at:'water',sp:'天水竜神波',c:'#3fb8ff',fx:'water',l:['…この先へは進ませぬ。水の試練を受けよ','まだ…終わらぬ!','見事だ…その力、先へ持っていけ']},
 10:{k:'tenkuuga',t:'風の守護者',at:'wind',sp:'烈風天狗嵐',c:'#5fe08a',fx:'wind',l:['おっと、ここは空の通り道だぜ。ついてこれるか?','へぇ、やるじゃん。なら本気で飛ばすぜ!','ちぇっ…負けたよ。風はお前の味方だ']},
@@ -2980,7 +2989,13 @@ const GUA={
 50:{k:'haouryuu',t:'王者',at:null,sp:'覇王天竜撃',p:.6,c:'#ffd23a',fx:'king',door:1,l:['よくぞ来た…ここが、すべての終わりだ','…歴代の心か。面白い、すべて受け止めてやろう!','…見事。おまえたちこそ、真の王者だ']}};
 // 演出の時間(ミリ秒)。auto=オートONのときの倍率、ch=1文字の間隔、hold=セリフを出しきってからの待ち、hk=本気モードの攻撃の上がり幅、sz=守護者の絵の大きさ(ボス部屋)
 // sp=守護者の必殺技の名前を出す時間、fm=封魔の波動の名前を出す時間、spp=守護者の必殺技のダメージ(受ける側の最大HPの割合。GUA の p があればそちら)
-const GFX={pre:1500,door:1600,cut:2000,ch:45,hold:1500,float:1600,auto:.5,hk:.15,sz:210,sp:1500,spp:.55,fm:1100},
+// 登場: ap=扉に近づく dop=扉が開く ent=中へ進む sh=影 rv=姿を現す(のけぞって飛びかかる) gz=近づいたときの拡大
+const GFX={ap:1200,dop:1600,ent:1000,sh:1200,rv:1400,gz:1.5,cut:2000,ch:45,hold:1500,float:1600,auto:.5,hk:.15,sz:210,sp:1500,spp:.55,fm:1100},
+// 扉の板の範囲(gr の絵に対する割合 [左,上,右,下,形])。形 a=丸いアーチ p=とがったアーチ r=四角
+GDR={water:[.400,.346,.608,.600,'a'],wind:[.450,.419,.550,.537,'a'],lava:[.383,.306,.617,.522,'a'],earth:[.403,.506,.638,.760,'a'],thunder:[.400,.472,.600,.619,'r'],light:[.387,.309,.613,.556,'a'],dark:[.413,.412,.587,.619,'p'],star:[.383,.338,.620,.581,'a'],arena:[.408,.412,.600,.588,'a'],king:[.350,.356,.650,.613,'r']},
+// 守護者の鳴き声(効果音 roar): f=音の高さ(Hz) d=長さ(秒) w=波の形 n=ざらつき(ノイズの量)
+GROAR={mizuchi:{f:170,d:1.3,w:'sawtooth',n:.2},tenkuuga:{f:560,d:.9,w:'square',n:.12},enjaou:{f:190,d:1.2,w:'sawtooth',n:.35},daidara:{f:58,d:1.6,w:'sawtooth',n:.4},narukamirin:{f:460,d:.9,w:'square',n:.2},
+seraphion:{f:700,d:1.4,w:'triangle',n:.08},noxbane:{f:115,d:1.3,w:'sawtooth',n:.25},hoshiwatari:{f:320,d:1.2,w:'triangle',n:.1},toukiou:{f:135,d:1.1,w:'square',n:.35},haouryuu:{f:52,d:1.8,w:'sawtooth',n:.45}},
 gA=k=>Object.values(GUA).find(x=>x.k==k),gT=ms=>ms*(DAU||BT&&BT.auto?GFX.auto:1);
 function gOv(){let o=$('gov');if(!o){o=document.createElement('div');o.id='gov';$('ov').querySelector('.box').appendChild(o)}o.hidden=false;return o}
 // 待つ(タップで飛ばす)
@@ -3002,11 +3017,28 @@ if(f=='dark')return N(6,i=>`<i class="gdk" style="left:${i*18-10}%;top:${30+(i%3
 if(f=='star')return N(7,i=>`<i class="gst" style="left:${20+i*13}%;top:${-5+(i%4)*10}%;animation-delay:${i*.15}s"></i>`);
 if(f=='ring')return'<i class="grg"></i>';
 return'<i class="gkg"></i>'}
-// 登場: (王の間の扉)→ 揺れ・地鳴り・暗くなって属性の色の光 → エフェクトの中から姿を現し、名前のカットイン → 登場のセリフ
-async function gIntro(be){if(DFX.off)return;const A=gA(be.ga),G=GUARDART[be.ga],o=gOv(),bx=$('ov').querySelector('.box');o.style.setProperty('--gc',A.c);
-if(A.door){o.className='gov door';o.innerHTML='<div class="gdoor"><i></i><i></i></div>';AU.sfx('rumble');await gWait(o,GFX.door)}
-o.className='gov pre';o.innerHTML='<div class="gdim"></div><div class="glit"></div>';bx.classList.add('gshk');AU.sfx('rumble');await gWait(o,GFX.pre);bx.classList.remove('gshk');
-o.className='gov app fx-'+A.fx;o.innerHTML=`<div class="gdim"></div><div class="glit"></div><div class="gfxl">${gFxHTML(A.fx)}</div><img class="gimg" src="${G.u}" alt="${G.n}"><div class="gcut"><small>${A.t}</small><b>${G.n}</b></div>`;AU.sfx('boom');await gWait(o,GFX.cut);
+// 時間 ms のあいだ f(0〜1) を毎フレーム呼ぶ(タップで最後まで飛ばす)
+function gAnim(o,ms,f){return new Promise(res=>{let done=0;const t0=performance.now(),T=gT(ms),fin=()=>{if(done)return;done=1;f(1);o.removeEventListener('pointerdown',fin);res()},
+loop=n=>{if(done)return;const p=Math.min(1,(n-t0)/T);if(p>=1)return fin();f(p);requestAnimationFrame(loop)};o.addEventListener('pointerdown',fin);requestAnimationFrame(loop)})}
+// 登場: 守護者の部屋の絵の扉に近づく → 扉が開く → 中へ進んでまっくら → 影 → 姿を現す(鳴き声・飛びかかる)→ 名前のカットイン → 登場のセリフ
+async function gIntro(be){if(DFX.off)return;const A=gA(be.ga),G=GUARDART[be.ga],o=gOv(),bx=$('ov').querySelector('.box'),P=DPAL[dfp().pal],V=dvImg(P.d),D=GDR[P.d],ez=p=>p<.5?2*p*p:1-Math.pow(2-2*p,2)/2;
+o.style.setProperty('--gc',A.c);o.className='gov';o.innerHTML='';
+if(V&&V.gi&&D){const r=$('dsc').getBoundingClientRect(),b0=bx.getBoundingClientRect(),R=Math.min(2,devicePixelRatio||1),c=document.createElement('canvas');c.className='gcv';c.width=Math.round(r.width*R);c.height=Math.round(r.height*R);
+Object.assign(c.style,{left:r.left-b0.left+'px',top:r.top-b0.top+'px',width:r.width+'px',height:r.height+'px'});o.appendChild(c);
+const x=c.getContext('2d'),CW=c.width,CH=c.height,L=dvLay(V,4,CW,CH),im=V.gi,W=L.iw*L.s,H=L.ih*L.s,dl=L.X0+D[0]*W,dt=L.Y0+D[1]*H,dr=L.X0+D[2]*W,db=L.Y0+D[3]*H,cx=(dl+dr)/2,cy=(dt+db)/2,dw=dr-dl,dh=db-dt,zE=Math.max(CW/dw,CH/dh)*1.8,
+path=()=>{const ah=Math.min(dw/2,dh*.45);x.beginPath();x.moveTo(dl,db);if(D[4]=='r')x.rect(dl,dt,dw,dh);else{x.lineTo(dl,dt+ah);if(D[4]=='p'){x.quadraticCurveTo(dl,dt,cx,dt);x.quadraticCurveTo(dr,dt,dr,dt+ah)}else x.ellipse(cx,dt+ah,dw/2,ah,0,Math.PI,Math.PI*2);x.lineTo(dr,db);x.closePath()}},
+// z=拡大 op=扉の開き具合 q=扉のまん中を画面のまん中へ寄せる割合 sx,sy=ゆれ
+draw=(z,op,q,sx,sy)=>{x.setTransform(1,0,0,1,0,0);x.fillStyle='#000';x.fillRect(0,0,CW,CH);x.imageSmoothingEnabled=true;
+x.setTransform(z,0,0,z,cx+(CW/2-cx)*q-cx*z+(sx||0),cy+(CH/2-cy)*q-cy*z+(sy||0));x.drawImage(im,L.X0,L.Y0,W,H);if(op<=0)return;
+x.save();path();x.clip();x.fillStyle='#000';x.fillRect(dl,dt,dw,dh);const g=x.createRadialGradient(cx,cy,0,cx,cy,Math.max(dw,dh)*.7);g.addColorStop(0,A.c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=.32*Math.min(1,op*1.5);x.fillStyle=g;x.fillRect(dl,dt,dw,dh);x.globalAlpha=1;
+const hw=dw/2*(1-op),sw=(D[2]-D[0])/2*L.iw,sh=(D[3]-D[1])*L.ih,s0=D[0]*L.iw,t0=D[1]*L.ih;if(hw>.5){x.drawImage(im,s0,t0,sw,sh,dl,dt,hw,dh);x.drawImage(im,s0+sw,t0,sw,sh,dr-hw,dt,hw,dh);x.fillStyle=`rgba(0,0,0,${(op*.75).toFixed(3)})`;x.fillRect(dl,dt,hw,dh);x.fillRect(dr-hw,dt,hw,dh)}x.restore()};
+[0,.4,.8].forEach(t=>setTimeout(()=>AU.sfx('step'),gT(t*1000)));await gAnim(o,GFX.ap,p=>draw(1+(GFX.gz-1)*ez(p),0,.5*ez(p)));
+AU.sfx('rumble');AU.sfx('door');const k=3*R;await gAnim(o,GFX.dop,p=>draw(GFX.gz,ez(p),.5,p<1?(Math.random()-.5)*k:0,p<1?(Math.random()-.5)*k:0));
+await gAnim(o,GFX.ent,p=>{draw(GFX.gz*Math.pow(zE/GFX.gz,p*p),1,.5+.5*p);x.setTransform(1,0,0,1,0,0);x.fillStyle=`rgba(0,0,0,${(p*p).toFixed(3)})`;x.fillRect(0,0,CW,CH)})}
+o.className='gov dk sh';o.style.setProperty('--gsh',gT(GFX.sh)+'ms');o.innerHTML=`<div class="glit"></div><img class="gimg gsh" src="${G.u}" alt="">`;await gWait(o,GFX.sh);
+o.className='gov dk app grv fx-'+A.fx;o.innerHTML=`<div class="glit"></div><div class="gfxl">${gFxHTML(A.fx)}</div><i class="gring"></i><img class="gimg" src="${G.u}" alt="${G.n}"><i class="gflash"></i>`;
+AU.sfx('roar',GROAR[be.ga]);AU.sfx('boom');bx.classList.add('gshk2');await gWait(o,GFX.rv);bx.classList.remove('gshk2');
+o.insertAdjacentHTML('beforeend',`<div class="gcut"><small>${A.t}</small><b>${G.n}</b></div>`);await gWait(o,GFX.cut);
 o.classList.add('talk');await gSay(o,A.l[0]);o.hidden=true;o.innerHTML=''}
 // 倒したとき: 倒されたときのセリフ → 胸から宝玉が浮かび上がって光る(このあと宝玉を手に入れた演出)
 async function gDefeat(en,gk){if(DFX.off)return;const A=gA(en.ga),G=GUARDART[en.ga],o=gOv();o.style.setProperty('--gc',A.c);o.className='gov def talk';o.innerHTML=`<div class="gdim"></div><div class="glit"></div><img class="gimg" src="${G.u}" alt="${G.n}">`;
