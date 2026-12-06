@@ -2272,6 +2272,24 @@ async function dgCheck(browser) {
     add('テストメニュー: 守護者戦を試す(10体から選ぶ → その階層のたき火から)', GT.bs.length == 10 && GT.bs[0] == '第5階層 ミズチ' && GT.fl == 35 && GT.bs2 && GT.fw && /ボスに挑む/.test(GT.ch) && /ここで帰る/.test(GT.ch) && GT.full && GT.ga == 'noxbane' && !GT.q,
       `ボタン ${GT.bs.length}個(${GT.bs[0]})・第${GT.fl}階層・たき火 ${GT.fw ? 'あり' : 'なし'}・選択 ${GT.ch.replace(/\s+/g, ' ').slice(0, 30)}・HP/MP ${GT.full ? '満タン' : 'NG'}`);
   }
+  // 守護者戦を試す(おためし): 第5階層の守護者に勝って帰っても、本当の記録(進んだ階層・アルバム・宝玉・ログ・コイン・持ち物)は始める前のまま
+  {
+    const { ctx: c7, page: p7 } = await newPage(browser, size, { reduce: true });
+    await p7.evaluate(k => __T.setup(k, 12), k);
+    const GB = await p7.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), pick = () => JSON.stringify({ ck: S.dgCk || 0, alb: S.alb || [], gems: S.gems || {}, lg: S.lg || {}, coin: S.coin || 0, items: S.items || {}, dg: S.dg || null });
+      S.coin = 321; save(); const b0 = pick(), oF = bfight; let won = 0, badge = 0;
+      DFX.off = 1; window.DAUTO = (o, kind) => kind == 'para' ? 'home' : 'go';
+      bfight = (e, h, d) => { BT = { en: e, mp: DG.mp, turn: 3 }; badge = !!document.getElementById('gatb'); won = 1; setTimeout(() => d(1, {}, DG.hp), 50); };
+      gaGo(5); const t0 = performance.now();
+      while (performance.now() - t0 < 20000 && (S.gaT || !won)) { const b = document.getElementById('brn'); if (b && b.offsetParent) b.click(); await w(100); }
+      bfight = oF; const r = { won, badge, same: pick() == b0, gaT: !!S.gaT, bk: !!localStorage.getItem('walkmon-gabk'), badge2: !!document.getElementById('gatb') };
+      if (!r.same) r.diff = [b0.slice(0, 120), pick().slice(0, 120)]; return r;
+    });
+    await c7.close();
+    add('ダンジョン: 守護者戦のおためしで勝っても本当の記録は変わらない', GB.won && GB.badge && GB.same && !GB.gaT && !GB.bk && !GB.badge2,
+      `勝った ${GB.won ? 'はい' : 'いいえ'}・おためし中の表示 ${GB.badge ? 'あり' : 'なし'}・記録 ${GB.same ? '始める前と同じ' : '変わった ' + JSON.stringify(GB.diff)}・おためしの印 ${GB.gaT || GB.bk ? '残った' : '消えた'}`);
+  }
   add('ダンジョン(冒険)のエラー', !errors.length, errors.length ? errors.slice(0, 3).join(' / ') : 'エラーなし');
   await ctx.close();
 }

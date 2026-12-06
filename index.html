@@ -754,6 +754,7 @@ button.skr{width:100%;text-align:left;font:inherit;font-size:13px}
 .sprw small{display:block;font-size:10px;color:#ffe2bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spup{flex:none;display:grid;justify-items:center;padding:3px 9px;border-radius:10px;border:2px solid #fff;background:linear-gradient(#ffb800,#ff6a1f);color:#fff;font:800 12px/1.15 sans-serif}.spup i{font-style:normal;font-size:10px;font-weight:700}
 .spup:disabled{background:#4a3a30;border-color:#7a6a60;opacity:.6}.spup.can{animation:spgl 1.4s ease-in-out infinite}@keyframes spgl{50%{box-shadow:0 0 12px 2px rgba(255,184,0,.85)}}
+#gatb{position:fixed;top:calc(env(safe-area-inset-top) + 2px);left:50%;transform:translateX(-50%);z-index:200;padding:1px 10px;border-radius:9px;background:rgba(255,120,40,.9);color:#fff;font:700 11px/1.5 sans-serif;pointer-events:none}
 .spq{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(0,0,0,.55);padding:16px}.spqb{width:min(100%,320px);padding:14px;border-radius:16px;background:linear-gradient(#3a1a0a,#1d0f08);border:2px solid #ff8a3a;color:#fff;text-align:center}
 .spqb b{font:400 20px "Dela Gothic One",sans-serif;color:#ffd23a}.spqb p{margin:6px 0;font-size:13px;color:#ffe2bf;line-height:1.5}.spqb .spqc{color:#fff;font-weight:700}.spqb .big{text-align:center;justify-content:center}.spqb #spno{background:linear-gradient(#5a6378,#343a4a);border-color:#9aa3b8}
 @media (prefers-reduced-motion:reduce){.spup.can{animation:none;box-shadow:0 0 10px rgba(255,184,0,.8)}}
@@ -1678,6 +1679,8 @@ return api})();
 const fresh=()=>({born:Date.now(),skip:0,wins:0,dun:-99,type:null,kn:[],stage:0,stam:10,stamMax:10,last:Date.now(),steps:0,dgSteps:0,bank:0,pts:0,spLv:1,st:{hp:20,mp:10,atk:5,def:5,spd:5,matk:5,mdef:5,sp:0},log:['たまごが届いた。'],hist:[]});
 function load(){try{const r=localStorage.getItem(K);if(r){const o=JSON.parse(r);return Object.assign(fresh(),o,{st:Object.assign(fresh().st,o.st),hist:Array.isArray(o.hist)?o.hist:[]})}}catch(e){}return fresh()}
 let S=load();
+// 守護者戦のおためし(gaGo)の途中で閉じていたら、取っておいた本当のセーブに戻す
+try{const b=localStorage.getItem('walkmon-gabk');if(b){localStorage.setItem(K,b);localStorage.removeItem('walkmon-gabk');S=load()}}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 // ホームのメッセージは約2秒出したらフェードアウト。新しいメッセージで数え直す(再読み込み時は古いものを出さない)
 const LGD=2700;let LGM=S.log[0],LGT=0;
@@ -2785,7 +2788,7 @@ function dpendFix(){const p=DG.pend||{};S.items=S.items||{};for(const k in p){if
 // ひきかえすの確認(ゲーム内の選択肢。オートでも自動では選ばない)。fire=たき火のあと
 async function dbackAsk(fire){return await dchoose([{k:'yes',t:'はい',s:'ホームに帰る'},{k:'no',t:'いいえ',s:'このまま続ける'}],'back','<b>本当にひきかえしますか?</b><br>再開する場合は'+(fire?'たき火から':'第'+DG.fl+'階層の'+(wsHere()?'目印から':'初めから'))+'再開します')=='yes'}
 // 歩数切れで止まったときの「中断してホームへ」: 今の位置・HP・MP・獲得・未確定のものを保存して帰る(次は同じ位置から。確認なし)
-function dpause(){if(!DG||!DG.run||!DG.nost||DCQ)return;clearInterval(DG.iv);DG.run=0;dsave();$('dns').hidden=$('dps').hidden=true;say('ダンジョンを中断(第'+DG.fl+'階層)');tick();$('ov').hidden=true;AU.scene('home');toast('中断しました。第'+DG.fl+'階層のここから再開できます')}
+function dpause(){if(!DG||!DG.run||!DG.nost||DCQ)return;clearInterval(DG.iv);DG.run=0;dsave();$('dns').hidden=$('dps').hidden=true;say('ダンジョンを中断(第'+DG.fl+'階層)');tick();$('ov').hidden=true;AU.scene('home');toast('中断しました。第'+DG.fl+'階層のここから再開できます');gaEnd()}
 // 歩いているときの「ひきかえす」ボタン
 async function dback(){if(!DG||!DG.run||DCQ)return;const p=DG.pause;dstop();if(await dbackAsk())return dend(3);if(!p)dgo()}
 // 受付(ダンジョン=マケン/修行場=ナミガル。deskart.js 360x331)。ショップの受付と同じ形(絵を横幅いっぱい+上に吹き出し)
@@ -2802,10 +2805,14 @@ $('odn').innerHTML=`<h2>冒険ダンジョン</h2>${dkFront('dungeon',w||rndOf(D
 function dgGo(){const n=dgNext();if(!n)return;if(n.g||!S.dgCk)openDungeon();else dgRestart(n.fl,n.pa)}
 function dgBye(){$('odn').innerHTML=`<h2>冒険ダンジョン</h2>${dkFront('dungeon','気をつけて行けよ!')}`;AU.sfx('tap');setTimeout(()=>{if($('odn').hidden)return;$('odn').innerHTML='';$('ov').hidden=true;AU.scene('home')},1000)}
 // テストメニュー「守護者戦を試す」: 10体の守護者から選ぶ → その階層のたき火(ボスに挑む/ここで帰る)から始める。HP・MP は満タン
+// おためし: 始める前のセーブを GABK に取っておき(S.gaT=おためし中)、ダンジョンが終わったら(dend・dpause)そのセーブに戻す。本当の記録は変わらない
 function gaTry(){if($('gaq'))return;if(S.stage<1){toast('たまごが孵ってからです');return}AU.sfx('open');const d=document.createElement('div');d.id='gaq';d.className='spq';
 d.innerHTML=`<div class="spqb"><b>守護者戦を試す</b><div class="g2c">${Object.keys(GUA).map(f=>`<button class="big" data-f="${f}">第${f}階層 ${window.GUARDART&&GUARDART[GUA[f].k]?GUARDART[GUA[f].k].n:GUA[f].t}</button>`).join('')}</div><div class="g2c"><button class="big" id="gaqn">とじる</button></div></div>`;
 document.body.appendChild(d);const cl=()=>d.remove();$('gaqn').onclick=()=>{AU.sfx('close');cl()};d.onclick=e=>{const b=e.target.closest('[data-f]');if(b){cl();gaGo(+b.dataset.f)}else if(e.target==d)cl()}}
-function gaGo(f){delete S.wmk;S.dg=null;openDungeon();DG.fl=f;DG.evs=[];DG.pg=dLen(f);DG.hp=DG.mx;DG.mp=DG.mmx;DG.fire=null;DG.be=null;dstop();$('dbk').hidden=true;dui();darea();dnext()}
+const GABK='walkmon-gabk';
+function gaBadge(on){let b=$('gatb');if(on&&!b){b=document.createElement('div');b.id='gatb';b.textContent='おためし中';document.body.appendChild(b)}else if(!on&&b)b.remove()}
+function gaEnd(){if(!S.gaT)return;let r=null;try{r=localStorage.getItem(GABK);if(r){localStorage.setItem(K,r);localStorage.removeItem(GABK)}}catch(e){}if(r)S=load();else delete S.gaT;save();gaBadge(0);render()}
+function gaGo(f){try{if(!S.gaT)localStorage.setItem(GABK,JSON.stringify(S))}catch(e){toast('おためしを始められません');return}S.gaT=1;gaBadge(1);delete S.wmk;S.dg=null;openDungeon();DG.fl=f;DG.evs=[];DG.pg=dLen(f);DG.hp=DG.mx;DG.mp=DG.mmx;DG.fire=null;DG.be=null;dstop();$('dbk').hidden=true;dui();darea();dnext()}
 function dgRestart(f,pa){delete S.wmk;S.dg=pa?{fl:f,para:1}:null;save();openDungeon(f)}
 // この階層の初めからやり直す(ボスの直前でも): 進み・たき火・イベントだけ消して、HP・MP・未確定のもの・獲得はそのまま
 function dgFloorRe(){const g=dgCont();if(!g)return dgEntry();const T=dgSt();S.dg={fl:g.fl,hp:g.hp==null?T.hp:g.hp,mp:g.mp==null?T.mp:g.mp,inc:Object.assign({},g.inc||{}),pend:Object.assign({},g.pend||{})};save();openDungeon()}
@@ -3742,7 +3749,7 @@ const mk=c!=2&&c!=4&&!(fire&&!ko)&&!bk&&wsHere()?S.wmk:null;
 // ボス戦で気絶(bk): たき火(ボスの直前)から、HP・MP全回復で再開
 if(c==2)S.dg={fl:DFL.max+1};else if(fire&&!ko)dsave();else if(bk){DG.pg=Math.max(DG.pg,dLen());dsave();S.dg.hp=S.dg.mp=null;save()}else if(c==4)S.dg={fl:DG.fl,para:1,hp:DG.hp,mp:DG.mp,pend:{}};else if(mk){S.dg=Object.assign(JSON.parse(JSON.stringify(mk)),{hp:ko?null:DG.hp,mp:ko?null:DG.mp,inc:{},pend:{},mk:1});delete S.wmk}else S.dg={fl:DG.fl,hp:ko?null:DG.hp,mp:ko?null:DG.mp,pend:{}};DG.para=0;$('dns').hidden=$('dps').hidden=true;
 const bf=applyInc(inc);say(c==2?'ダンジョンを全'+DFL.max+'階層攻略!':'ダンジョンから帰還(第'+DG.fl+'階層)');save();tick();
-showGains(c==2?'全階層クリア!':c==0?'力尽きた…':'帰還',c==2?'ここまでが今の最後':'探索の成果',inc,bf,c==2?'第'+DFL.max+'階層のボスを倒した!':(c==4?'次は'+dpName(DG.fl)+'から':'次は第'+DG.fl+'階層の'+(fire&&!ko||bk?'たき火から':mk?'目印から':'初めから')+(ko?'(HP全回復)':'')),c==0?'sad':'',cn);AU.sfx(c==2?'jp':'fin')}
+showGains(c==2?'全階層クリア!':c==0?'力尽きた…':'帰還',c==2?'ここまでが今の最後':'探索の成果',inc,bf,c==2?'第'+DFL.max+'階層のボスを倒した!':(c==4?'次は'+dpName(DG.fl)+'から':'次は第'+DG.fl+'階層の'+(fire&&!ko||bk?'たき火から':mk?'目印から':'初めから')+(ko?'(HP全回復)':'')),c==0?'sad':'',cn);AU.sfx(c==2?'jp':'fin');gaEnd()}
 // ダンジョンの一人称視点: 床・壁・天井を1ドットずつ遠近法で描く(横は画面の幅÷2ドット)。DG.pg(0〜階層の長さ)をそのままカメラの前進に使う。模様は座標から決めるので毎回同じ絵
 // エリアの表(5階層ごと): n=名前 d=飾り w/f/c=壁・床・天井 fog=奥の色 m=こけ・草 pc=柱(梁)の色 pu=水たまり cr=水晶 cp=じゅうたん bn=旗 mi=霧 lc=灯りの色 tf=炎の色(芯・中・先・光)
 const DPAL=[,
