@@ -2282,7 +2282,7 @@ async function dgCheck(browser) {
       DFX.off = 1; window.DAUTO = (o, kind) => kind == 'para' ? 'home' : 'go';
       bfight = (e, h, d) => { BT = { en: e, mp: DG.mp, turn: 3 }; badge = !!document.getElementById('gatb'); won = 1; setTimeout(() => d(1, {}, DG.hp), 50); };
       gaGo(5); const t0 = performance.now();
-      while (performance.now() - t0 < 20000 && (S.gaT || !won)) { const b = document.getElementById('brn'); if (b && b.offsetParent) b.click(); await w(100); }
+      while (performance.now() - t0 < 20000 && (S.gaT || !won)) { const b = document.getElementById('brn'), h = document.querySelector('#dcb [data-k="home"]'); if (b && b.offsetParent) b.click(); else if (h && !$('dch').hidden) h.click(); await w(100); }
       bfight = oF; const r = { won, badge, same: pick() == b0, gaT: !!S.gaT, bk: !!localStorage.getItem('walkmon-gabk'), badge2: !!document.getElementById('gatb') };
       if (!r.same) r.diff = [b0.slice(0, 120), pick().slice(0, 120)]; return r;
     });
