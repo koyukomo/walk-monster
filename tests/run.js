@@ -2250,7 +2250,7 @@ async function dgCheck(browser) {
     const GI = await p5.evaluate(async () => {
       const w = ms => new Promise(r => setTimeout(r, ms)), seen = [], snd = [], s0 = AU.sfx; AU.sfx = (n, o) => { snd.push(n + (o ? ':' + o.f : '')); return s0(n, o); };
       DENC.foe = DENC.trp = 0; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); clearInterval(DG.iv); DG.fl = 5; window.DAUTO = () => 'go';
-      for (let i = 0; i < 300 && !(DGVIEW.water && DGVIEW.water.gi && DGVIEW.water.gi.complete); i++) { dvImg('water'); await w(20); }
+      for (let i = 0; i < 300 && !(window.DGVIEW && DGVIEW.water && DGVIEW.water.gi && DGVIEW.water.gi.complete); i++) { dvImg('water'); await w(20); }
       dnext(); const t0 = performance.now();
       while (performance.now() - t0 < 12000 && !(BT && !$('ob').hidden)) { const o = document.getElementById('gov'); const st = !o || o.hidden ? '' : o.querySelector('.gcv') ? 'cv' : o.querySelector('.gsh') ? 'sh' : o.querySelector('.gcut') ? 'cut' : o.classList.contains('grv') ? 'rv' : ''; if (st && seen[seen.length - 1] != st) seen.push(st); await w(30); }
       AU.sfx = s0; return { seen: seen.join('>'), roar: snd.filter(x => /^roar/.test(x)).join(), door: snd.includes('door'), gdoor: !!document.querySelector('.gdoor') };
