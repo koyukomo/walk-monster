@@ -2227,6 +2227,22 @@ async function dgCheck(browser) {
     add('ダンジョン: 通路は水の洞窟の絵(そのファイルだけ読み込む・下に黒い帯なし・2本の分かれ道は使わない入口が暗い)', GV.im && GV.sc.join() == 'dgview_water.js' && GV.band == 0 && GV.m2 < GV.m3 * .5,
       `絵 ${GV.im ? 'あり' : 'なし'}・読み込んだファイル ${GV.sc.join(',') || 'なし'}・下のはしの黒 ${Math.round(GV.band * 100)}%・まん中の入口の明るさ 3本 ${Math.round(GV.m3)} → 2本 ${Math.round(GV.m2)}`);
   }
+  // ボス部屋: 守護者の階層(水の第5階層)のたき火は守護者の部屋の絵(gr)の止め絵で、CSS の扉(.ddr)は出さない
+  {
+    const { ctx: c4, page: p4 } = await newPage(browser, size, { reduce: false });
+    await p4.evaluate(k => __T.setup(k, 12), k);
+    const GR = await p4.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), c = document.getElementById('dcv');
+      DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); clearInterval(DG.iv); DG.fl = 5; dnext();
+      for (let i = 0; i < 300 && !(c.classList.contains('im') && DGVIEW.water && DGVIEW.water.gi); i++) await w(20); await w(300);
+      const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; dvStill(o.getContext('2d'), DGVIEW.water, o.width, o.height, 4, 1);
+      const a = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, b = o.getContext('2d').getImageData(0, 0, c.width, c.height).data; let d = 0; for (let i = 0; i < a.length; i += 4) d += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
+      return { fw: DG.fw, im: c.classList.contains('im'), diff: +(d / (a.length / 4)).toFixed(2), ddr: !!document.querySelector('#dob .ddr'), bss: !!document.querySelector('#dob .bss') };
+    });
+    if (size.w == 375) await p4.screenshot({ path: path.join(OUT, `dungeon-guardroom-${size.w}.png`) });
+    await c4.close();
+    add('ダンジョン: 守護者の階層のボス部屋は gr の絵(扉 .ddr は出さない)', GR.fw && GR.im && GR.diff < 1 && !GR.ddr && !GR.bss, `たき火 ${GR.fw ? 'あり' : 'なし'}・絵 ${GR.im ? 'あり' : 'なし'}・gr との差 ${GR.diff}・扉 ${GR.ddr ? 'あり' : 'なし'}・ボスの絵 ${GR.bss ? 'あり' : 'なし'}`);
+  }
   add('ダンジョン(冒険)のエラー', !errors.length, errors.length ? errors.slice(0, 3).join(' / ') : 'エラーなし');
   await ctx.close();
 }
