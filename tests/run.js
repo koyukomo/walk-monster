@@ -2258,7 +2258,7 @@ async function dgCheck(browser) {
     await c5.close();
     add('ダンジョン: 守護者の登場は 扉が開く→影→姿を現す(鳴き声)→名前 の順', GI.seen == 'cv>sh>rv>cut' && GI.roar == 'roar:170' && GI.door && !GI.gdoor, `順番 ${GI.seen || 'なし'}・鳴き声 ${GI.roar || 'なし'}・扉の音 ${GI.door ? 'あり' : 'なし'}`);
   }
-  // テストメニュー「守護者戦を試す」: 10体のボタン → 選んだ階層(第35階層)のたき火の選択から始まる(HP・MP 満タン)
+  // テストメニュー「階層を選んで試す」: 50階層のボタン(5つ目は守護者の名前つき)→ 守護者の階層(第35階層)はたき火の選択から始まる(HP・MP 満タン)
   {
     const { ctx: c6, page: p6 } = await newPage(browser, size, { reduce: true });
     await p6.evaluate(k => __T.setup(k, 12), k);
@@ -2269,8 +2269,8 @@ async function dgCheck(browser) {
       return { bs, fl: DG.fl, bs2: DG.bs, fw: DG.fw, ch: $('dch').hidden ? '' : $('dch').innerText, full: DG.hp == DG.mx && DG.mp == DG.mmx, ga: dbe().ga, q: !!$('gaq') };
     });
     await c6.close();
-    add('テストメニュー: 守護者戦を試す(10体から選ぶ → その階層のたき火から)', GT.bs.length == 10 && GT.bs[0] == '第5階層 ミズチ' && GT.fl == 35 && GT.bs2 && GT.fw && /ボスに挑む/.test(GT.ch) && /ここで帰る/.test(GT.ch) && GT.full && GT.ga == 'noxbane' && !GT.q,
-      `ボタン ${GT.bs.length}個(${GT.bs[0]})・第${GT.fl}階層・たき火 ${GT.fw ? 'あり' : 'なし'}・選択 ${GT.ch.replace(/\s+/g, ' ').slice(0, 30)}・HP/MP ${GT.full ? '満タン' : 'NG'}`);
+    add('テストメニュー: 階層を選んで試す(守護者の階層 → たき火から)', GT.bs.length == 50 && GT.bs[4] == '5ミズチ' && GT.bs[0] == '1' && GT.fl == 35 && GT.bs2 && GT.fw && /ボスに挑む/.test(GT.ch) && /ここで帰る/.test(GT.ch) && GT.full && GT.ga == 'noxbane' && !GT.q,
+      `ボタン ${GT.bs.length}個(5つ目 ${GT.bs[4]})・第${GT.fl}階層・たき火 ${GT.fw ? 'あり' : 'なし'}・選択 ${GT.ch.replace(/\s+/g, ' ').slice(0, 30)}・HP/MP ${GT.full ? '満タン' : 'NG'}`);
   }
   // 守護者戦を試す(おためし): 第5階層の守護者に勝って帰っても、本当の記録(進んだ階層・アルバム・宝玉・ログ・コイン・持ち物)は始める前のまま
   {
@@ -2307,6 +2307,22 @@ async function dgCheck(browser) {
     const ST2 = await p8.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)); DG.pg = dLen(); dgo(); let e = 0; for (let i = 0; i < 100 && !DG.bs; i++) { if (DG.stE) e = 1; await w(30); } return { e, bs: !!DG.bs }; });
     await c8.close();
     add('ダンジョン: 道の終わりは階段の絵(st)に切りかわり、階段の物(.dstr)は出ない', ST.diff < 1 && !ST.dstr && ST2.e && ST2.bs, `st との差 ${ST.diff}・階段の物 ${ST.dstr ? 'あり' : 'なし'}・入る演出 ${ST2.e ? 'あり' : 'なし'} → ${ST2.bs ? 'ボス部屋へ' : '進まない'}`);
+  }
+  // 階層を選んで試す: 第12階層を選ぶと入口から歩き始め、終わったら(ひきかえす)本当の記録は元のまま
+  {
+    const { ctx: c9, page: p9 } = await newPage(browser, size, { reduce: true });
+    await p9.evaluate(k => __T.setup(k, 12), k);
+    const FT = await p9.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), pick = () => JSON.stringify({ ck: S.dgCk || 0, alb: S.alb || [], gems: S.gems || {}, lg: S.lg || {}, coin: S.coin || 0, items: S.items || {}, dg: S.dg || null, st: S.st });
+      DENC.foe = DENC.trp = 0; window.DAUTO = (o, kind) => kind == 'back' ? 'yes' : o[0].k; S.coin = 77; save(); const b0 = pick();
+      tab = 'ts'; render(); $('tsga').click(); await w(100); document.querySelector('#gaq [data-f="12"]').click(); await w(1500);
+      const r = { fl: DG.fl, run: DG.run && !DG.pause && !DG.bs, pg: DG.pg, full: DG.hp == DG.mx && DG.mp == DG.mmx, badge: !!document.getElementById('gatb') };
+      $('dbk').click(); for (let i = 0; i < 200 && S.gaT; i++) await w(30);
+      return Object.assign(r, { same: pick() == b0, gaT: !!S.gaT, bk: !!localStorage.getItem('walkmon-gabk') });
+    });
+    await c9.close();
+    add('ダンジョン: 階層を選んで試す(第12階層の入口から歩き、終わると記録は元のまま)', FT.fl == 12 && FT.run && FT.pg > 0 && FT.full && FT.badge && FT.same && !FT.gaT && !FT.bk,
+      `第${FT.fl}階層・${FT.run ? '歩いている' : '止まっている'}(進み ${(+FT.pg).toFixed(1)})・HP/MP ${FT.full ? '満タン' : 'NG'}・おためし中 ${FT.badge ? 'あり' : 'なし'}・記録 ${FT.same ? '元のまま' : '変わった'}・おためしの印 ${FT.gaT || FT.bk ? '残った' : '消えた'}`);
   }
   add('ダンジョン(冒険)のエラー', !errors.length, errors.length ? errors.slice(0, 3).join(' / ') : 'エラーなし');
   await ctx.close();
