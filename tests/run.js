@@ -2132,13 +2132,13 @@ async function dgCheck(browser) {
   add('ダンジョン: 中断・たき火からの再開・帰還・オート切り替えのあとに、ボスを倒しても階層が1つだけ進む(結果が2回来ても)', ['fire', 'pause', 'back', 'auto', 'tap'].every(k => NF[k] && NF[k].fl == 1), ['fire', 'pause', 'back', 'auto', 'tap'].map(k => `${k} +${NF[k] ? NF[k].fl : '?'}`).join('・'));
   // 1階層(20歩)の最後に階段が見える / ボス戦で気絶すると、たき火から全回復で再開
   const SB = await ev(`window.__enc = 0; DENC.foe = DENC.trp = 0; S.dg = null; S.dgSteps = 1e6; openDungeon(); dstop(); clearInterval(DG.iv); DG.fl = 1; dfloor(); DG.evs = []; DG.pg = 10; await w(300);
-    const r = { L: dLen(), st: !!document.querySelector('#dob .dstr') };
+    const r = { L: dLen(), st: !!document.querySelector('#dob .dstr') || !!dStImg() }; // 階段の絵が読めているときは道の終わりで絵に切りかわる(物は出さない)
     const oF = bfight; bfight = (e, h, d) => { BT = { en: e, mp: 0, turn: 2 }; setTimeout(() => d(0, {}, 0), 50); }; window.DAUTO = (o, kind) => kind == 'path' ? 'go' : o[0].k;
     DG.fl = 6; dfloor(); DG.evs.forEach(e => e.done = 1); DG.pg = dLen(); DG.hp = 5; DG.mp = 0; DG.run = 1; dnext(); await until(() => !$('or').hidden, 400); bfight = oF;
     r.s = { pg: S.dg.pg, L: dLen(6), fire: !!S.dg.fire, hp: S.dg.hp, fl: S.dg.fl }; r.msg = $('or').innerText; $('ov').hidden = true;
     window.DAUTO = null; openDungeon(); await until(() => !$('dch').hidden, 400); r.re = { fl: DG.fl, gn: $('dgn').textContent, t: [...$('dcb').querySelectorAll('button')].map(b => b.firstChild.textContent), hp: DG.hp == DG.mx, mp: DG.mp == DG.mmx };
     DCQ = null; $('dch').hidden = true; clearInterval(DG.iv); DG.run = 0; S.dg = null; $('ov').hidden = true; window.DAUTO = (o, kind) => o[0].k; return r;`);
-  add('ダンジョン: 1階層(20歩)の最後に階段が見える', SB.L == 20 && SB.st, `階層の長さ ${SB.L}歩・10歩目で階段${SB.st ? 'が見える' : 'が見えない'}`);
+  add('ダンジョン: 1階層(20歩)の最後に階段が見える', SB.L == 20 && SB.st, `階層の長さ ${SB.L}歩・10歩目で階段${SB.st ? 'が見える(または階段の絵がある)' : 'が見えない'}`);
   add('ダンジョン: ボス戦で気絶すると、たき火から全回復で再開', SB.s.fl == 6 && SB.s.pg >= SB.s.L && SB.s.fire && SB.s.hp == null && /たき火から/.test(SB.msg) && SB.re.fl == 6 && /たき火から再開/.test(SB.re.gn) && SB.re.t.join() == 'ボスに挑む,ここで帰る' && SB.re.hp && SB.re.mp,
     `保存 第${SB.s.fl}階層・進み ${SB.s.pg}/${SB.s.L}・たき火${SB.s.fire ? 'あり' : 'なし'} → 再開「${SB.re.gn.slice(0, 12)}」${SB.re.t.join('/')}・HP${SB.re.hp ? '全回復' : 'ちがう'}・MP${SB.re.mp ? '全回復' : 'ちがう'}`);
   add('ダンジョン: dtick が二重に動いていない(もう一度開いても約0.6秒に1歩)', NF.rate >= 3 && NF.rate <= 6, `3秒で ${NF.rate}歩`);

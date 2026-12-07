@@ -3277,12 +3277,12 @@ DSTEP={pg:1,mv:.25,wt:.35},dCost=()=>Math.round(DSTP*(gemOn('walk')?1-GEMV.walk:
 dsp=k=>k>=DSN()?DG.s1:DG.s0+(DG.s1-DG.s0)*(1-Math.cos(Math.PI*k/DSN()))/2;
 // 歩くときの揺れ(画面の幅に対する割合。酔わないよう小さめ): x=左右(右足・左足で交互)、up=踏み出しで少し上がる、dip=着地で沈む。止まっているとき・視差効果を減らす設定では揺れない
 const DBOB={x:.012,up:.004,dip:.009};
-// 階段のつきあたりの絵(DGVIEW[エリア].st。守護者の階層=5の倍数は今まで通りの階段の物): fa=道の終わりの何歩手前から重ねはじめるか(画面の歩)
+// 階段のつきあたりの絵(DGVIEW[エリア].st。守護者の階層=5の倍数は今まで通りの階段の物): fa=道の終わりの何歩手前から重ねはじめるか fe=何歩手前で切りかえ終わるか(画面の歩。そこからは止め絵)
 // 入る演出: t=時間(ミリ秒) z=拡大 cx,cy=入口のまん中(絵に対する割合) up=上へ動く量(画面の高さの割合) dk=最後の暗さ n=のぼる足音の数
-const DSTI={fa:1.5,t:1200,z:1.6,cx:.5,cy:.53,up:.06,dk:.85,n:4},
+const DSTI={fa:2,fe:.5,t:1200,z:1.6,cx:.5,cy:.53,up:.06,dk:.85,n:4},
 dStImg=()=>{if(!DG||DG.fl%DGCK==0||DG.bs||DG.para)return null;const G=dvImg(DPAL[dfp().pal].d);return G&&G.si?G:null};
 // 階段に着いた: 絵のときは入る演出(DG.stE=始めた時刻)をしてから次へ
-async function dstairIn(){if(dStImg()){DG.stE=performance.now();for(let i=0;i<DSTI.n;i++)setTimeout(()=>AU.sfx('stup',i),i*DSTI.t/DSTI.n);await wait(DSTI.t)}DG.stE=0}
+async function dstairIn(){DG.stE=performance.now();for(let i=0;i<DSTI.n;i++)setTimeout(()=>AU.sfx('stup',i),i*DSTI.t/DSTI.n);await wait(DSTI.t);DG.stE=0}
 function dtick(){if(!DG||!DG.run||DG.pause)return;
 if(DG.sk==null||DG.sk>=DSA()){const nx=DG.evs.find(e=>!e.done),s1=Math.min(DG.pg+DSTEP.pg,nx?nx.at:dLen(),dLen()),have=S.dgSteps||0;
 if(s1>DG.pg&&have<dCost()){dnost(dCost()-have);return}if(DG.nost){dnost(0);dm('歩数がたまった! また歩きだす')}
@@ -3290,7 +3290,7 @@ DG.s0=DG.pg;DG.s1=Math.max(DG.pg,s1);DG.sk=0}
 if(++DG.sk>DSN())return;DG.pg=dsp(DG.sk);const moved=DG.sk==DSN()&&DG.s1>DG.s0;if(DG.sk==DSN()){AU.sfx('step');if(moved)S.dgSteps=Math.max(0,(S.dgSteps||0)-dCost());dsave()}const ev=DG.evs.find(e=>!e.done&&DG.pg>=e.at);dui();
 if(ev){ev.done=1;dstop();$('dbk').hidden=true;devent(ev.k,ev);return}
 if(moved){const k=denc();if(k){dstop();$('dbk').hidden=true;dsudden(k);return}}
-if(DG.pg>=dLen()){dstop();$('dbk').hidden=true;const G=DG;dstairIn().then(()=>{if(DG==G&&G.run)dnext()})}}
+if(DG.pg>=dLen()){dstop();$('dbk').hidden=true;const G=DG;if(dStImg())dstairIn().then(()=>{if(DG==G&&G.run)dnext()});else dnext()}}
 // 1歩進んだときの突然のイベント: モンスター(前のバトルから DENC.gap 歩以上・たき火の手前 DENC.fire 歩以内は出ない。DENC.quiet 歩なにも起きなければ必ず)か罠。見えるイベントの位置では呼ばれない
 // バトル前の演出(ms): ex=「!」、mo=モザイクの切り替え、rv=バトル画面で敵が影から現れる(「○○があらわれた!」はバトル画面に出す)
 // auto=オートONのときに全体に掛ける倍率、res=オートONでリザルトが自動で閉じるまで。off=1で演出・リザルトなし(バランス測定用)
@@ -3954,7 +3954,7 @@ if(DG.pg!=V.pg||DG.sk!=V.sk){V.pg=DG.pg;V.sk=DG.sk;V.tc=T}
 const bs=!!DG.bs,fw=bs?null:DG.fkCur||DG.evs.find(e=>!e.done&&e.k=='frk'),fk=Math.min(1,(T-V.tc)/50),mv=!DG.pause&&DG.sk<DSN()&&DG.s1>DG.s0,pg=bs?0:mv?dsp(DG.sk+fk):DG.pg,
 ld=(DG.sk-DSN()+fk)*.05,t=T/1000,still=rm||bs||DG.pause,ph=mv?Math.min(1,(DG.sk+fk)/DSN()):0,side=Math.floor(DG.s0||0)%2?1:-1,
 by=still?0:mv?-Math.sin(Math.PI*ph)*W*DBOB.up:DG.s1>DG.s0&&ld>=0&&ld<.2?Math.sin(Math.PI*ld/.2)*W*DBOB.dip:0,bx=still||!mv?0:side*Math.sin(Math.PI*ph)*W*DBOB.x,cy=H*.42+by;V.bx=bx;V.by=by;
-const fi=(DG.fl-1)%5,dl=fw?fw.at-pg:9,fa=DG.fkCur?1:Math.max(0,Math.min(1,1-dl/1.5)),GA=bs&&dbe().ga,SI=!bs&&!fw&&GV&&GV.si&&DG.fl%DGCK!=0,sa=SI?Math.max(0,Math.min(1,1-(dLen()-pg)/DSTI.fa)):0,se=SI&&DG.stE?Math.min(1,(T-DG.stE)/DSTI.t):null,GL=GV&&(bs?dvStill(c.getContext('2d'),GV,CW,CH,fi,GA&&GV.gi):dvDraw(c.getContext('2d'),GV,CW,CH,{sa,se,fi,cam:pg*DK,fa:fw?fa:0,fp:fw&&(fw.p||['l','m','r']),d:P.d,ox:bx*k*R,oy:by*k*R}));
+const fi=(DG.fl-1)%5,dl=fw?fw.at-pg:9,fa=DG.fkCur?1:Math.max(0,Math.min(1,1-dl/1.5)),GA=bs&&dbe().ga,SI=!bs&&!fw&&GV&&GV.si&&DG.fl%DGCK!=0,sa=SI?Math.max(0,Math.min(1,(DSTI.fa-(dLen()-pg))/(DSTI.fa-DSTI.fe))):0,se=SI&&DG.stE?Math.min(1,(T-DG.stE)/DSTI.t):null,GL=GV&&(bs?dvStill(c.getContext('2d'),GV,CW,CH,fi,GA&&GV.gi):dvDraw(c.getContext('2d'),GV,CW,CH,{sa,se,fi,cam:pg*DK,fa:fw?fa:0,fp:fw&&(fw.p||['l','m','r']),d:P.d,ox:bx*k*R,oy:by*k*R}));
 if(!GV)dcave(c.getContext('2d'),W,H,{P,cam:pg*DK,hw:bs?2.2:1,ch:bs?1.7:.7,end:bs?12:fw?fw.at*DK+DEV+1:dLen()*DK+DEV+1.2,st:!bs&&!fw,fork:fw&&fw.p,cy,t,boss:bs,sx:bx});
 // イベント: 止まる位置(DEV)でちょうど目の前。奥ほど小さく暗い
 // 絵のとき: 床の高さ=画面の高さ×DVFL−消失点の高さ を基準に、奥(fe の高さ)から出てきて近づくほど大きく・はっきり(br=1 は暗くしない)
