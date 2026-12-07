@@ -2290,6 +2290,24 @@ async function dgCheck(browser) {
     add('ダンジョン: 守護者戦のおためしで勝っても本当の記録は変わらない', GB.won && GB.badge && GB.same && !GB.gaT && !GB.bk && !GB.badge2,
       `勝った ${GB.won ? 'はい' : 'いいえ'}・おためし中の表示 ${GB.badge ? 'あり' : 'なし'}・記録 ${GB.same ? '始める前と同じ' : '変わった ' + JSON.stringify(GB.diff)}・おためしの印 ${GB.gaT || GB.bk ? '残った' : '消えた'}`);
   }
+  // 階段: 道の終わりでは階段のつきあたりの絵(st)に切りかわり、階段の物(.dstr)は出さない。着くと入る演出(DG.stE)をしてから次へ
+  {
+    const { ctx: c8, page: p8 } = await newPage(browser, size, { reduce: false });
+    await p8.evaluate(k => __T.setup(k, 12), k);
+    const ST = await p8.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), c = document.getElementById('dcv');
+      DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); DG.fl = 2; dfloor(); DG.evs = []; DG.pg = dLen() - .3; dui();
+      for (let i = 0; i < 300 && !(window.DGVIEW && DGVIEW.water && DGVIEW.water.si && dvImg('water')); i++) await w(20); await w(300);
+      const G = DGVIEW.water, m = G.si, o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const x = o.getContext('2d'), sc = Math.max(o.width / m.naturalWidth, o.height / m.naturalHeight) * 1.04;
+      x.fillStyle = '#000'; x.fillRect(0, 0, o.width, o.height); x.drawImage(m, (o.width - m.naturalWidth * sc) / 2, (o.height - m.naturalHeight * sc) / 2, m.naturalWidth * sc, m.naturalHeight * sc);
+      const a = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, b = x.getImageData(0, 0, c.width, c.height).data; let d = 0; for (let i = 0; i < a.length; i += 4) d += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
+      return { diff: +(d / (a.length / 4)).toFixed(2), dstr: !!document.querySelector('#dob .dstr') };
+    });
+    if (size.w == 375) await p8.screenshot({ path: path.join(OUT, `dungeon-stair-${size.w}.png`) });
+    const ST2 = await p8.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)); DG.pg = dLen(); dgo(); let e = 0; for (let i = 0; i < 100 && !DG.bs; i++) { if (DG.stE) e = 1; await w(30); } return { e, bs: !!DG.bs }; });
+    await c8.close();
+    add('ダンジョン: 道の終わりは階段の絵(st)に切りかわり、階段の物(.dstr)は出ない', ST.diff < 1 && !ST.dstr && ST2.e && ST2.bs, `st との差 ${ST.diff}・階段の物 ${ST.dstr ? 'あり' : 'なし'}・入る演出 ${ST2.e ? 'あり' : 'なし'} → ${ST2.bs ? 'ボス部屋へ' : '進まない'}`);
+  }
   add('ダンジョン(冒険)のエラー', !errors.length, errors.length ? errors.slice(0, 3).join(' / ') : 'エラーなし');
   await ctx.close();
 }
