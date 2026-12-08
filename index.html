@@ -3945,27 +3945,40 @@ if(!DVL[d]){DVL[d]=1;const e=document.createElement('script');e.src='dgview_'+d+
 // 絵の置き方(画面いっぱい・少し大きめで揺れても端が出ない): 消失点は横がまん中・縦が vy。o: fi=何階目 cam fa=分かれ道の絵の濃さ fp=分かれ道の道 ox,oy=揺れ R=画素の倍率
 function dvLay(G,fi,CW,CH){const im=G.im[fi],iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(CW/iw,CH/ih)*1.04,X0=(CW-iw*s)/2,Y0=(CH-ih*s)/2;return{iw,ih,s,X0,Y0,VX:CW/2,VY:Y0+G.vy[fi]*ih*s,FE:Y0+G.fe[fi]*ih*s}}
 // ふちを楕円でぼかした絵(奥につなげる段に使う。絵ごとに1回だけ作る)
-const DVM=new Map();function dvMask(im){if(DVM.has(im))return DVM.get(im);const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);
+const DVM=new Map();function dvMask(im){if(DVM.has(im))return DVM.get(im);const c=document.createElement('canvas');c.width=im.naturalWidth||im.width;c.height=im.naturalHeight||im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
 x.globalCompositeOperation='destination-in';const w=c.width,h=c.height,g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'#000');g.addColorStop(1-DVW.FEA,'#000');g.addColorStop(1,'rgba(0,0,0,0)');
 x.setTransform(w*.5,0,0,h*.5,w/2,h/2);x.fillStyle=g;x.fillRect(-1,-1,2,2);DVM.set(im,c);return c}
 // 流れる粒: 奥(z 大)から手前へ流れて外へ消える
 let DVP=[],DVPL=null;const dvPNew=()=>{const a=Math.random()*Math.PI*2,r=.5+Math.random()*1.3;return{x:Math.cos(a)*r*1.2,y:Math.sin(a)*r,z:7,s:1.2+Math.random()*1.5}};
 // 道の終わりの絵(分かれ道 fork・階段 st)の消失点の高さ(絵に対する割合)。null=その階のエリアの vy[0]
 const DVEV={fork:.5,st:null};
+// 終わりの絵の合成(エリア・階ごとに 600x800 の canvas に1回だけ作り G.mx にしまう)。E.vy=合成した絵の消失点
+// 階段: その階の通路の絵 f[fi] の上に、st の入口とまわりを楕円(DVSP。cx,cy=中心 rx,ry=半径・絵の割合、fea=ふちのぼかし・半径に対する割合)で切りぬき、たてに vy[fi]-vy[0] ずらしてのせる
+// 分かれ道: fork の上に、手前の床(DVFF.p=多角形・絵の割合、fea=ぼかし・絵のはばに対する割合)だけ f[fi] をのせる
+const DVSP={cx:.5,cy:.46,rx:.23,ry:.21,fea:.35},DVFF={p:[[0,1],[1,1],[1,.9],[.633,.7],[.367,.7],[0,.9]],fea:.047},DVCW=600,DVCH=800;
+function dvMix(G,fi,k){const mx=G.mx||(G.mx={}),key=k+fi;if(mx[key])return mx[key];const W=DVCW,H=DVCH,mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c},
+c=mk(),x=c.getContext('2d'),t=mk(),y=t.getContext('2d'),f=G.im[fi];
+if(k=='st'){const dv=G.vy[fi]-G.vy[0],dy=dv*H;x.drawImage(f,0,0,W,H);y.drawImage(G.si,0,dy,W,H);y.globalCompositeOperation='destination-in';
+const g=y.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'#000');g.addColorStop(1-DVSP.fea,'#000');g.addColorStop(1,'rgba(0,0,0,0)');
+y.setTransform(DVSP.rx*W,0,0,DVSP.ry*H,DVSP.cx*W,(DVSP.cy+dv)*H);y.fillStyle=g;y.fillRect(-1,-1,2,2);c.vy=G.vy[fi];c.cy=DVSP.cy+dv}
+else{x.drawImage(G.fi,0,0,W,H);const b=DVFF.fea*W,M=1e4,P=DVFF.p.map(([a,v])=>[a<=0?-b*2:a>=1?W+b*2:a*W,v>=1?H+b*2:v*H]);// 絵のはしの辺は外へ広げて、はしをぼかさない
+y.shadowColor='#000';y.shadowBlur=b;y.shadowOffsetX=M;y.fillStyle='#000';y.beginPath();P.forEach(([a,v],i)=>i?y.lineTo(a-M,v):y.moveTo(a-M,v));y.fill();
+y.shadowColor='transparent';y.globalCompositeOperation='source-in';y.drawImage(f,0,0,W,H);c.vy=DVEV.fork}
+x.drawImage(t,0,0);mx[key]=c;return c}
 // 終わりの絵の置き方(止め絵と同じ: 画面いっぱい・少し大きめ)。VY=消失点
-function dvLayE(G,E,k,CW,CH){const iw=E.naturalWidth,ih=E.naturalHeight,s=Math.max(CW/iw,CH/ih)*1.04,X0=(CW-iw*s)/2,Y0=(CH-ih*s)/2,v=DVEV[k]!=null?DVEV[k]:G.vy[0];return{iw,ih,s,X0,Y0,VX:CW/2,VY:Y0+v*ih*s}}
+function dvLayE(G,E,k,CW,CH){const iw=E.naturalWidth||E.width,ih=E.naturalHeight||E.height,s=Math.max(CW/iw,CH/ih)*1.04,X0=(CW-iw*s)/2,Y0=(CH-ih*s)/2,v=E.vy!=null?E.vy:DVEV[k]!=null?DVEV[k]:G.vy[0];return{iw,ih,s,X0,Y0,VX:CW/2,VY:Y0+v*ih*s}}
 // o: fi=何階目 cam=進み ed=道の終わり(分かれ道・階段)までの残り(cam の単位。null=なし) ek=終わりの種類(fork/st) fp=分かれ道の道 se=階段に入る演出の進み(0〜1) d=エリア ox,oy=揺れ
 // 終わりの絵は ed が 3段ぶん(3×PER)以内で奥に見えはじめ、大きさ K^(-ed/PER) で近づく(着くと1=止め絵)。終わりの絵より奥の通路の段は描かない
 // 着いて止まったとき・階段に入る演出・演出オフ(DFX.off)・視差効果を減らす設定では、ゆれと粒を出さない
 function dvDraw(x,G,CW,CH,o){const L=dvLay(G,o.fi,CW,CH),im=G.im[o.fi],cam=o.cam||0,u=dfr(cam/DVW.PER),ph=cam/DVW.STEP,
-E=o.ek=='fork'?G.fi:o.ek=='st'?G.si:null,ed=E&&o.ed!=null&&o.ed<=3*DVW.PER?Math.max(0,o.ed):null,arr=ed===0||o.se!=null,
+E=o.ek=='fork'?dvMix(G,o.fi,'fork'):o.ek=='st'&&G.si?dvMix(G,o.fi,'st'):null,ed=E&&o.ed!=null&&o.ed<=3*DVW.PER?Math.max(0,o.ed):null,arr=ed===0||o.se!=null,
 q=DFX.off||arr||matchMedia('(prefers-reduced-motion:reduce)').matches?0:1,by=-Math.abs(Math.sin(Math.PI*ph))*CH*DVW.BOB*q,bx=Math.sin(Math.PI*ph/2)*CW*DVW.SWAY*q;
 o.ox=(o.ox||0)+bx;o.oy=(o.oy||0)+by;L.VY+=by;L.FE+=by;
 x.fillStyle='#000';x.fillRect(0,0,CW,CH);x.imageSmoothingEnabled=true;x.globalAlpha=1;
 const VX=L.VX+o.ox,VY=L.VY-by+o.oy,dr=m=>sc=>x.drawImage(m,VX+(L.X0-L.VX)*sc,VY+(L.Y0-L.VY+by)*sc,L.iw*L.s*sc,L.ih*L.s*sc),
 sz=ed==null?0:Math.pow(DVW.K,-ed/DVW.PER),EL=E&&dvLayE(G,E,o.ek,CW,CH);
-// 終わりの絵の四角(着いたら止め絵の位置。近づくあいだは消失点を通路の消失点から少しずつ自分の消失点へ)
-const er=()=>{const ax=VX+(EL.VX-VX)*sz,ay=VY+(EL.VY-VY)*sz;return arr?[EL.X0+o.ox,EL.Y0+o.oy,EL.iw*EL.s,EL.ih*EL.s]:[ax+(EL.X0-EL.VX)*sz,ay+(EL.Y0-EL.VY)*sz,EL.iw*EL.s*sz,EL.ih*EL.s*sz]};
+// 終わりの絵の四角(着いたら止め絵の位置。近づくあいだは消失点を通路の消失点から少しずつ自分の消失点へ・通路と同じゆれ o.ox,o.oy をつける)
+const er=()=>{const bX=VX-o.ox,bY=VY-o.oy,ax=bX+(EL.VX-bX)*sz+o.ox,ay=bY+(EL.VY-bY)*sz+o.oy;return arr?[EL.X0+o.ox,EL.Y0+o.oy,EL.iw*EL.s,EL.ih*EL.s]:[ax+(EL.X0-EL.VX)*sz,ay+(EL.Y0-EL.VY)*sz,EL.iw*EL.s*sz,EL.ih*EL.s*sz]};
 if(!arr){// 手前の絵(1〜K倍)の奥に、ぼかした同じ絵を 1/K・1/K²・1/K³ の大きさで重ねる(終わりの絵より手前の段だけ)
 const s0=Math.pow(DVW.K,u),mi=dvMask(im);for(let i=0;i<=3;i++){const sc=s0/Math.pow(DVW.K,i);if(sc<sz*.98)break;dr(i?mi:im)(sc)}}
 let R=null;if(E&&ed!=null&&o.se==null){R=er();x.globalAlpha=1;x.drawImage(arr?E:dvMask(E),R[0],R[1],R[2],R[3])}
@@ -3973,7 +3986,7 @@ let R=null;if(E&&ed!=null&&o.se==null){R=er();x.globalAlpha=1;x.drawImage(arr?E:
 if(o.ek=='fork'&&R){const K=DVFK[o.d];if(K&&o.fp)['l','m','r'].forEach((k,i)=>{if(o.fp.includes(k))return;const[ex,ey,ew,eh]=K[i],cx=R[0]+ex*R[2],cy=R[1]+ey*R[3],rx=ew*R[2]*.75,ry=eh*R[3]*.75;
 x.save();x.translate(cx,cy);x.scale(1,ry/rx);const g=x.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(.6,'rgba(0,0,0,.82)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-rx,-rx,rx*2,rx*2);x.restore()})}
 // 階段に入る演出: 止め絵から入口のまん中へ拡大・少し上へ・暗く
-if(o.ek=='st'&&o.se!=null&&E){const[X0,Y0,w,h]=er(),e=o.se<.5?2*o.se*o.se:1-Math.pow(2-2*o.se,2)/2,z=1+(DSTI.z-1)*e,px=X0+DSTI.cx*w,py=Y0+DSTI.cy*h,dy=-DSTI.up*CH*e;
+if(o.ek=='st'&&o.se!=null&&E){const[X0,Y0,w,h]=er(),e=o.se<.5?2*o.se*o.se:1-Math.pow(2-2*o.se,2)/2,z=1+(DSTI.z-1)*e,px=X0+DVSP.cx*w,py=Y0+(E.cy!=null?E.cy:DSTI.cy)*h,dy=-DSTI.up*CH*e;
 x.globalAlpha=1;x.drawImage(E,px+(X0-px)*z,py+(Y0-py)*z+dy,w*z,h*z);x.fillStyle=`rgba(0,0,0,${(DSTI.dk*e).toFixed(3)})`;x.fillRect(0,0,CW,CH)}
 // 流れる粒
 const dc=DVPL==null?0:Math.max(0,Math.min(.2,cam-DVPL));DVPL=cam;

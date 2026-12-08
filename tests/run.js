@@ -2298,8 +2298,8 @@ async function dgCheck(browser) {
       const w = ms => new Promise(r => setTimeout(r, ms)), c = document.getElementById('dcv');
       DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); DG.fl = 2; dfloor(); DG.evs = []; DG.pg = dLen(); dui();
       for (let i = 0; i < 300 && !(window.DGVIEW && DGVIEW.water && DGVIEW.water.si && dvImg('water')); i++) await w(20); await w(300);
-      const G = DGVIEW.water, m = G.si, o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const x = o.getContext('2d'), sc = Math.max(o.width / m.naturalWidth, o.height / m.naturalHeight) * 1.04;
-      x.fillStyle = '#000'; x.fillRect(0, 0, o.width, o.height); x.drawImage(m, (o.width - m.naturalWidth * sc) / 2, (o.height - m.naturalHeight * sc) / 2, m.naturalWidth * sc, m.naturalHeight * sc);
+      const G = DGVIEW.water, m = dvMix(G, 1, 'st'), o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const x = o.getContext('2d'), sc = Math.max(o.width / m.width, o.height / m.height) * 1.04;
+      x.fillStyle = '#000'; x.fillRect(0, 0, o.width, o.height); x.drawImage(m, (o.width - m.width * sc) / 2, (o.height - m.height * sc) / 2, m.width * sc, m.height * sc);
       const a = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, b = x.getImageData(0, 0, c.width, c.height).data; let d = 0; for (let i = 0; i < a.length; i += 4) d += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
       return { diff: +(d / (a.length / 4)).toFixed(2), dstr: !!document.querySelector('#dob .dstr') };
     });
@@ -2315,8 +2315,8 @@ async function dgCheck(browser) {
       const w = ms => new Promise(r => setTimeout(r, ms)), fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), c = document.getElementById('dcv');
       DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); DG.fl = 2; dfloor(); DG.evs = []; DG.pg = dLen() - DVW.PER / DK; dui();
       for (let i = 0; i < 300 && !(window.DGVIEW && DGVIEW.water && DGVIEW.water.si && dvImg('water') && c.classList.contains('im')); i++) await w(20); await w(200);
-      const G = DGVIEW.water, x = c.getContext('2d'), o0 = x.drawImage, ws = []; x.drawImage = function (...a) { if (a[0] === G.si || a[0] === DVM.get(G.si)) ws.push({ m: a[0] === G.si ? 'st' : 'mask', w: a[a.length - 2] }); return o0.apply(this, a); };
-      await fr(); const near = ws.slice(-1)[0], full = Math.max(c.width / G.si.naturalWidth, c.height / G.si.naturalHeight) * 1.04 * G.si.naturalWidth;
+      const G = DGVIEW.water, M = dvMix(G, 1, 'st'), x = c.getContext('2d'), o0 = x.drawImage, ws = []; x.drawImage = function (...a) { if (a[0] === M || a[0] === DVM.get(M)) ws.push({ m: a[0] === M ? 'st' : 'mask', w: a[a.length - 2] }); return o0.apply(this, a); };
+      await fr(); const near = ws.slice(-1)[0], full = Math.max(c.width / M.width, c.height / M.height) * 1.04 * M.width;
       ws.length = 0; DG.pg = dLen(); await fr(); const at = ws.slice(-1)[0]; x.drawImage = o0; return { near, at, full, cw: c.width };
     });
     await pC.evaluate(() => { DG.pg = dLen() - 2 * DVW.PER / DK; });
@@ -2326,6 +2326,20 @@ async function dgCheck(browser) {
     const r1 = AP.near ? AP.near.w / AP.full : 0;
     add('ダンジョン: 階段は奥から近づく(残り1段で画面の1/2.6の大きさ → 着くと止め絵)', AP.near && AP.near.m == 'mask' && Math.abs(r1 - 1 / 2.6) < .02 && AP.near.w < AP.cw && AP.at && AP.at.m == 'st' && Math.abs(AP.at.w - AP.full) < 1,
       `残り1段 ${AP.near ? (AP.near.m == 'mask' ? 'ぼかした絵' : '止め絵') + '・止め絵の ' + r1.toFixed(3) + '倍' : '描いていない'} → 着く ${AP.at ? (AP.at.m == 'st' ? '止め絵' : 'ぼかした絵') + '・はば ' + Math.round(AP.at.w) + '/' + Math.round(AP.full) : '描いていない'}`);
+  }
+  // 階段の合成の絵: 水の第2階層は通路の絵 f[1] に st の入口を楕円で切りぬいてのせた 600x800 の絵を作り、2回目は同じ物(キャッシュ)。消失点は vy[1]
+  {
+    const { ctx: cM, page: pM } = await newPage(browser, size, { reduce: true });
+    await pM.evaluate(k => __T.setup(k, 12), k);
+    const MX = await pM.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)); dvImg('water'); for (let i = 0; i < 300 && !dvImg('water'); i++) await w(20);
+      const G = dvImg('water'), a = dvMix(G, 1, 'st'), b = dvMix(G, 1, 'st'), x = a.getContext('2d'), px = (u, v) => [...x.getImageData(Math.round(u * 600), Math.round(v * 800), 1, 1).data.slice(0, 3)];
+      const t = document.createElement('canvas'); t.width = 600; t.height = 800; const y = t.getContext('2d'); y.drawImage(G.im[1], 0, 0, 600, 800); const q = [...y.getImageData(30, 760, 1, 1).data.slice(0, 3)];
+      return { same: a === b, w: a.width, h: a.height, vy: a.vy == G.vy[1], edge: px(.05, .95).join() == q.join(), cache: G.mx && G.mx.st1 === a };
+    });
+    await cM.close();
+    add('ダンジョン: 階段の合成の絵(水の第2階層。600x800・キャッシュ・消失点 vy[1]・はしは通路の絵)', MX.same && MX.cache && MX.w == 600 && MX.h == 800 && MX.vy && MX.edge,
+      `大きさ ${MX.w}x${MX.h}・2回目 ${MX.same ? '同じ物' : '作り直し'}・消失点 ${MX.vy ? 'vy[1]' : 'NG'}・はし ${MX.edge ? '通路の絵' : 'ちがう'}`);
   }
   // 階層を選んで試す: 第12階層を選ぶと入口から歩き始め、終わったら(ひきかえす)本当の記録は元のまま
   {
