@@ -2324,6 +2324,22 @@ async function dgCheck(browser) {
     add('ダンジョン: 階層を選んで試す(第12階層の入口から歩き、終わると記録は元のまま)', FT.fl == 12 && FT.run && FT.pg > 0 && FT.full && FT.badge && FT.same && !FT.gaT && !FT.bk,
       `第${FT.fl}階層・${FT.run ? '歩いている' : '止まっている'}(進み ${(+FT.pg).toFixed(1)})・HP/MP ${FT.full ? '満タン' : 'NG'}・おためし中 ${FT.badge ? 'あり' : 'なし'}・記録 ${FT.same ? '元のまま' : '変わった'}・おためしの印 ${FT.gaT || FT.bk ? '残った' : '消えた'}`);
   }
+  // 歩き方: 道の先は同じ絵を 1/K ずつ小さくして3段つなぐ(DVZ の 1.25倍→もどる重ね合わせはない)。分かれ道の止め絵では粒を出さない
+  {
+    const { ctx: cA, page: pA } = await newPage(browser, size, { reduce: false });
+    await pA.evaluate(k => __T.setup(k, 12), k);
+    const WK = await pA.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)); DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop();
+      for (let i = 0; i < 300 && !dvImg('water'); i++) await w(20); const G = dvImg('water'), c = document.createElement('canvas'); c.width = 300; c.height = 400; const x = c.getContext('2d'), ws = [], o0 = x.drawImage, f0 = x.fillRect; let px = 0;
+      x.drawImage = function (...a) { ws.push(a[a.length - 2]); return o0.apply(this, a); }; x.fillRect = function (...a) { if (a[2] < 20) px++; return f0.apply(this, a); };
+      const r = { dvz: typeof DVZ != 'undefined' }; dvDraw(x, G, 300, 400, { fi: 0, cam: 1.3, d: 'water', ox: 0, oy: 0 }); dvDraw(x, G, 300, 400, { fi: 0, cam: 1.4, d: 'water', ox: 0, oy: 0 });
+      r.n = ws.length; r.rat = ws.slice(0, 4).map((v, i, a) => i ? +(a[i - 1] / v).toFixed(2) : 1).slice(1); r.px = px;
+      px = 0; dvDraw(x, G, 300, 400, { fi: 0, cam: 1.5, d: 'water', ox: 0, oy: 0, fa: 1, fp: ['l', 'm', 'r'] }); r.pxF = px; return r;
+    });
+    await cA.close();
+    add('ダンジョン: 歩き方は同じ絵を奥に3段つなぐ(DVZ の重ね合わせなし・分かれ道では粒なし)', !WK.dvz && WK.n == 8 && WK.rat.every(v => v == 2.6) && WK.px > 0 && WK.pxF == 0,
+      `DVZ ${WK.dvz ? 'あり' : 'なし'}・1回に描く絵 ${WK.n / 2}枚・段ごとの倍率 ${WK.rat.join('/')}・粒 ${WK.px}個 → 分かれ道 ${WK.pxF}個`);
+  }
   add('ダンジョン(冒険)のエラー', !errors.length, errors.length ? errors.slice(0, 3).join(' / ') : 'エラーなし');
   await ctx.close();
 }
