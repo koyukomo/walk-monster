@@ -2340,6 +2340,19 @@ async function dgCheck(browser) {
     add('ダンジョン: 歩き方は同じ絵を奥に3段つなぐ(DVZ の重ね合わせなし・分かれ道では粒なし)', !WK.dvz && WK.n == 8 && WK.rat.every(v => v == 2.6) && WK.px > 0 && WK.pxF == 0,
       `DVZ ${WK.dvz ? 'あり' : 'なし'}・1回に描く絵 ${WK.n / 2}枚・段ごとの倍率 ${WK.rat.join('/')}・粒 ${WK.px}個 → 分かれ道 ${WK.pxF}個`);
   }
+  // ダンジョンのバトルの背景: 風の第7階層のふつうの戦闘は、その階の通路の絵(f[1])を #ar の背景にする
+  {
+    const { ctx: cB, page: pB } = await newPage(browser, size, { reduce: true });
+    await pB.evaluate(k => __T.setup(k, 12), k);
+    const BG = await pB.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)); window.DAUTO = () => 'go'; DFX.off = 1; DENC.foe = DENC.trp = 0; S.dgSteps = 1e6; S.dg = null; openDungeon(); dstop(); DG.fl = 7; dfloor(); DG.evs = [];
+      for (let i = 0; i < 300 && !dvImg('wind'); i++) await w(20); devent('foe'); for (let i = 0; i < 200 && !(BT && !$('ob').hidden && !BT.busy); i++) await w(30); await w(500);
+      const a = $('ar'), bg = a.style.background; return { bgi: a.dataset.bgi, img: bg.includes(DGVIEW.wind.f[1].slice(0, 200)), dun: !!(BT && BT.dun) };
+    });
+    if (size.w == 375) await pB.screenshot({ path: path.join(OUT, `dungeon-battle-bg-${size.w}.png`) });
+    await cB.close();
+    add('ダンジョン: バトルの背景にその階の通路の絵が入る(風の第7階層)', BG.dun && BG.bgi == 'f1' && BG.img, `バトル ${BG.dun ? 'ダンジョン' : 'NG'}・背景 ${BG.bgi || 'dcave'}・通路の絵 ${BG.img ? 'あり' : 'なし'}`);
+  }
   add('ダンジョン(冒険)のエラー', !errors.length, errors.length ? errors.slice(0, 3).join(' / ') : 'エラーなし');
   await ctx.close();
 }

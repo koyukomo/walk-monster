@@ -2604,13 +2604,22 @@ addEventListener('resize',hbg);
 // 修行バトルの背景。下から 地面→丘→山→雲→空
 // 地平線(山のふもと)は敵の絵の見えている下端=敵の足元。手前の地面に敵と味方が立つ。大きい画面は空だけが伸びる
 const vis=sp=>{let b=null;sp.querySelectorAll('svg *,img').forEach(e=>{const q=e.getBoundingClientRect();if(!q.width&&!q.height)return;b=b?{l:Math.min(b.l,q.left),r:Math.max(b.r,q.right),b:Math.max(b.b,q.bottom)}:{l:q.left,r:q.right,b:q.bottom}});return b};
-function abg(on){const a=$('ar'),c=$('abg');a.classList.toggle('px',!!on);c.hidden=!on;if(!on){a.style.background='';return}
+// ダンジョンのバトルの背景の絵(通路の絵・守護者の部屋 gr): はば=#ar のはば×BGZ、絵のたて fe+(1-fe)×BGT が敵の絵の下のはし、横はまん中から敵のまん中へ BGX だけ寄せる
+// BGS=敵の足もとの影のはば(敵の絵のはばに対する割合)・BGA=影の濃さ・BGD=上に重ねる黒の濃さ
+const BGZ=1.25,BGT=.2,BGX=.35,BGS=.64,BGA=.38,BGD=.2;
+function abgImg(a,A,VE){if(!VE)return 0;const Q=DPAL[dfp().pal],G=dvImg(Q.d);if(!G)return 0;const fi=(DG.fl-1)%5,gr=!!DG.bs&&!!dbe().ga&&!!G.gi,im=gr?G.gi:G.im[fi],src=gr?G.gr:G.f[fi],fe=G.fe[gr?4:fi];
+const AW=a.clientWidth,w=AW*BGZ,h=w*im.naturalHeight/im.naturalWidth,ox=A.left+a.clientLeft,oy=A.top+a.clientTop,ecx=(VE.l+VE.r)/2-ox,eb=VE.b-oy,X=AW/2+(ecx-AW/2)*BGX-w/2,Y=eb-(fe+(1-fe)*BGT)*h,
+rx=(VE.r-VE.l)*BGS/2,ry=rx*.28;
+a.style.background=`linear-gradient(rgba(0,0,0,${BGD}),rgba(0,0,0,${BGD})),radial-gradient(${rx.toFixed(1)}px ${ry.toFixed(1)}px at ${ecx.toFixed(1)}px ${eb.toFixed(1)}px,rgba(0,0,0,${BGA}),rgba(0,0,0,${(BGA*.6).toFixed(2)}) 55%,rgba(0,0,0,0)),url("${src}") ${X.toFixed(1)}px ${Y.toFixed(1)}px/${w.toFixed(1)}px ${h.toFixed(1)}px no-repeat,#000`;
+a.dataset.bgi=gr?'gr':'f'+fi;return 1}
+function abg(on){const a=$('ar'),c=$('abg');delete a.dataset.bgi;a.classList.toggle('px',!!on);c.hidden=!on;if(!on){a.style.background='';return}
 a.querySelectorAll('.spr img').forEach(i=>{if(!i.complete)i.addEventListener('load',()=>abg(1),{once:true})});
 const W=128,k=a.clientWidth/W;if(!k)return;const H=Math.ceil(a.clientHeight/k),A=a.getBoundingClientRect(),y0=A.top+a.clientTop,row=y=>H-(a.clientHeight-(y-y0))/k,
 VE=vis($('esp')),gy=Math.round(row(VE?VE.b:$('esp').getBoundingClientRect().bottom))+1,T=pxT(),P=PXP[T];
 const g=pxCv(c,W,H,k),{x,px,R}=g;
 // ダンジョン中: その層の洞くつ(ボス戦はボス部屋)
-if(BT.col){a.style.background=window.COLART?`#3a2614 url(${COLART.bg}) center/cover no-repeat`:'#3a2614'}else if(BT.dun&&DG){const Q=DPAL[dfp().pal],bs=!!DG.bs;a.style.background=`rgb(${Q.fog})`;dcave(x,W,H,{P:Q,cam:0,hw:bs?2.6:1.5,ch:bs?2:1.1,end:bs?9:1e9,cy:gy-H*.14,t:0,boss:bs})}else{
+if(BT.col){a.style.background=window.COLART?`#3a2614 url(${COLART.bg}) center/cover no-repeat`:'#3a2614'}else if(BT.dun&&DG&&abgImg(a,A,VE)){x.clearRect(0,0,W,H);const v=vis($('psp'));if(v)pxShadow(x,((v.l+v.r)/2-A.left-a.clientLeft)/k,row(v.b)-1,Math.max(3,(v.r-v.l)/k*.36));return}
+else if(BT.dun&&DG){const Q=DPAL[dfp().pal],bs=!!DG.bs;a.style.background=`rgb(${Q.fog})`;dcave(x,W,H,{P:Q,cam:0,hw:bs?2.6:1.5,ch:bs?2:1.1,end:bs?9:1e9,cy:gy-H*.14,t:0,boss:bs})}else{
 a.style.background=P.sky[4];pxSky(g,W,gy,T,P);
 // 地面: 奥は細かく暗め、手前は大きいドット。しま模様は奥ほど細い(遠近)
 const G=H-gy;for(let j=gy;j<H;j++){const t=(j-gy+.5)/G,d=Math.floor(1.6/(t+.12));px(0,j,d%2?P.gd:P.gr,W,1)}
