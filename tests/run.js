@@ -2296,17 +2296,36 @@ async function dgCheck(browser) {
     await p8.evaluate(k => __T.setup(k, 12), k);
     const ST = await p8.evaluate(async () => {
       const w = ms => new Promise(r => setTimeout(r, ms)), c = document.getElementById('dcv');
-      DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); DG.fl = 2; dfloor(); DG.evs = []; DG.pg = dLen() - .3; dui();
+      DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); DG.fl = 2; dfloor(); DG.evs = []; DG.pg = dLen(); dui();
       for (let i = 0; i < 300 && !(window.DGVIEW && DGVIEW.water && DGVIEW.water.si && dvImg('water')); i++) await w(20); await w(300);
       const G = DGVIEW.water, m = G.si, o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const x = o.getContext('2d'), sc = Math.max(o.width / m.naturalWidth, o.height / m.naturalHeight) * 1.04;
       x.fillStyle = '#000'; x.fillRect(0, 0, o.width, o.height); x.drawImage(m, (o.width - m.naturalWidth * sc) / 2, (o.height - m.naturalHeight * sc) / 2, m.naturalWidth * sc, m.naturalHeight * sc);
       const a = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, b = x.getImageData(0, 0, c.width, c.height).data; let d = 0; for (let i = 0; i < a.length; i += 4) d += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
       return { diff: +(d / (a.length / 4)).toFixed(2), dstr: !!document.querySelector('#dob .dstr') };
     });
-    if (size.w == 375) await p8.screenshot({ path: path.join(OUT, `dungeon-stair-${size.w}.png`) });
     const ST2 = await p8.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)); DG.pg = dLen(); dgo(); let e = 0; for (let i = 0; i < 100 && !DG.bs; i++) { if (DG.stE) e = 1; await w(30); } return { e, bs: !!DG.bs }; });
     await c8.close();
     add('ダンジョン: 道の終わりは階段の絵(st)に切りかわり、階段の物(.dstr)は出ない', ST.diff < 1 && !ST.dstr && ST2.e && ST2.bs, `st との差 ${ST.diff}・階段の物 ${ST.dstr ? 'あり' : 'なし'}・入る演出 ${ST2.e ? 'あり' : 'なし'} → ${ST2.bs ? 'ボス部屋へ' : '進まない'}`);
+  }
+  // 階段が奥から近づく: 残り1段ぶん(PER)では st のぼかした絵が画面の 1/K の大きさで描かれ、着くと止め絵(画面いっぱい)
+  {
+    const { ctx: cC, page: pC } = await newPage(browser, size, { reduce: false });
+    await pC.evaluate(k => __T.setup(k, 12), k);
+    const AP = await pC.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), c = document.getElementById('dcv');
+      DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); DG.fl = 2; dfloor(); DG.evs = []; DG.pg = dLen() - DVW.PER / DK; dui();
+      for (let i = 0; i < 300 && !(window.DGVIEW && DGVIEW.water && DGVIEW.water.si && dvImg('water') && c.classList.contains('im')); i++) await w(20); await w(200);
+      const G = DGVIEW.water, x = c.getContext('2d'), o0 = x.drawImage, ws = []; x.drawImage = function (...a) { if (a[0] === G.si || a[0] === DVM.get(G.si)) ws.push({ m: a[0] === G.si ? 'st' : 'mask', w: a[a.length - 2] }); return o0.apply(this, a); };
+      await fr(); const near = ws.slice(-1)[0], full = Math.max(c.width / G.si.naturalWidth, c.height / G.si.naturalHeight) * 1.04 * G.si.naturalWidth;
+      ws.length = 0; DG.pg = dLen(); await fr(); const at = ws.slice(-1)[0]; x.drawImage = o0; return { near, at, full, cw: c.width };
+    });
+    await pC.evaluate(() => { DG.pg = dLen() - 2 * DVW.PER / DK; });
+    await pC.waitForTimeout(300);
+    if (size.w == 375) await pC.screenshot({ path: path.join(OUT, `dungeon-stair-${size.w}.png`) });
+    await cC.close();
+    const r1 = AP.near ? AP.near.w / AP.full : 0;
+    add('ダンジョン: 階段は奥から近づく(残り1段で画面の1/2.6の大きさ → 着くと止め絵)', AP.near && AP.near.m == 'mask' && Math.abs(r1 - 1 / 2.6) < .02 && AP.near.w < AP.cw && AP.at && AP.at.m == 'st' && Math.abs(AP.at.w - AP.full) < 1,
+      `残り1段 ${AP.near ? (AP.near.m == 'mask' ? 'ぼかした絵' : '止め絵') + '・止め絵の ' + r1.toFixed(3) + '倍' : '描いていない'} → 着く ${AP.at ? (AP.at.m == 'st' ? '止め絵' : 'ぼかした絵') + '・はば ' + Math.round(AP.at.w) + '/' + Math.round(AP.full) : '描いていない'}`);
   }
   // 階層を選んで試す: 第12階層を選ぶと入口から歩き始め、終わったら(ひきかえす)本当の記録は元のまま
   {
@@ -2334,7 +2353,7 @@ async function dgCheck(browser) {
       x.drawImage = function (...a) { ws.push(a[a.length - 2]); return o0.apply(this, a); }; x.fillRect = function (...a) { if (a[2] < 20) px++; return f0.apply(this, a); };
       const r = { dvz: typeof DVZ != 'undefined' }; dvDraw(x, G, 300, 400, { fi: 0, cam: 1.3, d: 'water', ox: 0, oy: 0 }); dvDraw(x, G, 300, 400, { fi: 0, cam: 1.4, d: 'water', ox: 0, oy: 0 });
       r.n = ws.length; r.rat = ws.slice(0, 4).map((v, i, a) => i ? +(a[i - 1] / v).toFixed(2) : 1).slice(1); r.px = px;
-      px = 0; dvDraw(x, G, 300, 400, { fi: 0, cam: 1.5, d: 'water', ox: 0, oy: 0, fa: 1, fp: ['l', 'm', 'r'] }); r.pxF = px; return r;
+      px = 0; dvDraw(x, G, 300, 400, { fi: 0, cam: 1.5, d: 'water', ox: 0, oy: 0, ek: 'fork', ed: 0, fp: ['l', 'm', 'r'] }); r.pxF = px; return r;
     });
     await cA.close();
     add('ダンジョン: 歩き方は同じ絵を奥に3段つなぐ(DVZ の重ね合わせなし・分かれ道では粒なし)', !WK.dvz && WK.n == 8 && WK.rat.every(v => v == 2.6) && WK.px > 0 && WK.pxF == 0,

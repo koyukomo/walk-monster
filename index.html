@@ -3293,9 +3293,9 @@ DSTEP={pg:1,mv:.25,wt:.35},dCost=()=>Math.round(DSTP*(gemOn('walk')?1-GEMV.walk:
 dsp=k=>k>=DSN()?DG.s1:DG.s0+(DG.s1-DG.s0)*(1-Math.cos(Math.PI*k/DSN()))/2;
 // 歩くときの揺れ(画面の幅に対する割合。酔わないよう小さめ): x=左右(右足・左足で交互)、up=踏み出しで少し上がる、dip=着地で沈む。止まっているとき・視差効果を減らす設定では揺れない
 const DBOB={x:.012,up:.004,dip:.009};
-// 階段のつきあたりの絵(DGVIEW[エリア].st。守護者の階層=5の倍数は今まで通りの階段の物): fa=道の終わりの何歩手前から重ねはじめるか fe=何歩手前で切りかえ終わるか(画面の歩。そこからは止め絵)
+// 階段のつきあたりの絵(DGVIEW[エリア].st。守護者の階層=5の倍数は今まで通りの階段の物)。奥から近づく見せ方は dvDraw(DVW・DVEV)
 // 入る演出: t=時間(ミリ秒) z=拡大 cx,cy=入口のまん中(絵に対する割合) up=上へ動く量(画面の高さの割合) dk=最後の暗さ n=のぼる足音の数
-const DSTI={fa:2,fe:.5,t:1200,z:1.6,cx:.5,cy:.53,up:.06,dk:.85,n:4},
+const DSTI={t:1200,z:1.6,cx:.5,cy:.53,up:.06,dk:.85,n:4},
 dStImg=()=>{if(!DG||DG.fl%DGCK==0||DG.bs||DG.para)return null;const G=dvImg(DPAL[dfp().pal].d);return G&&G.si?G:null};
 // 階段に着いた: 絵のときは入る演出(DG.stE=始めた時刻)をしてから次へ
 async function dstairIn(){DG.stE=performance.now();for(let i=0;i<DSTI.n;i++)setTimeout(()=>AU.sfx('stup',i),i*DSTI.t/DSTI.n);await wait(DSTI.t);DG.stE=0}
@@ -3950,26 +3950,36 @@ x.globalCompositeOperation='destination-in';const w=c.width,h=c.height,g=x.creat
 x.setTransform(w*.5,0,0,h*.5,w/2,h/2);x.fillStyle=g;x.fillRect(-1,-1,2,2);DVM.set(im,c);return c}
 // 流れる粒: 奥(z 大)から手前へ流れて外へ消える
 let DVP=[],DVPL=null;const dvPNew=()=>{const a=Math.random()*Math.PI*2,r=.5+Math.random()*1.3;return{x:Math.cos(a)*r*1.2,y:Math.sin(a)*r,z:7,s:1.2+Math.random()*1.5}};
-// 分かれ道(fa)・階段(sa・se)の止め絵とボス部屋(dvStill)には、ゆれと粒を出さない。演出オフ(DFX.off)・視差効果を減らす設定でも出さない
+// 道の終わりの絵(分かれ道 fork・階段 st)の消失点の高さ(絵に対する割合)。null=その階のエリアの vy[0]
+const DVEV={fork:.5,st:null};
+// 終わりの絵の置き方(止め絵と同じ: 画面いっぱい・少し大きめ)。VY=消失点
+function dvLayE(G,E,k,CW,CH){const iw=E.naturalWidth,ih=E.naturalHeight,s=Math.max(CW/iw,CH/ih)*1.04,X0=(CW-iw*s)/2,Y0=(CH-ih*s)/2,v=DVEV[k]!=null?DVEV[k]:G.vy[0];return{iw,ih,s,X0,Y0,VX:CW/2,VY:Y0+v*ih*s}}
+// o: fi=何階目 cam=進み ed=道の終わり(分かれ道・階段)までの残り(cam の単位。null=なし) ek=終わりの種類(fork/st) fp=分かれ道の道 se=階段に入る演出の進み(0〜1) d=エリア ox,oy=揺れ
+// 終わりの絵は ed が 3段ぶん(3×PER)以内で奥に見えはじめ、大きさ K^(-ed/PER) で近づく(着くと1=止め絵)。終わりの絵より奥の通路の段は描かない
+// 着いて止まったとき・階段に入る演出・演出オフ(DFX.off)・視差効果を減らす設定では、ゆれと粒を出さない
 function dvDraw(x,G,CW,CH,o){const L=dvLay(G,o.fi,CW,CH),im=G.im[o.fi],cam=o.cam||0,u=dfr(cam/DVW.PER),ph=cam/DVW.STEP,
-q=DFX.off||matchMedia('(prefers-reduced-motion:reduce)').matches?0:1-Math.max(Math.min(1,o.fa||0),Math.min(1,o.sa||0),o.se!=null?1:0),by=-Math.abs(Math.sin(Math.PI*ph))*CH*DVW.BOB*q,bx=Math.sin(Math.PI*ph/2)*CW*DVW.SWAY*q;
+E=o.ek=='fork'?G.fi:o.ek=='st'?G.si:null,ed=E&&o.ed!=null&&o.ed<=3*DVW.PER?Math.max(0,o.ed):null,arr=ed===0||o.se!=null,
+q=DFX.off||arr||matchMedia('(prefers-reduced-motion:reduce)').matches?0:1,by=-Math.abs(Math.sin(Math.PI*ph))*CH*DVW.BOB*q,bx=Math.sin(Math.PI*ph/2)*CW*DVW.SWAY*q;
 o.ox=(o.ox||0)+bx;o.oy=(o.oy||0)+by;L.VY+=by;L.FE+=by;
-x.fillStyle='#000';x.fillRect(0,0,CW,CH);x.imageSmoothingEnabled=true;
-const VX=L.VX+o.ox,VY=L.VY-by+o.oy,dr=m=>sc=>x.drawImage(m,VX+(L.X0-L.VX)*sc,VY+(L.Y0-L.VY+by)*sc,L.iw*L.s*sc,L.ih*L.s*sc);
-// 手前の絵(1〜K倍)の奥に、ぼかした同じ絵を 1/K・1/K²・1/K³ の大きさで重ねる
-const s0=Math.pow(DVW.K,u),mi=dvMask(im);x.globalAlpha=1;dr(im)(s0);for(let i=1;i<=3;i++)dr(mi)(s0/Math.pow(DVW.K,i));
+x.fillStyle='#000';x.fillRect(0,0,CW,CH);x.imageSmoothingEnabled=true;x.globalAlpha=1;
+const VX=L.VX+o.ox,VY=L.VY-by+o.oy,dr=m=>sc=>x.drawImage(m,VX+(L.X0-L.VX)*sc,VY+(L.Y0-L.VY+by)*sc,L.iw*L.s*sc,L.ih*L.s*sc),
+sz=ed==null?0:Math.pow(DVW.K,-ed/DVW.PER),EL=E&&dvLayE(G,E,o.ek,CW,CH);
+// 終わりの絵の四角(着いたら止め絵の位置。近づくあいだは消失点を通路の消失点から少しずつ自分の消失点へ)
+const er=()=>{const ax=VX+(EL.VX-VX)*sz,ay=VY+(EL.VY-VY)*sz;return arr?[EL.X0+o.ox,EL.Y0+o.oy,EL.iw*EL.s,EL.ih*EL.s]:[ax+(EL.X0-EL.VX)*sz,ay+(EL.Y0-EL.VY)*sz,EL.iw*EL.s*sz,EL.ih*EL.s*sz]};
+if(!arr){// 手前の絵(1〜K倍)の奥に、ぼかした同じ絵を 1/K・1/K²・1/K³ の大きさで重ねる(終わりの絵より手前の段だけ)
+const s0=Math.pow(DVW.K,u),mi=dvMask(im);for(let i=0;i<=3;i++){const sc=s0/Math.pow(DVW.K,i);if(sc<sz*.98)break;dr(i?mi:im)(sc)}}
+let R=null;if(E&&ed!=null&&o.se==null){R=er();x.globalAlpha=1;x.drawImage(arr?E:dvMask(E),R[0],R[1],R[2],R[3])}
+// 2本の分かれ道: 使わない入口を暗くする(近づくあいだも)
+if(o.ek=='fork'&&R){const K=DVFK[o.d];if(K&&o.fp)['l','m','r'].forEach((k,i)=>{if(o.fp.includes(k))return;const[ex,ey,ew,eh]=K[i],cx=R[0]+ex*R[2],cy=R[1]+ey*R[3],rx=ew*R[2]*.75,ry=eh*R[3]*.75;
+x.save();x.translate(cx,cy);x.scale(1,ry/rx);const g=x.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(.6,'rgba(0,0,0,.82)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-rx,-rx,rx*2,rx*2);x.restore()})}
+// 階段に入る演出: 止め絵から入口のまん中へ拡大・少し上へ・暗く
+if(o.ek=='st'&&o.se!=null&&E){const[X0,Y0,w,h]=er(),e=o.se<.5?2*o.se*o.se:1-Math.pow(2-2*o.se,2)/2,z=1+(DSTI.z-1)*e,px=X0+DSTI.cx*w,py=Y0+DSTI.cy*h,dy=-DSTI.up*CH*e;
+x.globalAlpha=1;x.drawImage(E,px+(X0-px)*z,py+(Y0-py)*z+dy,w*z,h*z);x.fillStyle=`rgba(0,0,0,${(DSTI.dk*e).toFixed(3)})`;x.fillRect(0,0,CW,CH)}
+// 流れる粒
 const dc=DVPL==null?0:Math.max(0,Math.min(.2,cam-DVPL));DVPL=cam;
 if(q>0){const KK=CW*.35;while(DVP.length<DVW.NP){const p=dvPNew();p.z=.4+Math.random()*6.6;DVP.push(p)}x.fillStyle=DVPC[o.d]||'#fff';
-for(const p of DVP){p.z-=dc*2.2;if(p.z<.35)Object.assign(p,dvPNew());if(p.z>6)continue;const sx=VX+p.x/p.z*KK,sy=VY+p.y/p.z*KK,sz=Math.max(1.5,p.s*3/p.z);
-x.globalAlpha=q*Math.min(.8,(7-p.z)/3)*(p.z<.8?p.z/.8:1);x.fillRect(Math.round(sx),Math.round(sy),sz,sz)}}
-if(o.fa>0){const fl=G.fi,fw=fl.naturalWidth,fh=fl.naturalHeight,s=Math.max(CW/fw,CH/fh)*1.04,X0=(CW-fw*s)/2+o.ox,Y0=(CH-fh*s)/2+o.oy;x.globalAlpha=Math.min(1,o.fa);x.drawImage(fl,X0,Y0,fw*s,fh*s);
-const K=DVFK[o.d];if(K&&o.fp)['l','m','r'].forEach((k,i)=>{if(o.fp.includes(k))return;const[ex,ey,ew,eh]=K[i],cx=X0+ex*fw*s,cy=Y0+ey*fh*s,rx=ew*fw*s*.75,ry=eh*fh*s*.75;
-x.save();x.translate(cx,cy);x.scale(1,ry/rx);const g=x.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(.6,'rgba(0,0,0,.82)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-rx,-rx,rx*2,rx*2);x.restore()})}
-// 階段のつきあたりの絵: sa=重ねる濃さ(道の終わりに近づくと 0→1。分かれ道と同じ置き方の止め絵)。se=入る演出の進み(0〜1。入口のまん中へ拡大・少し上へ・暗く)
-if(G.si&&(o.sa>0||o.se!=null)){const m=G.si,mw=m.naturalWidth,mh=m.naturalHeight,s=Math.max(CW/mw,CH/mh)*1.04,X0=(CW-mw*s)/2+o.ox,Y0=(CH-mh*s)/2+o.oy;
-if(o.se!=null){const e=o.se<.5?2*o.se*o.se:1-Math.pow(2-2*o.se,2)/2,z=1+(DSTI.z-1)*e,px=X0+DSTI.cx*mw*s,py=Y0+DSTI.cy*mh*s,dy=-DSTI.up*CH*e;
-x.globalAlpha=1;x.drawImage(m,px+(X0-px)*z,py+(Y0-py)*z+dy,mw*s*z,mh*s*z);x.fillStyle=`rgba(0,0,0,${(DSTI.dk*e).toFixed(3)})`;x.fillRect(0,0,CW,CH)}
-else{x.globalAlpha=Math.min(1,o.sa);x.drawImage(m,X0,Y0,mw*s,mh*s)}}
+for(const p of DVP){p.z-=dc*2.2;if(p.z<.35)Object.assign(p,dvPNew());if(p.z>6)continue;const sx=VX+p.x/p.z*KK,sy=VY+p.y/p.z*KK,sz2=Math.max(1.5,p.s*3/p.z);
+x.globalAlpha=q*Math.min(.8,(7-p.z)/3)*(p.z<.8?p.z/.8:1);x.fillRect(Math.round(sx),Math.round(sy),sz2,sz2)}}
 x.globalAlpha=1;return L}
 // ボス部屋の止め絵(通路と同じ切り取り方・拡大も揺れもなし)。gr=守護者の部屋の絵、なければその階の通路の絵
 function dvStill(x,G,CW,CH,fi,gr){const L=dvLay(G,fi,CW,CH),im=gr?G.gi:G.im[fi];x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,CW,CH);x.imageSmoothingEnabled=true;x.drawImage(im,L.X0,L.Y0,L.iw*L.s,L.ih*L.s);L.gr=!!gr;return L}
@@ -3986,7 +3996,7 @@ if(DG.pg!=V.pg||DG.sk!=V.sk){V.pg=DG.pg;V.sk=DG.sk;V.tc=T}
 const bs=!!DG.bs,fw=bs?null:DG.fkCur||DG.evs.find(e=>!e.done&&e.k=='frk'),fk=Math.min(1,(T-V.tc)/50),mv=!DG.pause&&DG.sk<DSN()&&DG.s1>DG.s0,pg=bs?0:mv?dsp(DG.sk+fk):DG.pg,
 ld=(DG.sk-DSN()+fk)*.05,t=T/1000,still=rm||bs||DG.pause,ph=mv?Math.min(1,(DG.sk+fk)/DSN()):0,side=Math.floor(DG.s0||0)%2?1:-1,
 by=still?0:mv?-Math.sin(Math.PI*ph)*W*DBOB.up:DG.s1>DG.s0&&ld>=0&&ld<.2?Math.sin(Math.PI*ld/.2)*W*DBOB.dip:0,bx=still||!mv?0:side*Math.sin(Math.PI*ph)*W*DBOB.x,cy=H*.42+by;V.bx=bx;V.by=by;
-const fi=(DG.fl-1)%5,dl=fw?fw.at-pg:9,fa=DG.fkCur?1:Math.max(0,Math.min(1,1-dl/1.5)),GA=bs&&dbe().ga,SI=!bs&&!fw&&GV&&GV.si&&DG.fl%DGCK!=0,sa=SI?Math.max(0,Math.min(1,(DSTI.fa-(dLen()-pg))/(DSTI.fa-DSTI.fe))):0,se=SI&&DG.stE?Math.min(1,(T-DG.stE)/DSTI.t):null,GL=GV&&(bs?dvStill(c.getContext('2d'),GV,CW,CH,fi,GA&&GV.gi):dvDraw(c.getContext('2d'),GV,CW,CH,{sa,se,fi,cam:pg*DK,fa:fw?fa:0,fp:fw&&(fw.p||['l','m','r']),d:P.d,ox:bx*k*R,oy:by*k*R}));
+const fi=(DG.fl-1)%5,dl=fw?fw.at-pg:9,GA=bs&&dbe().ga,SI=!bs&&!fw&&GV&&GV.si&&DG.fl%DGCK!=0,ek=fw?'fork':SI?'st':null,ed=fw?(DG.fkCur?0:Math.max(0,dl*DK)):SI?Math.max(0,(dLen()-pg)*DK):null,se=SI&&DG.stE?Math.min(1,(T-DG.stE)/DSTI.t):null,GL=GV&&(bs?dvStill(c.getContext('2d'),GV,CW,CH,fi,GA&&GV.gi):dvDraw(c.getContext('2d'),GV,CW,CH,{ek,ed,se,fi,cam:pg*DK,fp:fw&&(fw.p||['l','m','r']),d:P.d,ox:bx*k*R,oy:by*k*R}));
 if(!GV)dcave(c.getContext('2d'),W,H,{P,cam:pg*DK,hw:bs?2.2:1,ch:bs?1.7:.7,end:bs?12:fw?fw.at*DK+DEV+1:dLen()*DK+DEV+1.2,st:!bs&&!fw,fork:fw&&fw.p,cy,t,boss:bs,sx:bx});
 // イベント: 止まる位置(DEV)でちょうど目の前。奥ほど小さく暗い
 // 絵のとき: 床の高さ=画面の高さ×DVFL−消失点の高さ を基準に、奥(fe の高さ)から出てきて近づくほど大きく・はっきり(br=1 は暗くしない)
