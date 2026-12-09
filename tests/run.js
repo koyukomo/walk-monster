@@ -1454,7 +1454,7 @@ async function battleCheck(browser) {
   // ダンジョンの一人称視点: 層ごとの色・奥に見える敵・なめらかさ
   const V = await page.evaluate(async () => {
     const fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    DPAL.forEach(P => { if (P) DVL[P.d] = 2; }); window.DGVIEW = {}; // 通路の絵を読まず、コードで描く通路(dcave)で測る
+    DPAL.forEach(P => { if (P) DVL[P.d] = 2; }); window.DGVIEW = {}; window.CVVIEW = {}; // 通路の絵を読まず、コードで描く通路(dcave)で測る
     S.dg = null; openDungeon(); dstop();
     const avg = () => { const c = document.getElementById('dcv'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let r = 0, g = 0, b = 0;
       for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } const n = d.length / 4; return [r / n, g / n, b / n].map(Math.round); };
@@ -1780,7 +1780,7 @@ async function battleCheck(browser) {
   add('バトル中にオートを切り替えても壊れない', AT.sw.ok, `ON→${AT.sw.t1}ターン目で OFF→待っても${AT.sw.t2}ターン(こうげき${AT.sw.en ? '押せる' : '押せない'})→ON→${AT.sw.t3}ターン`);
   // 分かれ道
   const FK = await page.evaluate(async () => {
-    DPAL.forEach(P => { if (P) DVL[P.d] = 2; }); window.DGVIEW = {}; // 通路の絵を読まず、コードで描く通路(dcave)で測る
+    DPAL.forEach(P => { if (P) DVL[P.d] = 2; }); window.DGVIEW = {}; window.CVVIEW = {}; // 通路の絵を読まず、コードで描く通路(dcave)で測る
     const w = ms => new Promise(r => setTimeout(r, ms)), until = async (f, n = 300) => { for (let i = 0; i < n && !f(); i++) await w(40); return f(); },
       $ = id => document.getElementById(id), oA = window.DAUTO, oR = Math.random, r = { bad: [] };
     if (DAU) dauto(); S.dg = null; openDungeon(); dstop(); clearInterval(DG.iv);
@@ -2212,7 +2212,7 @@ async function dgCheck(browser) {
     await p3.evaluate(k => __T.setup(k, 12), k);
     const GV = await p3.evaluate(async () => {
       const w = ms => new Promise(r => setTimeout(r, ms)), fr = () => new Promise(r => requestAnimationFrame(r)), c = document.getElementById('dcv');
-      DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); DG.evs = [{ at: 200, k: 'box', done: 0 }];
+      DVCV.length = 0; DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); DG.evs = [{ at: 200, k: 'box', done: 0 }];
       for (let i = 0; i < 300 && !c.classList.contains('im'); i++) await w(20);
       const r = { im: c.classList.contains('im'), sc: [...document.scripts].map(e => e.getAttribute('src') || '').filter(x => /dgview_/.test(x)), band: 0 };
       const x = c.getContext('2d'), dark = () => { const d = x.getImageData(0, c.height - 2, c.width, 1).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 6) n++; return n / (d.length / 4); };
@@ -2233,7 +2233,7 @@ async function dgCheck(browser) {
     await p4.evaluate(k => __T.setup(k, 12), k);
     const GR = await p4.evaluate(async () => {
       const w = ms => new Promise(r => setTimeout(r, ms)), c = document.getElementById('dcv');
-      DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); clearInterval(DG.iv); DG.fl = 5; dnext();
+      DVCV.length = 0; DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); clearInterval(DG.iv); DG.fl = 5; dnext();
       for (let i = 0; i < 300 && !(c.classList.contains('im') && DGVIEW.water && DGVIEW.water.gi); i++) await w(20); await w(300);
       const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; dvStill(o.getContext('2d'), DGVIEW.water, o.width, o.height, 4, 1);
       const a = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, b = o.getContext('2d').getImageData(0, 0, c.width, c.height).data; let d = 0; for (let i = 0; i < a.length; i += 4) d += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
@@ -2250,7 +2250,7 @@ async function dgCheck(browser) {
     const GI = await p5.evaluate(async () => {
       const w = ms => new Promise(r => setTimeout(r, ms)), seen = [], snd = [], s0 = AU.sfx; AU.sfx = (n, o) => { snd.push(n + (o ? ':' + o.f : '')); return s0(n, o); };
       DENC.foe = DENC.trp = 0; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); clearInterval(DG.iv); DG.fl = 5; window.DAUTO = () => 'go';
-      for (let i = 0; i < 300 && !(window.DGVIEW && DGVIEW.water && DGVIEW.water.gi && DGVIEW.water.gi.complete); i++) { dvImg('water'); await w(20); }
+      for (let i = 0; i < 300 && !dvImg('water'); i++) await w(20);
       dnext(); const t0 = performance.now();
       while (performance.now() - t0 < 12000 && !(BT && !$('ob').hidden)) { const o = document.getElementById('gov'); const st = !o || o.hidden ? '' : o.querySelector('.gcv') ? 'cv' : o.querySelector('.gsh') ? 'sh' : o.querySelector('.gcut') ? 'cut' : o.classList.contains('grv') ? 'rv' : ''; if (st && seen[seen.length - 1] != st) seen.push(st); await w(30); }
       AU.sfx = s0; return { seen: seen.join('>'), roar: snd.filter(x => /^roar/.test(x)).join(), door: snd.includes('door'), gdoor: !!document.querySelector('.gdoor') };
@@ -2296,7 +2296,7 @@ async function dgCheck(browser) {
     await p8.evaluate(k => __T.setup(k, 12), k);
     const ST = await p8.evaluate(async () => {
       const w = ms => new Promise(r => setTimeout(r, ms)), c = document.getElementById('dcv');
-      DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); DG.fl = 2; dfloor(); DG.evs = []; DG.pg = dLen(); dui();
+      DVCV.length = 0; DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); DG.fl = 2; dfloor(); DG.evs = []; DG.pg = dLen(); dui();
       for (let i = 0; i < 300 && !(window.DGVIEW && DGVIEW.water && DGVIEW.water.si && dvImg('water')); i++) await w(20); await w(300);
       const G = DGVIEW.water, m = dvMix(G, 1, 'st'), o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const x = o.getContext('2d'), sc = Math.max(o.width / m.width, o.height / m.height) * 1.04;
       x.fillStyle = '#000'; x.fillRect(0, 0, o.width, o.height); x.drawImage(m, (o.width - m.width * sc) / 2, (o.height - m.height * sc) / 2, m.width * sc, m.height * sc);
@@ -2313,7 +2313,7 @@ async function dgCheck(browser) {
     await pC.evaluate(k => __T.setup(k, 12), k);
     const AP = await pC.evaluate(async () => {
       const w = ms => new Promise(r => setTimeout(r, ms)), fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), c = document.getElementById('dcv');
-      DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); DG.fl = 2; dfloor(); DG.evs = []; DG.pg = dLen() - DVW.PER / DK; dui();
+      DVCV.length = 0; DENC.foe = DENC.trp = 0; window.DAUTO = null; S.dgSteps = 1e6; S.dg = null; openDungeon(1); dstop(); DG.fl = 2; dfloor(); DG.evs = []; DG.pg = dLen() - DVW.PER / DK; dui();
       for (let i = 0; i < 300 && !(window.DGVIEW && DGVIEW.water && DGVIEW.water.si && dvImg('water') && c.classList.contains('im')); i++) await w(20); await w(200);
       const G = DGVIEW.water, M = dvMix(G, 1, 'st'), x = c.getContext('2d'), o0 = x.drawImage, ws = []; x.drawImage = function (...a) { if (a[0] === M || a[0] === DVM.get(M)) ws.push({ m: a[0] === M ? 'st' : 'mask', w: a[a.length - 2] }); return o0.apply(this, a); };
       await fr(); const near = ws.slice(-1)[0], full = Math.max(c.width / M.width, c.height / M.height) * 1.04 * M.width;
@@ -2332,7 +2332,7 @@ async function dgCheck(browser) {
     const { ctx: cM, page: pM } = await newPage(browser, size, { reduce: true });
     await pM.evaluate(k => __T.setup(k, 12), k);
     const MX = await pM.evaluate(async () => {
-      const w = ms => new Promise(r => setTimeout(r, ms)); dvImg('water'); for (let i = 0; i < 300 && !dvImg('water'); i++) await w(20);
+      const w = ms => new Promise(r => setTimeout(r, ms)); DVCV.length = 0; dvImg('water'); for (let i = 0; i < 300 && !dvImg('water'); i++) await w(20);
       const G = dvImg('water'), a = dvMix(G, 1, 'st'), b = dvMix(G, 1, 'st'), x = a.getContext('2d'), px = (u, v) => [...x.getImageData(Math.round(u * 600), Math.round(v * 800), 1, 1).data.slice(0, 3)];
       const t = document.createElement('canvas'); t.width = 600; t.height = 800; const y = t.getContext('2d'); y.drawImage(G.im[1], 0, 0, 600, 800); const q = [...y.getImageData(30, 760, 1, 1).data.slice(0, 3)];
       return { same: a === b, w: a.width, h: a.height, vy: a.vy == G.vy[1], edge: px(.05, .95).join() == q.join(), cache: G.mx && G.mx.st1 === a };
@@ -2340,6 +2340,21 @@ async function dgCheck(browser) {
     await cM.close();
     add('ダンジョン: 階段の合成の絵(水の第2階層。600x800・キャッシュ・消失点 vy[1]・はしは通路の絵)', MX.same && MX.cache && MX.w == 600 && MX.h == 800 && MX.vy && MX.edge,
       `大きさ ${MX.w}x${MX.h}・2回目 ${MX.same ? '同じ物' : '作り直し'}・消失点 ${MX.vy ? 'vy[1]' : 'NG'}・はし ${MX.edge ? '通路の絵' : 'ちがう'}`);
+  }
+  // Canvaの絵(CVVIEW): 水の洞窟は cvview_water.js を使い、階段=st[fi]・分かれ道=fork[fi](選べない入口は f[fi] でふさぐ)。風の谷は DGVIEW のまま
+  {
+    const { ctx: cV, page: pV } = await newPage(browser, size, { reduce: true });
+    await pV.evaluate(k => __T.setup(k, 12), k);
+    const CV = await pV.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)); for (let i = 0; i < 400 && !(dvImg('water') && dvImg('wind')); i++) await w(20);
+      const G = dvImg('water'), V = dvImg('wind'), sc = [...document.scripts].map(e => e.getAttribute('src') || '').filter(x => /view_(water|wind)/.test(x)).sort().join();
+      const st = [0, 1, 2, 3].every(fi => { const e = dvMix(G, fi, 'st'); return e === G.sis[fi] && e.vy == G.vy[fi]; }), fk = [0, 1, 2, 3, 4].every(fi => dvMix(G, fi, 'fork', ['l', 'm', 'r']) === G.fis[fi]);
+      const m = dvMix(G, 0, 'fork', ['l', 'm']), pt = (im, u, v) => { const c = document.createElement('canvas'); c.width = 600; c.height = 800; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 600, 800); return [...x.getImageData(u * 600, v * 800, 1, 1).data.slice(0, 3)].join(); };
+      return { cv: G === CVVIEW.water && !!G.cv, sc, st, fk, cache: m === dvMix(G, 0, 'fork', ['l', 'm']) && m !== G.fis[0], r: pt(m, .72, .47) == pt(G.im[0], .72, .47), l: pt(m, .28, .47) == pt(G.fis[0], .28, .47), wind: V === DGVIEW.wind && !V.cv };
+    });
+    await cV.close();
+    add('ダンジョン: 水の洞窟は Canva の絵(CVVIEW。階ごとの st・fork、選べない入口は通路の絵でふさぐ)・風の谷は DGVIEW のまま', CV.cv && CV.sc == 'cvview_water.js,dgview_wind.js' && CV.st && CV.fk && CV.cache && CV.r && CV.l && CV.wind,
+      `水 ${CV.cv ? 'CVVIEW' : 'NG'}・読み込み ${CV.sc}・階段 ${CV.st ? 'st[fi]' : 'NG'}・分かれ道 ${CV.fk ? 'fork[fi]' : 'NG'}・右の入口 ${CV.r ? '通路の絵' : 'NG'}・左の入口 ${CV.l ? 'そのまま' : 'NG'}・合成 ${CV.cache ? '1回だけ' : 'NG'}・風 ${CV.wind ? 'DGVIEW' : 'NG'}`);
   }
   // 階層を選んで試す: 第12階層を選ぶと入口から歩き始め、終わったら(ひきかえす)本当の記録は元のまま
   {
