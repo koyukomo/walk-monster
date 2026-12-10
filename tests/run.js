@@ -2341,7 +2341,7 @@ async function dgCheck(browser) {
     add('ダンジョン: 階段の合成の絵(水の第2階層。600x800・キャッシュ・消失点 vy[1]・はしは通路の絵)', MX.same && MX.cache && MX.w == 600 && MX.h == 800 && MX.vy && MX.edge,
       `大きさ ${MX.w}x${MX.h}・2回目 ${MX.same ? '同じ物' : '作り直し'}・消失点 ${MX.vy ? 'vy[1]' : 'NG'}・はし ${MX.edge ? '通路の絵' : 'ちがう'}`);
   }
-  // Canvaの絵(CVVIEW): 水の洞窟は cvview_water.js を使い、階段=st[fi]・分かれ道=fork[fi](選べない入口は f[fi] でふさぐ)。風の谷は DGVIEW のまま
+  // Canvaの絵(CVVIEW): 水の洞窟・風の遺跡は cvview_エリア.js を使い、階段=st[fi]・分かれ道=fork[fi](選べない入口は f[fi] でふさぐ)。風は br=1
   {
     const { ctx: cV, page: pV } = await newPage(browser, size, { reduce: true });
     await pV.evaluate(k => __T.setup(k, 12), k);
@@ -2350,11 +2350,11 @@ async function dgCheck(browser) {
       const G = dvImg('water'), V = dvImg('wind'), sc = [...document.scripts].map(e => e.getAttribute('src') || '').filter(x => /view_(water|wind)/.test(x)).sort().join();
       const st = [0, 1, 2, 3].every(fi => { const e = dvMix(G, fi, 'st'); return e === G.sis[fi] && e.vy == G.vy[fi]; }), fk = [0, 1, 2, 3, 4].every(fi => dvMix(G, fi, 'fork', ['l', 'm', 'r']) === G.fis[fi]);
       const m = dvMix(G, 0, 'fork', ['l', 'm']), pt = (im, u, v) => { const c = document.createElement('canvas'); c.width = 600; c.height = 800; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 600, 800); return [...x.getImageData(u * 600, v * 800, 1, 1).data.slice(0, 3)].join(); };
-      return { cv: G === CVVIEW.water && !!G.cv, sc, st, fk, cache: m === dvMix(G, 0, 'fork', ['l', 'm']) && m !== G.fis[0], r: pt(m, .72, .47) == pt(G.im[0], .72, .47), l: pt(m, .28, .47) == pt(G.fis[0], .28, .47), wind: V === DGVIEW.wind && !V.cv };
+      return { cv: G === CVVIEW.water && !!G.cv, sc, st, fk, cache: m === dvMix(G, 0, 'fork', ['l', 'm']) && m !== G.fis[0], r: pt(m, .72, .47) == pt(G.im[0], .72, .47), l: pt(m, .28, .47) == pt(G.fis[0], .28, .47), wind: V === CVVIEW.wind && !!V.cv && V.br == 1 && dvMix(V, 0, 'fork', ['m', 'r']) !== V.fis[0] && !!CVFK.wind && !!CVST.wind && !!CVGDR.wind };
     });
     await cV.close();
-    add('ダンジョン: 水の洞窟は Canva の絵(CVVIEW。階ごとの st・fork、選べない入口は通路の絵でふさぐ)・風の谷は DGVIEW のまま', CV.cv && CV.sc == 'cvview_water.js,dgview_wind.js' && CV.st && CV.fk && CV.cache && CV.r && CV.l && CV.wind,
-      `水 ${CV.cv ? 'CVVIEW' : 'NG'}・読み込み ${CV.sc}・階段 ${CV.st ? 'st[fi]' : 'NG'}・分かれ道 ${CV.fk ? 'fork[fi]' : 'NG'}・右の入口 ${CV.r ? '通路の絵' : 'NG'}・左の入口 ${CV.l ? 'そのまま' : 'NG'}・合成 ${CV.cache ? '1回だけ' : 'NG'}・風 ${CV.wind ? 'DGVIEW' : 'NG'}`);
+    add('ダンジョン: 水の洞窟・風の遺跡は Canva の絵(CVVIEW。階ごとの st・fork、選べない入口は通路の絵でふさぐ。風は br=1)', CV.cv && CV.sc == 'cvview_water.js,cvview_wind.js' && CV.st && CV.fk && CV.cache && CV.r && CV.l && CV.wind,
+      `水 ${CV.cv ? 'CVVIEW' : 'NG'}・読み込み ${CV.sc}・階段 ${CV.st ? 'st[fi]' : 'NG'}・分かれ道 ${CV.fk ? 'fork[fi]' : 'NG'}・右の入口 ${CV.r ? '通路の絵' : 'NG'}・左の入口 ${CV.l ? 'そのまま' : 'NG'}・合成 ${CV.cache ? '1回だけ' : 'NG'}・風 ${CV.wind ? 'CVVIEW' : 'NG'}`);
   }
   // 階層を選んで試す: 第12階層を選ぶと入口から歩き始め、終わったら(ひきかえす)本当の記録は元のまま
   {
@@ -2395,7 +2395,7 @@ async function dgCheck(browser) {
     const BG = await pB.evaluate(async () => {
       const w = ms => new Promise(r => setTimeout(r, ms)); window.DAUTO = () => 'go'; DFX.off = 1; DENC.foe = DENC.trp = 0; S.dgSteps = 1e6; S.dg = null; openDungeon(); dstop(); DG.fl = 7; dfloor(); DG.evs = [];
       for (let i = 0; i < 300 && !dvImg('wind'); i++) await w(20); devent('foe'); for (let i = 0; i < 200 && !(BT && !$('ob').hidden && !BT.busy); i++) await w(30); await w(500);
-      const a = $('ar'), bg = a.style.background; return { bgi: a.dataset.bgi, img: bg.includes(DGVIEW.wind.f[1].slice(0, 200)), dun: !!(BT && BT.dun) };
+      const a = $('ar'), bg = a.style.background; return { bgi: a.dataset.bgi, img: bg.includes(dvImg('wind').f[1].slice(0, 200)), dun: !!(BT && BT.dun) };
     });
     if (size.w == 375) await pB.screenshot({ path: path.join(OUT, `dungeon-battle-bg-${size.w}.png`) });
     await cB.close();
