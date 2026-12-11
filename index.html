@@ -999,6 +999,96 @@ html[data-ty=rob] :is(.pet,.tpet,.dpet,#psp) svg{filter:grayscale(.75) brightnes
 /* 持ち物: 歩く画面のボタン(ひきかえすと一緒に出る)・一覧・アイコン。バトルの「どうぐ」があるときはコマンドを上3つ・下2つに */
 .dbr #dib{flex:0 0 92px;text-align:center}
 .dbr #dbk[hidden]~#dib{display:none}
+/* 横スクロールのダンジョン(#od.yk。水の洞窟。見本 docs/yoko_ui)。上=115px、背景=高さ360px(絵をこれ以上大きくしない)、下=のこり */
+@font-face{font-family:ykB;src:local('Hiragino Sans W8'),local('HiraginoSans-W8'),local('Noto Sans CJK JP Black'),local('NotoSansCJKjp-Black'),local('Hiragino Kaku Gothic StdN')}
+#od:not(.yk) .ykt,#od:not(.yk) .ykb,#od:not(.yk) .ykc,#od:not(.yk) .ykh,#od:not(.yk) .ykf,#od:not(.yk) .ykss{display:none}
+#od.yk{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,520px);transform:translateX(-50%);display:flex;flex-direction:column;background:#060d1c;color:#fff;font-family:'Noto Sans CJK JP','Hiragino Sans',sans-serif;overflow:hidden}
+#od.yk>.bh,#od.yk>.hpb,#od.yk .dpr,#od.yk #odm,#od.yk #dbk,#od.yk #dib,#od.yk .dcv:not(.dpxc),#od.yk .dpop,#od.yk .dar{display:none!important}
+#od.yk .dsc{flex:none;height:360px;margin:0;border:0;border-radius:0;background:#060d1c;-webkit-mask-image:none}
+#od.yk .dsc:before,#od.yk .dsc:after{content:'';position:absolute;left:0;right:0;height:18px;z-index:2050;pointer-events:none}
+#od.yk .dsc:before{top:0;background:linear-gradient(#060d1c,transparent)}#od.yk .dsc:after{bottom:0;background:linear-gradient(transparent,#060d1c)}
+#od.yk .dsc.enc::after{top:0;height:auto;background:#fff}
+.ykc{position:absolute;left:0;top:0;width:100%;height:360px;pointer-events:none}
+.ykh{position:absolute;left:62px;width:56px;image-rendering:pixelated;transform-origin:50% 100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45));pointer-events:none;z-index:1500}
+#od.yk .dob>div,#od.yk .dev{z-index:1400}
+.ykf{position:absolute;inset:0;z-index:2090;background:#000;opacity:0;pointer-events:none;display:grid;place-items:center;transition:opacity .6s}
+.ykf b{font:400 24px/1.2 ykB,sans-serif;font-weight:900;letter-spacing:.06em;color:#fff;text-shadow:0 2px 0 #062347,0 0 12px rgba(80,190,255,.8);opacity:0;transition:opacity .3s}
+.ykf.tt b{opacity:1}.ykf.wh{background:#fff}
+.ykt{flex:none;height:calc(115px + env(safe-area-inset-top,0px));padding:calc(10px + env(safe-area-inset-top,0px)) 10px 0;background:radial-gradient(120% 140% at 50% -20%,#17457a 0%,#0b1e3d 55%,#060d1c 100%)}
+.ykpl{position:relative;height:42px;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;background:linear-gradient(100deg,rgba(18,52,96,.95),rgba(9,26,52,.9));border-radius:10px;border:1px solid rgba(120,210,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18),0 0 14px rgba(60,170,255,.25)}
+.ykpl:after{content:'';position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#ffd66b,transparent)}
+.ykem{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#bff3ff,#2aa8ff 45%,#0a4c9a 80%);box-shadow:0 0 10px #39b7ff,inset 0 0 0 2px #ffd66b}
+.ykem img{width:22px;height:22px}
+.ykar{flex:1;min-width:0;line-height:1.05;text-align:left}
+.ykar small{display:block;font-size:9px;letter-spacing:.2em;color:#8fd2ff}
+.ykar b{display:block;font:400 17px/1.15 ykB,sans-serif;font-weight:900;letter-spacing:.04em;white-space:nowrap;text-shadow:0 2px 0 #062347,0 0 8px rgba(80,190,255,.6)}
+.yksc{font:400 14px/1.3 ykB,sans-serif;font-weight:900;padding:2px 9px;border-radius:999px;color:#1a1200;background:linear-gradient(#fff2b8,#ffc93c);box-shadow:inset 0 -2px 0 #c98a00,0 0 8px rgba(255,200,60,.5)}
+.ykst{text-align:right;line-height:1}
+.ykst small{font-size:9px;color:#9cc7e8;letter-spacing:.1em}
+.ykst b{display:block;font:400 20px/1 ykB,sans-serif;font-weight:900;color:#ffe27a;text-shadow:0 2px 0 #4a2c00}
+.ykst b i{font-style:normal;font-size:10px;color:#ffe9a8;margin-left:2px}
+.ykrt{position:relative;height:50px;margin-top:6px}
+.ykrt .yrk,.ykrt .yrd{position:absolute;left:14px;top:31px;height:8px;border-radius:8px}
+.ykrt .yrk{right:14px;background:linear-gradient(#0a1830,#132a4d);box-shadow:inset 0 1px 3px #000,0 0 0 1px rgba(120,210,255,.35)}
+.ykrt .yrd{background:linear-gradient(90deg,#1b7fff,#45d4ff 70%,#d6fbff);box-shadow:0 0 10px #3cc4ff}
+.ykrt .yrd:after{content:'';position:absolute;inset:0;border-radius:8px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.35) 0 4px,transparent 4px 10px)}
+.ykrt .yrn{position:absolute;top:26px;width:18px;height:18px;margin-left:-9px;transform:rotate(45deg);border-radius:4px;background:#14315a;border:2px solid #6fbfff;box-shadow:0 0 6px rgba(80,180,255,.6)}
+.ykrt .yrn.on{background:linear-gradient(135deg,#d6fbff,#3cc4ff);border-color:#fff}
+.ykrt .yrn.yst{background:linear-gradient(135deg,#fff2b8,#ffb52e);border-color:#fff3c4;box-shadow:0 0 10px #ffc23c}
+.ykrt .yrn span{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);font:400 9px/1 ykB,sans-serif;font-weight:900;color:#08203f}
+.ykrt .yrm{position:absolute;top:2px;width:28px;margin-left:-14px;image-rendering:pixelated;transform:scaleX(-1);filter:drop-shadow(0 0 4px rgba(120,220,255,.9))}
+.ykb{flex:1;min-height:192px;padding:6px 10px calc(10px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 120% at 50% 120%,#17457a 0%,#0b1e3d 55%,#060d1c 100%);text-align:left}
+.ykcd{display:flex;gap:10px;align-items:center;height:60px;padding:6px 10px 6px 6px;border-radius:12px;background:linear-gradient(100deg,rgba(18,52,96,.95),rgba(9,26,52,.9));border:1px solid rgba(120,210,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 0 12px rgba(60,170,255,.2)}
+.ykfa{width:48px;height:48px;flex:none;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:grid;place-items:center;background:linear-gradient(135deg,#ffe08a,#c8860b)}
+.ykfa div{width:44px;height:44px;clip-path:inherit;background:radial-gradient(circle at 50% 35%,#3a8be0,#0b2a55);display:grid;place-items:center}
+.ykfa img{width:34px;image-rendering:pixelated}
+.ykcs{flex:1;min-width:0}
+.yknm{display:flex;align-items:baseline;gap:6px}
+.yknm b{font:400 14px/1.2 ykB,sans-serif;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yklv{font:400 10px/1 ykB,sans-serif;font-weight:900;color:#ffd66b;white-space:nowrap}
+.yktp{margin-left:auto;font-size:9px;padding:1px 6px;border-radius:999px;background:#1f6fd1;border:1px solid #8fd2ff;white-space:nowrap}
+.yktp .atm{width:10px;height:10px;vertical-align:-1px;margin-right:2px}
+.ykbar{display:flex;align-items:center;gap:5px;margin-top:3px;font:400 9px/1 ykB,sans-serif;font-weight:900}
+.ykbar i{font-style:normal;width:16px;color:#bfe3ff}
+.ykbar .g{flex:1;height:8px;border-radius:6px;background:#06132a;box-shadow:inset 0 1px 2px #000,0 0 0 1px rgba(255,255,255,.12);overflow:hidden}
+.ykbar .g div{height:100%;border-radius:6px;transition:width .3s}
+.ykbar.hp .g div{background:linear-gradient(#b8ffcf,#2fd36e 55%,#139a49)}
+.ykbar.mp .g div{background:linear-gradient(#c9e9ff,#3d9bff 55%,#1a56d1)}
+.ykbar span{width:44px;text-align:right;color:#e8f4ff}
+.ykm{position:relative;margin-top:7px;height:44px;padding:0 14px;display:flex;align-items:center;border-radius:10px;font-size:12.5px;line-height:1.25;overflow:hidden;background:linear-gradient(rgba(3,12,28,.92),rgba(8,26,52,.92));border:1px solid #c9a24a;box-shadow:inset 0 0 0 2px rgba(0,0,0,.6),inset 0 0 0 3px rgba(255,214,107,.25)}
+.ykm:after{content:'▼';position:absolute;right:10px;bottom:4px;font-size:8px;color:#ffd66b}
+.ykbt{display:flex;align-items:center;gap:8px;margin-top:8px;height:56px}
+.ykbt button{border:0;color:#fff;padding:0;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.ykp{flex:1;min-width:0;height:44px;border-radius:22px;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(#4a9cff,#1a5fd0 55%,#0d3d94);font:400 14px/1 ykB,sans-serif;font-weight:900;letter-spacing:.04em;text-shadow:0 1px 0 #062347;box-shadow:0 3px 0 #06275e,0 5px 8px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(190,230,255,.75);white-space:nowrap}
+.ykp:before{content:'';position:absolute;left:6px;right:6px;top:3px;height:45%;border-radius:20px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0))}
+.ykp.or{background:linear-gradient(#ffb066,#f06a1e 55%,#b53f06);text-shadow:0 1px 0 #5a1d00;box-shadow:0 3px 0 #6e2500,0 5px 8px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(255,220,190,.8)}
+.ykp svg{width:18px;height:18px;flex:none}
+.ykp:active,.ykgo:active,.ykbk:active{transform:translateY(2px)}
+.ykgo{width:66px;height:66px;flex:none;border-radius:50%;position:relative;margin-top:-14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#fff3b8,#ffc23c 45%,#d98400 80%);color:#2a1700!important;font:400 11px/1 ykB,sans-serif;font-weight:900;box-shadow:0 4px 0 #8a5200,0 6px 12px rgba(0,0,0,.5),0 0 18px rgba(255,200,60,.55),inset 0 0 0 2px #fff3c4}
+.ykgo:after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,214,107,.55)}
+.ykgo.stop{background:radial-gradient(circle at 50% 30%,#d6fbff,#3cc4ff 45%,#0d6fd1 80%);color:#04203f!important;box-shadow:0 4px 0 #063f7a,0 6px 12px rgba(0,0,0,.5),0 0 18px rgba(60,196,255,.6),inset 0 0 0 2px #e6fbff}
+.ykgo.stop:after{border-color:rgba(120,220,255,.6)}
+.ykgo.off{filter:grayscale(.7) brightness(.75)}
+.ykgo svg{width:24px;height:24px;margin-bottom:1px}
+.ykbk{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;position:relative;background:linear-gradient(#5a6a86,#2c3a55);box-shadow:0 3px 0 #141d2e,0 5px 8px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(220,230,255,.6)}
+.ykbk svg{width:20px;height:20px}
+.ykbk small{position:absolute;bottom:-13px;font-size:8.5px;color:#a9bad4;white-space:nowrap}
+.ykbk:disabled{opacity:.45}
+/* 横スクロールのときの オート・選択肢・中断・ステータスの窓 */
+#od.yk .blw{position:absolute;top:calc(121px + env(safe-area-inset-top,0px));left:8px;z-index:2095}
+#od.yk .blw .aut{flex:none;width:auto;min-height:30px;margin:0;padding:2px 8px;font-size:11px;border-width:2px;opacity:.9}#od.yk .blw .aut small{display:none}
+#od.yk .dch{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2096;margin:0;padding:8px;border-radius:14px;background:rgba(6,13,28,.96);border:1px solid #c9a24a;box-shadow:0 -4px 16px rgba(0,0,0,.6)}
+#od.yk .dbr{position:absolute;left:10px;right:10px;top:calc(415px + env(safe-area-inset-top,0px));z-index:2095}
+.ykss{position:absolute;left:12px;right:12px;top:24px;z-index:2097;padding:12px;border-radius:14px;background:rgba(6,13,28,.95);border:1px solid rgba(120,210,255,.6);box-shadow:0 0 16px rgba(60,170,255,.35);font-size:12px;text-align:left}
+.ykss[hidden]{display:none}
+.ykss h4{margin:0 0 6px;font:400 15px/1.2 ykB,sans-serif;font-weight:900;color:#ffe27a}
+.ykss .g6{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;margin-bottom:8px}
+.ykss .g6 span{display:flex;justify-content:space-between;border-bottom:1px solid rgba(120,210,255,.2)}
+.ykss .g6 b{color:#ffe9a8}
+.ykss .dgnn span{display:inline-block;margin:2px 4px 0 0;padding:1px 6px;border-radius:8px;background:rgba(255,255,255,.08);border-left:3px solid var(--c)}
+.ykss .dgnn small{display:block;margin-top:4px;color:#9cc7e8}
+.ykss button{display:block;margin:10px auto 0;min-width:120px;height:36px;border-radius:18px;border:0;background:linear-gradient(#5a6a86,#2c3a55);color:#fff;font-weight:700}
+#ov:not([hidden])~#snd.yks{top:calc(env(safe-area-inset-top,0px) + 121px);right:max(8px,calc(50% - 252px))}
 .ico{display:inline-block;flex:none;width:32px;height:32px;background-size:100% 100%;image-rendering:pixelated;image-rendering:crisp-edges}
 .itt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 .itt button{min-height:40px;padding:0;border:3px solid #3a4a7a;background:#0a1030;color:#9fb1da;font-weight:700;font-size:14px}
@@ -1471,7 +1561,7 @@ html[data-ty=rob] :is(.pet,.tpet,.dpet,#psp) .pm{filter:grayscale(.75) brightnes
 <div id="eg" hidden><h2>たまごをえらぼう</h2><small>どの たまごを そだてる?</small><div class="egl" id="egl"></div><button class="big egok" id="egok" disabled onclick="pickEgg()">このたまごを そだてる</button></div>
 <div id="ohs" hidden><h2>どの心を引き継ぐ?</h2><small>心の力は バトルのときだけ 能力に足される</small><div class="hsl" id="hsl"></div></div>
 <div id="onm" hidden><h2>名前をつけよう</h2><small>1〜6文字</small><span class="egi" id="nmp"></span><input id="nmi" class="nmi" type="text" maxlength="6" autocomplete="off" enterkeyhint="done" aria-label="名前" placeholder="なまえ"><button class="big" id="nmok" disabled>けってい</button></div>
-<div id="otk" hidden></div><div id="ogy" hidden></div><div id="osh" hidden></div><div id="oxc" hidden></div><div id="ocl" hidden></div><div id="oga" hidden></div><div id="oe" hidden><h2>対戦相手をえらぼう</h2><small>スタミナ3を使います。相手の特ちょうを見て選ぼう</small><div id="oel" class="oel"></div><button class="big" onclick="document.getElementById('ov').hidden=true;AU.scene('home')">やめる</button></div><div id="ob" hidden><div class="bh"><b id="bt"></b><span id="bturn"></span></div><div class="arena" id="ar"><canvas id="abg" class="abg" hidden></canvas><div class="unit e" id="en"><div class="gg"><div class="nm"><span id="enm"></span><span id="ehv"></span></div><div class="ehn" id="ehn"></div><div class="hpb e"><i id="ehp"></i></div><div class="bfx" id="efx"></div></div><div class="spr" id="esp"></div></div><div class="unit p" id="pl"><div class="spr" id="psp"></div><div class="gg"><div class="nm"><span id="pnm"></span><span id="phv"></span></div><div class="hpb"><i id="php"></i></div><div class="hpb m"><i id="pmp"></i></div><div class="sg" id="psg"></div><div class="bch" id="pch"></div><div class="bfx" id="pfx"></div></div></div><div class="flr"></div></div><div class="blw"><div id="blog" class="blog"></div><button class="aut" id="bau" onclick="dauto()" hidden></button></div><div class="cmd" id="cmd"><button id="c0" onclick="bmenu(1)"></button><button id="c2" onclick="bturn({k:'g'})"></button><button id="c5" onclick="itOpen()" hidden></button><button id="c3" onclick="bturn({k:'sp'})"></button><button id="c4" onclick="brun()"></button></div><div class="skm" id="skm" hidden><div class="skt2"><button class="big" onclick="bmenu(0)">← もどる</button><button id="bna" class="sk2 na" onclick="bturn({k:'sk',s:NATK(myAt())})"></button></div><div id="skl" class="skl2" onscroll="skMore()"></div></div></div><div id="od" hidden><div class="bh"><b id="odt"></b><span id="odhv"></span></div><div class="hpb"><i id="odh"></i></div><div class="dsc" id="dsc"><canvas class="dcv" id="dcv"></canvas><div class="dob" id="dob"></div><div class="dev" id="dev"></div><div class="dpop" id="dpop"></div><div class="dns" id="dns" hidden></div><canvas class="dcv dpxc" id="dpxc" hidden></canvas><div class="dex" id="dex" hidden>!</div><div class="dup" id="dup" hidden></div><div class="dar" id="dar" hidden></div></div><div class="dpr"><i id="dpg"></i><b id="dpgv"></b></div><div class="dch" id="dch" hidden><div class="dgn" id="dgn" hidden></div><div class="cmd dcb" id="dcb"></div></div><div class="blw"><div id="odm" class="blog"></div><button class="aut" id="dau" onclick="dauto()"></button></div><div class="dbr"><button class="big" id="dps" onclick="dpause()" hidden>中断してホームへ<small>ここから再開/未確定のものはそのまま</small></button><button class="big" id="dbk" onclick="dback()">ひきかえす<small>階層の初めから再開</small></button><button class="big" id="dib" onclick="ditem()">持ち物<small>回復アイテム</small></button></div></div><div id="odn" hidden></div><div id="osg" hidden></div><div id="osge" hidden></div><div id="otwe" hidden></div><div id="otr" hidden></div><div id="ty" hidden><h2>タイプをえらぼう</h2><small>伸びやすいステータスと、覚える技、必殺技が変わります</small><div id="tyl" class="oel"></div></div><div id="or" hidden></div></div><div id="brs" class="brs" hidden></div><div id="dit" class="brs" hidden></div></div>
+<div id="otk" hidden></div><div id="ogy" hidden></div><div id="osh" hidden></div><div id="oxc" hidden></div><div id="ocl" hidden></div><div id="oga" hidden></div><div id="oe" hidden><h2>対戦相手をえらぼう</h2><small>スタミナ3を使います。相手の特ちょうを見て選ぼう</small><div id="oel" class="oel"></div><button class="big" onclick="document.getElementById('ov').hidden=true;AU.scene('home')">やめる</button></div><div id="ob" hidden><div class="bh"><b id="bt"></b><span id="bturn"></span></div><div class="arena" id="ar"><canvas id="abg" class="abg" hidden></canvas><div class="unit e" id="en"><div class="gg"><div class="nm"><span id="enm"></span><span id="ehv"></span></div><div class="ehn" id="ehn"></div><div class="hpb e"><i id="ehp"></i></div><div class="bfx" id="efx"></div></div><div class="spr" id="esp"></div></div><div class="unit p" id="pl"><div class="spr" id="psp"></div><div class="gg"><div class="nm"><span id="pnm"></span><span id="phv"></span></div><div class="hpb"><i id="php"></i></div><div class="hpb m"><i id="pmp"></i></div><div class="sg" id="psg"></div><div class="bch" id="pch"></div><div class="bfx" id="pfx"></div></div></div><div class="flr"></div></div><div class="blw"><div id="blog" class="blog"></div><button class="aut" id="bau" onclick="dauto()" hidden></button></div><div class="cmd" id="cmd"><button id="c0" onclick="bmenu(1)"></button><button id="c2" onclick="bturn({k:'g'})"></button><button id="c5" onclick="itOpen()" hidden></button><button id="c3" onclick="bturn({k:'sp'})"></button><button id="c4" onclick="brun()"></button></div><div class="skm" id="skm" hidden><div class="skt2"><button class="big" onclick="bmenu(0)">← もどる</button><button id="bna" class="sk2 na" onclick="bturn({k:'sk',s:NATK(myAt())})"></button></div><div id="skl" class="skl2" onscroll="skMore()"></div></div></div><div id="od" hidden><div class="ykt" id="ykt"><div class="ykpl"><div class="ykem" id="ykem"></div><div class="ykar"><small id="ykae"></small><b id="ykan"></b></div><div class="yksc" id="yksc"></div><div class="ykst"><small>のこり</small><b><span id="ykps"></span><i>歩</i></b></div></div><div class="ykrt" id="ykrt"></div></div><div class="bh"><b id="odt"></b><span id="odhv"></span></div><div class="hpb"><i id="odh"></i></div><div class="dsc" id="dsc"><canvas class="dcv" id="dcv"></canvas><canvas class="ykc" id="ykc"></canvas><img class="ykh" id="ykh" alt=""><div class="dob" id="dob"></div><div class="dev" id="dev"></div><div class="dpop" id="dpop"></div><div class="dns" id="dns" hidden></div><canvas class="dcv dpxc" id="dpxc" hidden></canvas><div class="dex" id="dex" hidden>!</div><div class="dup" id="dup" hidden></div><div class="dar" id="dar" hidden></div><div class="ykf" id="ykf"><b></b></div><div class="ykss" id="ykss" hidden></div></div><div class="dpr"><i id="dpg"></i><b id="dpgv"></b></div><div class="dch" id="dch" hidden><div class="dgn" id="dgn" hidden></div><div class="cmd dcb" id="dcb"></div></div><div class="blw"><div id="odm" class="blog"></div><button class="aut" id="dau" onclick="dauto()"></button></div><div class="dbr"><button class="big" id="dps" onclick="dpause()" hidden>中断してホームへ<small>ここから再開/未確定のものはそのまま</small></button><button class="big" id="dbk" onclick="dback()">ひきかえす<small>階層の初めから再開</small></button><button class="big" id="dib" onclick="ditem()">持ち物<small>回復アイテム</small></button></div><div class="ykb" id="ykb"><div class="ykcd"><div class="ykfa"><div><img id="ykfi" alt=""></div></div><div class="ykcs"><div class="yknm"><b id="yknm"></b><span class="yklv" id="yklv"></span><span class="yktp" id="yktp"></span></div><div class="ykbar hp"><i>HP</i><div class="g"><div id="ykhp"></div></div><span id="ykhv"></span></div><div class="ykbar mp"><i>MP</i><div class="g"><div id="ykmp"></div></div><span id="ykmv"></span></div></div></div><div class="ykm" id="ykm"></div><div class="ykbt"><button class="ykp or" onclick="ditem()"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>もちもの</button><button class="ykp" onclick="ykStat()"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ステータス</button><button class="ykgo" id="ykgo" onclick="ykGo()"></button><button class="ykbk" id="ykbk" onclick="ykBack()"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><small>もどる</small></button></div></div></div><div id="odn" hidden></div><div id="osg" hidden></div><div id="osge" hidden></div><div id="otwe" hidden></div><div id="otr" hidden></div><div id="ty" hidden><h2>タイプをえらぼう</h2><small>伸びやすいステータスと、覚える技、必殺技が変わります</small><div id="tyl" class="oel"></div></div><div id="or" hidden></div></div><div id="brs" class="brs" hidden></div><div id="dit" class="brs" hidden></div></div>
 <div id="toast" role="status"></div>
 <script src="sprites.js"></script>
 <script src="gymart.js"></script>
@@ -2942,7 +3032,7 @@ function openDungeon(f){if(S.stage<1){toast('たまごが孵ってからです')
 DG={fl:g?g.fl:Math.max(1,Math.min(dgMaxF(),f||1)),hp:dgSt().hp,mx:dgSt().hp,mp:dgSt().mp,mmx:dgSt().mp,inc:g&&g.inc?Object.assign({},g.inc):{},pend:g&&g.pend?Object.assign({},g.pend):{},pg:0,run:1,pause:0,nost:0,para:g&&g.para?1:0,coin:g&&g.coin||0};
 if(g){if(g.hp!=null)DG.hp=Math.max(1,Math.min(DG.mx,g.hp));if(g.mp!=null)DG.mp=Math.min(DG.mmx,g.mp)}
 if(g&&g.evs){DG.evs=g.evs.map(e=>Object.assign({},e,{at:Math.round(e.at)}));DG.pg=Math.floor(g.pg||0);DG.fkL=g.fkL||null;DG.fire=g.fire||null;DG.be=g.be||null;DG.lb=g.lb||0;DG.le=g.le!=null?g.le:DG.pg;DG.bs=0}else dfloor();
-itClose();$('dob').innerHTML='';$('dev').innerHTML='';$('dch').hidden=true;$('dns').hidden=$('dps').hidden=$('dpxc').hidden=$('dex').hidden=$('dup').hidden=true;DFXS=null;DCQ=null;dauUI();$('odm').hidden=$('dbk').hidden=false;$('dsc').className='dsc';dm(g&&g.mk?'第'+DG.fl+'階層の目印から再開…':g?(g.evs&&g.pg>=dLen(g.fl)&&g.fire?'第'+DG.fl+'階層のたき火から…':'第'+DG.fl+'階層の続きから…'):'ダンジョンに足をふみ入れた… '+dfInfo(DG.fl));dui();dsave();view('od');if(!g&&(DG.fl-1)%DFL.area==0)darea();else $('dar').hidden=true;DG.iv=setInterval(dtick,50);dview();if(DG.para)dpara()}
+itClose();YK=null;$('ykf').style.opacity=0;$('ykss').hidden=true;$('dob').innerHTML='';$('dev').innerHTML='';$('dch').hidden=true;$('dns').hidden=$('dps').hidden=$('dpxc').hidden=$('dex').hidden=$('dup').hidden=true;DFXS=null;DCQ=null;dauUI();$('odm').hidden=$('dbk').hidden=false;$('dsc').className='dsc';dm(g&&g.mk?'第'+DG.fl+'階層の目印から再開…':g?(g.evs&&g.pg>=dLen(g.fl)&&g.fire?'第'+DG.fl+'階層のたき火から…':'第'+DG.fl+'階層の続きから…'):'ダンジョンに足をふみ入れた… '+dfInfo(DG.fl));dui();dsave();view('od');if(!g&&(DG.fl-1)%DFL.area==0)darea();else $('dar').hidden=true;DG.iv=setInterval(dtick,50);dview();if(DG.para)dpara()}
 // 配置する(遠くから見える)イベントの出やすさ(割合の合計は1。回復=泉・祠は少なめ)。モンスターと罠は配置せず、歩いている途中に突然出る(DENC)
 const DEVW=[['box',.84],['spr',.09],['shr',.07]],devPick=x=>{for(const[k,w]of DEVW)if((x-=w)<0)return k;return DEVW[0][0]};
 // イベントの位置(at)は整数(画面の1歩ずつ進むので、1歩が途中で短くならない)
@@ -2968,7 +3058,7 @@ for(const i of sg){const a=fs[i],b=fs[i+1];evs.push({at:Math.round((a+b)/2+(r()*
 DG.evs=evs;
 // 1歩の途中の値(sk・s0・s1)もリセットする(前の階層の1歩の続きで進行が階層の長さに戻らないように)
 DG.evs.sort((a,b)=>a.at-b.at);DG.fkL=null;DG.pg=0;DG.bs=0;DG.fire=null;DG.be=null;DG.lb=0;DG.le=0;DG.sk=null;DG.s0=DG.s1=0}
-function dm(t){const o=$('odm'),sp=document.createElement('span');o.textContent='';sp.textContent=t;o.appendChild(sp);mfit(o);const p=$('dpop');p.textContent=t;p.classList.remove('on');void p.offsetWidth;p.classList.add('on')}
+function dm(t){if(YK)ykMsg(t);const o=$('odm'),sp=document.createElement('span');o.textContent='';sp.textContent=t;o.appendChild(sp);mfit(o);const p=$('dpop');p.textContent=t;p.classList.remove('on');void p.offsetWidth;p.classList.add('on')}
 // エリアが変わる階層に入ったとき、エリア名を大きく出す(約1.5秒)
 function darea(){const e=$('dar'),a=dfp().area,P=DPAL[dfp().pal];e.innerHTML='<small>AREA '+a+'</small><b>'+P.n+'</b>';e.hidden=false;e.style.animation='none';void e.offsetWidth;e.style.animation='';clearTimeout(darea.t);darea.t=setTimeout(()=>{e.hidden=true},1500)}
 function dui(){AU.depth(dfp().pal);$('odt').innerHTML=(DG.para?'楽園':'第'+DG.fl+'階層')+'<small>👣'+(S.dgSteps||0).toLocaleString()+'</small>';$('odh').style.width=DG.hp/DG.mx*100+'%';$('odhv').innerHTML=DG.hp+'/'+DG.mx+' <small>MP '+DG.mp+'/'+DG.mmx+'</small>';$('dpg').style.width=Math.min(100,DG.pg/dLen()*100)+'%';$('dpgv').textContent=Math.min(dLen(),Math.floor(DG.pg))+'歩/'+dLen()+'歩';$('dpg').parentNode.style.visibility=DG.para?'hidden':''}
@@ -3305,10 +3395,10 @@ function dtick(){if(!DG||!DG.run||DG.pause)return;
 if(DG.sk==null||DG.sk>=DSA()){const nx=DG.evs.find(e=>!e.done),s1=Math.min(DG.pg+DSTEP.pg,nx?nx.at:dLen(),dLen()),have=S.dgSteps||0;
 if(s1>DG.pg&&have<dCost()){dnost(dCost()-have);return}if(DG.nost){dnost(0);dm('歩数がたまった! また歩きだす')}
 DG.s0=DG.pg;DG.s1=Math.max(DG.pg,s1);DG.sk=0}
-if(++DG.sk>DSN())return;DG.pg=dsp(DG.sk);const moved=DG.sk==DSN()&&DG.s1>DG.s0;if(DG.sk==DSN()){AU.sfx('step');if(moved)S.dgSteps=Math.max(0,(S.dgSteps||0)-dCost());dsave()}const ev=DG.evs.find(e=>!e.done&&DG.pg>=e.at);dui();
+if(++DG.sk>DSN())return;DG.pg=dsp(DG.sk);const moved=DG.sk==DSN()&&DG.s1>DG.s0;if(DG.sk==DSN()){if(!YK)AU.sfx('step');if(moved)S.dgSteps=Math.max(0,(S.dgSteps||0)-dCost());dsave()}const ev=DG.evs.find(e=>!e.done&&DG.pg>=e.at);dui();
 if(ev){ev.done=1;dstop();$('dbk').hidden=true;devent(ev.k,ev);return}
 if(moved){const k=denc();if(k){dstop();$('dbk').hidden=true;dsudden(k);return}}
-if(DG.pg>=dLen()){dstop();$('dbk').hidden=true;const G=DG;if(dStImg())dstairIn().then(()=>{if(DG==G&&G.run)dnext()});else dnext()}}
+if(DG.pg>=dLen()){dstop();$('dbk').hidden=true;const G=DG,yk=ykStOk();if(yk||dStImg())(yk?ykStairs():dstairIn()).then(()=>{if(DG==G&&G.run)dnext()});else dnext()}}
 // 1歩進んだときの突然のイベント: モンスター(前のバトルから DENC.gap 歩以上・たき火の手前 DENC.fire 歩以内は出ない。DENC.quiet 歩なにも起きなければ必ず)か罠。見えるイベントの位置では呼ばれない
 // バトル前の演出(ms): ex=「!」、mo=モザイクの切り替え、rv=バトル画面で敵が影から現れる(「○○があらわれた!」はバトル画面に出す)
 // auto=オートONのときに全体に掛ける倍率、res=オートONでリザルトが自動で閉じるまで。off=1で演出・リザルトなし(バランス測定用)
@@ -3318,7 +3408,7 @@ let DFXS=null;const dfxT=()=>DFX.off?0:DAU?DFX.auto:1;
 function dfxw(ms){return new Promise(r=>{if(!DFXS||DFXS.sk||ms<=0)return r();const t=setTimeout(r,ms);DFXS.w.push(()=>{clearTimeout(t);r()})})}
 function dfxSkip(){if(DFXS&&!DFXS.sk){DFXS.sk=1;DFXS.w.splice(0).forEach(f=>f())}}
 // 1.足が止まって「!」だけ 2.一人称の画面をゆっくり粗いドットにして暗くする(終わったらそのままバトル画面へ)
-async function dintro(rr,en,msg){const T=dfxT();if(!T)return;const X=DFXS={sk:0,w:[]};const ex=$('dex'),src=$('dcv'),o=$('dpxc');
+async function dintro(rr,en,msg){const T=dfxT();if(!T)return;const X=DFXS={sk:0,w:[]};const ex=$('dex'),src=$(YK?'ykc':'dcv'),o=$('dpxc');
 ex.textContent=rr?'!?':'!';ex.classList.toggle('rr',!!rr);ex.hidden=false;ex.classList.remove('on');void ex.offsetWidth;ex.classList.add('on');AU.sfx(rr?'rare':'enc');await dfxw(DFX.ex*T);ex.hidden=true;
 if(src.width&&src.height){o.width=src.width;o.height=src.height;o.style.height=src.style.height;o.hidden=false;const g=o.getContext('2d'),tc=document.createElement('canvas'),tg=tc.getContext('2d'),t0=performance.now(),D=DFX.mo*T;let fin=0;dfxw(D).then(()=>fin=1);
 await new Promise(res=>{const f=()=>{const p=fin||X.sk||DFXS!==X?1:Math.min(1,(performance.now()-t0)/D),b=Math.max(1,Math.round(1+p*p*src.width/6)),w=Math.ceil(src.width/b),h=Math.ceil(src.height/b);
@@ -4015,7 +4105,7 @@ x.globalAlpha=1;return L}
 function dvStill(x,G,CW,CH,fi,gr){const L=dvLay(G,fi,CW,CH),im=gr?G.gi:G.im[fi];x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,CW,CH);x.imageSmoothingEnabled=true;x.drawImage(im,L.X0,L.Y0,L.iw*L.s,L.ih*L.s);L.gr=!!gr;return L}
 let DGV=null;
 function dview(){if(DGV)cancelAnimationFrame(DGV.raf);const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,V=DGV={n:0,pg:-1,tc:0};
-const go=T=>{if(DGV!=V)return;if(!DG||!DG.run){DGV=null;$('od').classList.remove('para');return}V.raf=requestAnimationFrame(go);if($('od').hidden)return;
+const go=T=>{if(DGV!=V)return;if(!DG||!DG.run){DGV=null;$('od').classList.remove('para');$('snd').classList.remove('yks');return}V.raf=requestAnimationFrame(go);$('snd').classList.toggle('yks',!$('od').hidden&&$('od').classList.contains('yk'));if($('od').hidden)return;if(ykFrame(T,V)){V.n++;return}
 const a=$('dsc'),c=$('dcv'),AW=a.clientWidth,AH=a.clientHeight,W=Math.max(96,Math.min(200,Math.round(AW/2))),k=AW/W;if(!k)return;const H=Math.ceil(AH/k);
 // 通路の絵(読み込めていれば。ボス部屋は止め絵: 守護者の階層は gr、普通のボスはその階の通路の絵)。絵のときはキャンバスを画面の画素の大きさにする
 const P=DPAL[dfp().pal],GV=!DG.para?dvImg(P.d):null,R=Math.min(2,devicePixelRatio||1),CW=GV?Math.round(AW*R):W,CH=GV?Math.round(AH*R):H;c.classList.toggle('im',!!GV);
@@ -4045,6 +4135,85 @@ put(e.el,Math.max(DEV,z));keep.add(e.el)});
 if(!bs&&!fw&&!SI){const z=(dLen()-pg)*DK+DEV;if(z<=26){let st=ob.querySelector('.dstr');if(!st){st=document.createElement('div');st.className='dstr';st.innerHTML=dpx('stair');ob.appendChild(st)}put(st,Math.max(DEV,z));keep.add(st)}}
 [...ob.children].forEach(el=>{if(!keep.has(el))el.remove()});V.n++};
 V.raf=requestAnimationFrame(go)}
+// 横スクロールのダンジョン(YKA のエリア。yoko_エリア.js = YOKO[エリア]={side,fork,forkL,forkR,stairs,door0,door1,room,gd,pos})。開いたときに読み込み、読めなければ一人称の画面(cvview)にもどす(YKF=もどしたエリア)
+// YKN=階層名(エリアの1〜5階) YKE=上の札の英語の名前
+// YKW: px=画面の1歩で流れる量(CSS px) ov=絵のつなぎ目の重なり(絵の幅の割合) H=背景の高さ(CSS px。絵をこれより大きくしない) hx,hw=キャラの左・横幅 ob=道の物の大きさ
+// sp=階段1段の時間(ms) sh=階段で跳ぶ高さ(px) ss=階段の上での大きさ(倍) wf=出口で白く光る時間 bk=暗転 tt=階層名を出しておく時間 tf=明るくする時間
+const YKA=['water'],YKF={},YKL={},YKN={water:['しずくの洞窟','せせらぎの水路','水晶の回廊','地底湖の石橋','ミズチの湖底']},YKE={water:'WATER CAVE'},
+YKW={px:56,ov:.08,H:360,hx:62,hw:56,ob:50,sp:300,sh:16,ss:.7,wf:500,bk:450,tt:1300,tf:600};
+let YK=null;
+// null=横スクロールにしない false=読み込み中 YOKO[d]=使える
+function ykGet(d){if(!YKA.includes(d)||YKF[d])return null;const Y=window.YOKO&&YOKO[d];
+if(Y){if(!Y.im){const mk=u=>{const i=new Image();i.onerror=()=>{YKF[d]=1};i.src=u;return i};Y.im={side:mk(Y.side),stairs:mk(Y.stairs)}}return Object.values(Y.im).every(i=>i.complete&&i.naturalWidth)?Y:false}
+if(!YKL[d]){YKL[d]=1;const e=document.createElement('script');e.src='yoko_'+d+'.js';e.onerror=()=>{YKF[d]=1};e.onload=()=>{if(!(window.YOKO&&YOKO[d]))YKF[d]=1};document.head.appendChild(e)}return false}
+// 左はしを YKW.ov ぶん透明にぼかした絵(fl=左右反転)。つなぎ目でうしろの絵となじませる。1回だけ作る
+function ykEdge(Y,k,fl){const ck=k+(fl?'f':''),C=Y.ed||(Y.ed={});if(C[ck])return C[ck];const im=Y.im[k],c=document.createElement('canvas'),w=c.width=im.naturalWidth,h=c.height=im.naturalHeight,x=c.getContext('2d');
+if(fl){x.translate(w,0);x.scale(-1,1)}x.drawImage(im,0,0);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,0,w*YKW.ov,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,w,h);return C[ck]=c}
+// 背景: 道の絵と左右反転した道の絵を交互につなぐ(sc=画面の左はしの位置 CSS px、stX=階段の絵の位置。なければ null)
+function ykDraw(x,Y,AW,R,sc,stX){const H=YKW.H,s=Y.im.side,tw=s.naturalWidth*H/s.naturalHeight,step=tw*(1-YKW.ov);x.setTransform(R,0,0,R,0,0);x.fillStyle='#060d1c';x.fillRect(0,0,AW,H);x.imageSmoothingEnabled=true;
+let first=1;for(let i=Math.max(0,Math.floor(sc/step)-1);;i++){const X=i*step-sc;if(X>AW||stX!=null&&i*step>=stX-1)break;if(X+tw<0)continue;const fl=i%2==1;
+if(first){x.save();x.translate(X+(fl?tw:0),0);if(fl)x.scale(-1,1);x.drawImage(s,0,0,tw,H);x.restore()}else x.drawImage(ykEdge(Y,'side',fl),X,0,tw,H);first=0}
+if(stX!=null){const X=stX-sc,t=Y.im.stairs;if(X<AW)x.drawImage(first?t:ykEdge(Y,'stairs'),X,0,t.naturalWidth*H/t.naturalHeight,H)}}
+const ykNm=()=>{const c=chr();return S.name||(c?c.n:'あなたのモンスター')},ykSec=()=>1+DG.evs.filter(e=>e.k=='frk'&&e.done).length,
+ykFl=()=>(YKN[YK.d]||[])[(DG.fl-1)%DFL.area]||DPAL[dfp().pal].n;
+function ykMsg(t){if(!YK)return;YK.mt=performance.now();YK.wm=0;$('ykm').textContent=t}
+// 暗転した画面に「階層名 階-区画」を出してから明るくする
+function ykTitle(){const f=$('ykf');f.querySelector('b').textContent=ykFl()+' '+((DG.fl-1)%DFL.area+1)+'-'+ykSec();f.style.transition='none';f.className='ykf tt';f.style.opacity=1;YK.blk=0;clearTimeout(ykTitle.t);
+ykTitle.t=setTimeout(()=>{f.style.transition='opacity '+YKW.tf+'ms';f.style.opacity=0;setTimeout(()=>f.classList.remove('tt'),YKW.tf)},YKW.tt)}
+// 階段: キャラが pos.steps の点を1段ずつ跳んでのぼる(のぼるほど小さく)→ 出口で白く光る → 暗転(次の画面で明るくする)
+async function ykStairs(){if(!YK||!YK.Y)return;const n=YK.Y.pos.steps.length;YK.cl={t0:performance.now(),n};for(let i=0;i<n;i++)setTimeout(()=>AU.sfx('stup'),(i+1)*YKW.sp-60);
+await wait(n*YKW.sp+150);const f=$('ykf');f.style.transition='opacity '+YKW.wf+'ms';f.className='ykf wh';f.style.opacity=1;await wait(YKW.wf);f.style.transition='none';f.className='ykf';f.style.opacity=1;if(YK){YK.blk=1;YK.sf=DG.fl}await wait(YKW.bk)}
+const ykStOk=()=>!!(YK&&YK.Y&&!DG.para&&ykGet(DPAL[dfp().pal].d)&&DG.fl%DGCK!=0);
+// すすむ/とまる(DG.upz=自分で止めた)・もどる(=ひきかえす)・ステータス
+function ykGo(){if(!DG||!DG.run||DCQ)return;if(!DG.pause){if($('dbk').hidden)return;dstop();DG.upz=1;ykMsg('どうする?')}else if(DG.upz){DG.upz=0;dgo();ykMsg(ykNm()+'は 歩いている…');YK.wm=1}}
+function ykBack(){if(DG&&DG.run&&!$('dbk').hidden)dback()}
+function ykStat(){const e=$('ykss');if(!DG||!DG.run||!YK)return;if(!e.hidden){e.hidden=true;if(YK.sp&&DG.pause&&!DG.upz)dgo();YK.sp=0;return}
+const T=dgSt(),p=!DG.pause&&!$('dbk').hidden;if(p)dstop();YK.sp=p;
+e.innerHTML=`<h4></h4><div class="g6">${['hp','mp','atk','def','spd','matk','mdef'].map(k=>`<span>${NM[k]}<b>${k=='hp'?DG.hp+'/'+DG.mx:k=='mp'?DG.mp+'/'+DG.mmx:T[k]}</b></span>`).join('')}</div><div class="dgnn">${dgain()}</div><button onclick="ykStat()">とじる</button>`;
+e.querySelector('h4').textContent=ykNm()+'(第'+DG.fl+'階層)';e.hidden=false;AU.sfx('tap')}
+// 上の札・進み具合のルート・キャラカード・ボタン(変わったところだけ書きかえる)
+function ykUI(){const L=dLen(),fk=DG.evs.filter(e=>e.k=='frk'),c=chr(),sec=ykSec(),k=[YK.d,DG.fl,sec,fk.map(e=>e.at+(e.done?'d':'')).join(),c&&c.k].join('|');
+if(YK.k!=k){YK.k=k;$('ykem').innerHTML=atMark(YK.d,'22px');$('ykae').textContent=YKE[YK.d]||'';$('ykan').textContent=ykFl();$('yksc').textContent=((DG.fl-1)%DFL.area+1)+'-'+sec;
+const gd=DG.fl%DGCK==0,nd=(x,on,cl,t)=>`<div class="yrn${on?' on':''}${cl?' '+cl:''}" style="left:calc(14px + (100% - 28px)*${x.toFixed(4)})"><span>${t}</span></div>`;
+$('ykrt').innerHTML='<div class="yrk"></div><div class="yrd" id="ykdn"></div>'+nd(0,1,'','S')+fk.map(e=>nd(Math.min(1,e.at/L),e.done,'','⑂')).join('')+nd(1,0,'yst',gd?'★':'▲')+(c?`<img class="yrm" id="ykmi" src="${c.u}" alt="">`:'');
+if(c){$('ykfi').src=c.u;$('ykh').src=c.u}$('yknm').textContent=ykNm();$('yklv').textContent=ST6[S.stage]||'';$('yktp').innerHTML=atIn(S.attr||ATR(S.chr))+(ATN[S.attr||ATR(S.chr)]||'')}
+const fr=Math.min(1,YK.vp/L),dn=$('ykdn'),mi=$('ykmi');dn.style.width=`calc((100% - 28px)*${fr.toFixed(4)})`;if(mi)mi.style.left=`calc(14px + (100% - 28px)*${fr.toFixed(4)})`;
+const sv=(id,v)=>{const e=$(id);if(e.textContent!=v)e.textContent=v};sv('ykps',(S.dgSteps||0).toLocaleString());
+$('ykhp').style.width=Math.max(0,DG.hp/DG.mx*100)+'%';sv('ykhv',DG.hp+'/'+DG.mx);$('ykmp').style.width=Math.max(0,DG.mp/Math.max(1,DG.mmx)*100)+'%';sv('ykmv',DG.mp+'/'+DG.mmx);
+const wk=!DG.pause&&!$('dbk').hidden,g=$('ykgo'),gk=wk?'s':DG.upz?'g':'o';if(g.dataset.k!=gk){g.dataset.k=gk;g.className='ykgo'+(wk?' stop':DG.upz?'':' off');
+g.innerHTML=wk?'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4.5" height="14" rx="1" fill="#04203f"/><rect x="13.5" y="5" width="4.5" height="14" rx="1" fill="#04203f"/></svg>とまる':'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#2a1700"/></svg>すすむ'}
+$('ykbk').disabled=$('dbk').hidden}
+// 1こま描く(dview から。横スクロールのエリアでなければ false)
+function ykFrame(T,V){const od=$('od'),P=DPAL[dfp().pal],Y=DG.para?null:ykGet(P.d),on=Y!==null;od.classList.toggle('yk',on);if(!on){YK=null;return false}od.classList.remove('para');
+if(!YK||YK.d!=P.d){YK={d:P.d,vp:DG.pg,lt:T,dd:0,st:-1,fl:0,sf:0,cl:null,blk:0,mt:0,k:''};$('ykm').textContent=$('odm').textContent;$('ykss').hidden=true}
+YK.Y=Y||null;const dt=Math.min(.1,Math.max(0,(T-YK.lt)/1000));YK.lt=T;
+// 進み具合: 一歩ごとの区切りを、止まらずに同じ速さで歩くように見せる(進むだけ。新しい階では最初から)
+const tg=!DG.pause&&DG.sk!=null&&DG.sk<DSA()&&DG.s1>DG.s0?DG.s1:DG.pg;if(YK.vp>tg+1||YK.fl!=DG.fl&&YK.vp>tg)YK.vp=tg;if(tg-YK.vp>1.5)YK.vp=tg-1;
+const v0=YK.vp;YK.vp=Math.min(Math.max(tg,YK.vp),YK.vp+DSTEP.pg/(DSA()*.05)*dt);const wk=YK.vp>v0+1e-6&&!DG.bs;
+if(!DG.bs&&YK.fl!=DG.fl){YK.fl=DG.fl;YK.cl=null;ykTitle()}
+if(DG.bs&&YK.blk){YK.blk=0;YK.cl=null;const f=$('ykf');f.style.transition='opacity '+YKW.tf+'ms';f.style.opacity=0}
+if(wk&&!YK.wm&&performance.now()-YK.mt>1800&&!DCQ){$('ykm').textContent=ykNm()+'は 歩いている…';YK.wm=1}
+ykUI();
+const a=$('dsc'),c=$('ykc'),AW=a.clientWidth,H=YKW.H,R=Math.min(2,devicePixelRatio||1),CW=Math.round(AW*R),CH=Math.round(H*R),hc=YKW.hx+YKW.hw/2,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(c.width!=CW||c.height!=CH){c.width=CW;c.height=CH}const x=c.getContext('2d'),he=$('ykh');
+if(!Y){x.setTransform(1,0,0,1,0,0);x.fillStyle='#060d1c';x.fillRect(0,0,CW,CH);he.style.visibility='hidden';return true}
+const s=Y.im.side,tw=s.naturalWidth*H/s.naturalHeight,step=tw*(1-YKW.ov),t=Y.im.stairs,tws=t.naturalWidth*H/t.naturalHeight,ps=Y.pos.steps,st0=ps[0][0]*tws,L=dLen(),gy=Y.pos.gy*H;
+let sc,stX=null,hx=hc,fy=gy,hs=1,hy=0;
+if(DG.bs&&YK.sf==DG.fl)sc=0;else if(DG.fl%DGCK){const N=Math.max(1,Math.ceil((L*YKW.px-(st0-hc))/step));stX=N*step;sc=YK.vp*YKW.px+stX+st0-hc-L*YKW.px}else sc=YK.vp*YKW.px;
+if(YK.cl&&stX!=null){const n=YK.cl.n,k=Math.min(n,(T-YK.cl.t0)/YKW.sp),p=k/n,L0=hc-st0,L1=Math.min(L0,AW*.8-ps[n-1][0]*tws),e=p<.5?2*p*p:1-2*(1-p)*(1-p),tl=L0+(L1-L0)*e;sc=stX-tl;
+const i=Math.min(n-1,Math.floor(k)),u=k>=n?1:k-i,a0=i?[tl+ps[i-1][0]*tws,ps[i-1][1]*H]:[tl+st0,gy],a1=[tl+ps[i][0]*tws,ps[i][1]*H];
+hx=a0[0]+(a1[0]-a0[0])*u;fy=a0[1]+(a1[1]-a0[1])*u;hy=k>=n?0:Math.sin(Math.PI*u)*YKW.sh;hs=1-(1-YKW.ss)*p}
+else if(wk&&!rm){YK.dd+=(YK.vp-v0)*YKW.px;const hl=SGW.hl/100*AW,n=Math.floor(YK.dd/hl);if(n!=YK.st){YK.st=n;AU.sfx('step')}hy=Math.abs(Math.sin(YK.dd/hl*Math.PI))*SGW.hop}
+ykDraw(x,Y,AW,R,sc,stX);
+// キャラ: 右向き、足の高さ pos.gy
+const w=YKW.hw*hs,ih=he.naturalWidth?w*he.naturalHeight/he.naturalWidth:w;he.style.visibility='';he.style.width=w+'px';he.style.left=hx-w/2+'px';he.style.top=fy-ih-hy+'px';he.style.transform='scaleX(-1)';
+// 道の物(宝箱・泉・祠など)は右から流れてきて、着くとキャラの目の前。分かれ道はまだ今のまま(ボタンで選ぶ)
+const ob=$('dob'),keep=new Set(),O=YKW.ob,fx=hc+YKW.hw/2+4,put=(el,X)=>{el.style.left=X+'px';el.style.top=gy-O+'px';el.style.width=el.style.height=O+'px';el.style.fontSize=O*.45+'px';el.style.opacity='';el.style.filter=''};
+if(!DG.bs)DG.evs.forEach(e=>{if(e.done||e.k=='frk')return;const X=fx+(e.at-YK.vp)*YKW.px;if(X>AW+O)return;
+if(!e.el){if(e.k=='foe'&&!e.en)e.en=dfoe();e.el=document.createElement('div');e.el.className='dobj';if(e.k=='box'&&e.gold==null)e.gold=Math.random()<DGOLD();e.el.innerHTML=e.k=='foe'?esv(e.en,2):dpx(e.k=='box'&&e.gold?'gbox':e.k);ob.appendChild(e.el)}
+put(e.el,X);e.el.style.zIndex=1400;keep.add(e.el)});
+[...ob.children].forEach(el=>{if(!keep.has(el))el.remove()});put($('dev'),fx);
+return true}
 const GAMES={},RK=['ナイス','グッド','グレート','エクセレント','パーフェクト'],tier=r=>r>=.9?5:r>=.7?4:r>=.5?3:r>=.3?2:1;
 function pulse(el,c,ms){const m={okf:'ok',ngf:'ng',jmp:'jump',lockf:'stop'}[c];if(m)AU.sfx(m);el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),ms)}
 function pop(p,st,tx){const e=document.createElement('i');e.className='pl';Object.assign(e.style,st);e.textContent=tx;p.appendChild(e);setTimeout(()=>e.remove(),700)}

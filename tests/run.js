@@ -59,7 +59,7 @@ async function newPage(browser, size, opt = {}) {
     reducedMotion: opt.reduce ? 'reduce' : 'no-preference', colorScheme: opt.dark ? 'dark' : 'light', locale: 'ja-JP',
   });
   const errors = [];
-  await ctx.addInitScript(({ speed }) => {
+  await ctx.addInitScript(({ speed, yoko }) => {
     // 音: オシレーターが鳴らされた回数を数える
     // ダンジョンの選択肢はテストでは自動で選ぶ: イベントはランダム、進むか帰るかは「進む」、ひきかえすの確認は「はい」
     window.DAUTO = (o, kind) => kind == 'path' || kind == 'back' ? o[0].k : o[Math.floor(Math.random() * o.length)].k;
@@ -74,7 +74,9 @@ async function newPage(browser, size, opt = {}) {
       window.setTimeout = (f, ms, ...a) => sT(f, (ms || 0) / speed, ...a);
       window.setInterval = (f, ms, ...a) => sI(f, (ms || 0) / speed, ...a);
     }
-  }, { speed: opt.speed || 1 });
+    // 水の洞窟の横スクロール(yoko_water.js)は、それを確かめるテスト(opt.yoko)だけで使う。ほかは読めないときと同じ一人称の画面で確かめる
+    if (!yoko) Object.defineProperty(window, 'YOKO', { value: Object.freeze({}), writable: false });
+  }, { speed: opt.speed || 1, yoko: !!opt.yoko });
   const page = await ctx.newPage();
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
@@ -2355,6 +2357,24 @@ async function dgCheck(browser) {
     await cV.close();
     add('ダンジョン: 水の洞窟・風の遺跡は Canva の絵(CVVIEW。階ごとの st・fork、選べない入口は通路の絵でふさぐ。風は br=1)', CV.cv && CV.sc == 'cvview_water.js,cvview_wind.js' && CV.st && CV.fk && CV.cache && CV.r && CV.l && CV.wind,
       `水 ${CV.cv ? 'CVVIEW' : 'NG'}・読み込み ${CV.sc}・階段 ${CV.st ? 'st[fi]' : 'NG'}・分かれ道 ${CV.fk ? 'fork[fi]' : 'NG'}・右の入口 ${CV.r ? '通路の絵' : 'NG'}・左の入口 ${CV.l ? 'そのまま' : 'NG'}・合成 ${CV.cache ? '1回だけ' : 'NG'}・風 ${CV.wind ? 'CVVIEW' : 'NG'}`);
+  }
+  // 横スクロール(yoko_water.js): 水の洞窟は横スクロールの画面(背景の高さ360・上の札・キャラ)、風の遺跡は一人称のまま。読めなければ一人称にもどる。階の終わりは階段をのぼってから たき火へ
+  {
+    const { ctx: cY, page: pY } = await newPage(browser, size, { yoko: 1 });
+    await pY.evaluate(k => __T.setup(k, 12), k);
+    const YKR = await pY.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)); DENC.foe = DENC.trp = 0; S.dg = null; openDungeon(); DG.evs.forEach(e => e.done = 1);
+      for (let i = 0; i < 300 && !(YK && YK.Y); i++) await w(20); await w(200);
+      const od = document.getElementById('od'), r = { yk: od.classList.contains('yk'), h: $('dsc').clientHeight, nm: $('ykan').textContent, sc: $('yksc').textContent, hero: $('ykh').getBoundingClientRect().width,
+        src: [...document.scripts].some(e => (e.getAttribute('src') || '') == 'yoko_water.js'), classic: getComputedStyle($('dcv')).display == 'none' };
+      dstop(); DG.pg = dLen() - 1; DG.sk = null; dgo(); let t = 0; for (; t < 400 && !DG.bs; t++) await w(20); r.stair = DG.bs == 1 && YK.sf == 1;
+      DG.run = 0; await w(50); openDungeon(); dstop(); DG.fl = 6; await w(200); r.wind = !od.classList.contains('yk');
+      DG.fl = 1; YKF.water = 1; await w(200); r.back = !od.classList.contains('yk'); delete YKF.water; DG.run = 0; return r;
+    });
+    await cY.close();
+    add('ダンジョン: 水の洞窟は横スクロール(yoko_water.js・背景の高さ360・階層名と区画)。風は一人称のまま、読めなければ一人称', YKR.yk && YKR.h == 360 && YKR.nm == 'しずくの洞窟' && YKR.sc == '1-1' && Math.round(YKR.hero) == 56 && YKR.src && YKR.classic && YKR.wind && YKR.back,
+      `水 ${YKR.yk ? '横スクロール' : 'NG'}・背景 ${YKR.h}px・${YKR.nm} ${YKR.sc}・キャラ ${YKR.hero}px・読み込み ${YKR.src ? 'OK' : 'NG'}・風 ${YKR.wind ? '一人称' : 'NG'}・読めないとき ${YKR.back ? '一人称' : 'NG'}`);
+    add('ダンジョン: 横スクロールの階の終わりは階段をのぼってから たき火(第1階層)', YKR.stair, YKR.stair ? '階段 → たき火' : 'たき火にならない');
   }
   // 階層を選んで試す: 第12階層を選ぶと入口から歩き始め、終わったら(ひきかえす)本当の記録は元のまま
   {
