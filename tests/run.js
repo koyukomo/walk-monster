@@ -2376,6 +2376,23 @@ async function dgCheck(browser) {
       `水 ${YKR.yk ? '横スクロール' : 'NG'}・背景 ${YKR.h}px・${YKR.nm} ${YKR.sc}・キャラ ${YKR.hero}px・読み込み ${YKR.src ? 'OK' : 'NG'}・風 ${YKR.wind ? '一人称' : 'NG'}・読めないとき ${YKR.back ? '一人称' : 'NG'}`);
     add('ダンジョン: 横スクロールの階の終わりは階段をのぼってから たき火(第1階層)', YKR.stair, YKR.stair ? '階段 → たき火' : 'たき火にならない');
   }
+  // 横スクロールの分かれ道: ボタンが「ひだり・まっすぐ・みぎ」の3つになり、通れない方は押せない。絵は forkL(左が通れない)。まっすぐを選ぶと区画が1つ進む(2-1 → 2-2)
+  {
+    const { ctx: cF, page: pF } = await newPage(browser, size, { yoko: 1 });
+    await pF.evaluate(k => __T.setup(k, 12), k);
+    const YF = await pF.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), until = async (f, n = 400) => { for (let i = 0; i < n && !f(); i++) await w(20); };
+      window.DAUTO = null; DENC.foe = DENC.trp = 0; S.dgCk = 5; S.dg = null; openDungeon(2); await until(() => YK && YK.Y);
+      DG.evs = DG.evs.filter(e => e.k == 'frk'); const F = DG.evs[0]; F.p = ['m', 'r']; dstop(); DG.pg = F.at - 1; DG.sk = null; DG.s0 = DG.s1 = DG.pg; dgo();
+      await until(() => !$('ykfk').hidden); const bs = [...document.querySelectorAll('#ykfk button')], r = { n: bs.filter(b => b.offsetWidth > 0).length, t: bs.map(b => b.textContent.trim()).join('/'), dis: bs.map(b => b.disabled ? 1 : 0).join(''),
+        main: $('ykbt').offsetWidth == 0, msg: $('ykm').textContent, img: ykFkKey(F), s0: $('yksc').textContent };
+      bs[0].click(); await w(400); r.still = !!DCQ && !$('ykfk').hidden; bs[1].click(); await until(() => $('yksc').textContent == '2-2' && !YK.fa, 600);
+      r.s1 = $('yksc').textContent; r.back = $('ykbt').offsetWidth > 0; DG.run = 0; return r;
+    });
+    await cF.close();
+    add('ダンジョン: 横スクロールの分かれ道は「ひだり・まっすぐ・みぎ」の3つ(通れない方は押せない・絵は通れる入口で選ぶ・選ぶと区画+1)', YF.n == 3 && YF.dis == '100' && YF.main && YF.still && /分かれ道/.test(YF.msg) && YF.img == 'forkL' && YF.s0 == '2-1' && YF.s1 == '2-2' && YF.back,
+      `ボタン ${YF.n}つ(${YF.t})・押せない ${YF.dis}・左を押すと ${YF.still ? 'そのまま' : '進んだ'}・絵 ${YF.img}・区画 ${YF.s0} → ${YF.s1}・メッセージ「${YF.msg}」`);
+  }
   // 階層を選んで試す: 第12階層を選ぶと入口から歩き始め、終わったら(ひきかえす)本当の記録は元のまま
   {
     const { ctx: c9, page: p9 } = await newPage(browser, size, { reduce: true });
