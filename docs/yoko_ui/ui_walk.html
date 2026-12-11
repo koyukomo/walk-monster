@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:N;src:local('Noto Sans CJK JP');font-weight:400}
+@font-face{font-family:NB;src:local('Noto Sans CJK JP Black'),local('Hiragino Sans W8'),local('Hiragino Kaku Gothic StdN')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:375px;height:667px;background:#060d1c;font-family:'Noto Sans CJK JP',sans-serif;color:#fff;overflow:hidden;position:relative}
+/* 背景 */
+.scene{position:absolute;top:115px;left:0;width:375px;height:360px;background:url(band.png) center/cover;image-rendering:auto}
+.scene:before,.scene:after{content:'';position:absolute;left:0;right:0;height:18px;z-index:2}
+.scene:before{top:0;background:linear-gradient(#060d1c,transparent)}
+.scene:after{bottom:0;background:linear-gradient(transparent,#060d1c)}
+.hero{position:absolute;left:62px;top:calc(360px*.74 - 59px);width:56px;image-rendering:pixelated;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
+/* 上 */
+.top{position:absolute;top:0;left:0;right:0;height:115px;padding:10px 10px 0;
+ background:radial-gradient(120% 140% at 50% -20%,#17457a 0%,#0b1e3d 55%,#060d1c 100%)}
+.plate{position:relative;height:42px;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;
+ background:linear-gradient(100deg,rgba(18,52,96,.95),rgba(9,26,52,.9));border-radius:10px;
+ border:1px solid rgba(120,210,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18),0 0 14px rgba(60,170,255,.25)}
+.plate:after{content:'';position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#ffd66b,transparent)}
+.emb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 35% 30%,#bff3ff,#2aa8ff 45%,#0a4c9a 80%);box-shadow:0 0 10px #39b7ff,inset 0 0 0 2px #ffd66b}
+.area{flex:1;line-height:1.05}
+.area small{display:block;font-size:9px;letter-spacing:.2em;color:#8fd2ff}
+.area b{font-family:NB;font-size:17px;letter-spacing:.04em;text-shadow:0 2px 0 #062347,0 0 8px rgba(80,190,255,.6)}
+.sec{font-family:NB;font-size:14px;padding:2px 9px;border-radius:999px;color:#1a1200;
+ background:linear-gradient(#fff2b8,#ffc93c);box-shadow:inset 0 -2px 0 #c98a00,0 0 8px rgba(255,200,60,.5)}
+.steps{text-align:right;line-height:1}
+.steps small{font-size:9px;color:#9cc7e8;letter-spacing:.1em}
+.steps b{display:block;font-family:NB;font-size:20px;color:#ffe27a;text-shadow:0 2px 0 #4a2c00}
+.steps b i{font-style:normal;font-size:10px;color:#ffe9a8;margin-left:2px}
+/* 進み具合 */
+.route{position:relative;height:50px;margin-top:6px}
+.track{position:absolute;left:14px;right:14px;top:31px;height:8px;border-radius:8px;
+ background:linear-gradient(#0a1830,#132a4d);box-shadow:inset 0 1px 3px #000,0 0 0 1px rgba(120,210,255,.35)}
+.done{position:absolute;left:14px;top:31px;height:8px;width:calc((100% - 28px)*.42);border-radius:8px;
+ background:linear-gradient(90deg,#1b7fff,#45d4ff 70%,#d6fbff);box-shadow:0 0 10px #3cc4ff}
+.done:after{content:'';position:absolute;inset:0;border-radius:8px;
+ background:repeating-linear-gradient(115deg,rgba(255,255,255,.35) 0 4px,transparent 4px 10px)}
+.node{position:absolute;top:26px;width:18px;height:18px;margin-left:-9px;transform:rotate(45deg);border-radius:4px;
+ background:#14315a;border:2px solid #6fbfff;box-shadow:0 0 6px rgba(80,180,255,.6)}
+.node.on{background:linear-gradient(135deg,#d6fbff,#3cc4ff);border-color:#fff}
+.node.st{background:linear-gradient(135deg,#fff2b8,#ffb52e);border-color:#fff3c4;box-shadow:0 0 10px #ffc23c}
+.node span{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);font-size:9px;font-family:NB;color:#08203f}
+.mini{position:absolute;top:2px;width:28px;margin-left:-14px;image-rendering:pixelated;filter:drop-shadow(0 0 4px rgba(120,220,255,.9))}
+.lbl{position:absolute;top:46px;font-size:8px;color:#8fb6d8;transform:translateX(-50%);white-space:nowrap}
+/* 下 */
+.bot{position:absolute;top:475px;left:0;right:0;bottom:0;padding:6px 10px 10px;
+ background:radial-gradient(120% 120% at 50% 120%,#17457a 0%,#0b1e3d 55%,#060d1c 100%)}
+.card{display:flex;gap:10px;align-items:center;height:60px;padding:6px 10px 6px 6px;border-radius:12px;
+ background:linear-gradient(100deg,rgba(18,52,96,.95),rgba(9,26,52,.9));border:1px solid rgba(120,210,255,.5);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 0 12px rgba(60,170,255,.2)}
+.face{width:48px;height:48px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:grid;place-items:center;
+ background:linear-gradient(135deg,#ffe08a,#c8860b)}
+.face div{width:44px;height:44px;clip-path:inherit;background:radial-gradient(circle at 50% 35%,#3a8be0,#0b2a55);display:grid;place-items:center}
+.face img{width:34px;image-rendering:pixelated}
+.st{flex:1}
+.nm{display:flex;align-items:baseline;gap:6px}
+.nm b{font-family:NB;font-size:14px}
+.nm .lv{font-family:NB;font-size:10px;color:#ffd66b}
+.nm .lv em{font-style:normal;font-size:14px}
+.nm .tp{margin-left:auto;font-size:9px;padding:1px 6px;border-radius:999px;background:#1f6fd1;border:1px solid #8fd2ff}
+.bar{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:9px;font-family:NB}
+.bar i{font-style:normal;width:16px;color:#bfe3ff}
+.bar .g{flex:1;height:8px;border-radius:6px;background:#06132a;box-shadow:inset 0 1px 2px #000,0 0 0 1px rgba(255,255,255,.12);overflow:hidden}
+.bar .g div{height:100%;border-radius:6px}
+.hp .g div{width:82%;background:linear-gradient(#b8ffcf,#2fd36e 55%,#139a49)}
+.mp .g div{width:56%;background:linear-gradient(#c9e9ff,#3d9bff 55%,#1a56d1)}
+.bar span{width:44px;text-align:right;color:#e8f4ff}
+.msg{position:relative;margin-top:7px;height:44px;padding:0 14px;display:flex;align-items:center;border-radius:10px;font-size:12.5px;
+ background:linear-gradient(rgba(3,12,28,.92),rgba(8,26,52,.92));border:1px solid #c9a24a;box-shadow:inset 0 0 0 2px rgba(0,0,0,.6),inset 0 0 0 3px rgba(255,214,107,.25)}
+.msg:after{content:'▼';position:absolute;right:10px;bottom:4px;font-size:8px;color:#ffd66b}
+.btns{display:flex;align-items:center;gap:8px;margin-top:8px;height:56px}
+.pill{flex:1;height:44px;border-radius:22px;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;
+ background:linear-gradient(#4a9cff,#1a5fd0 55%,#0d3d94);font-family:NB;font-size:14px;letter-spacing:.04em;text-shadow:0 1px 0 #062347;
+ box-shadow:0 3px 0 #06275e,0 5px 8px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(190,230,255,.75)}
+.pill:before{content:'';position:absolute;left:6px;right:6px;top:3px;height:45%;border-radius:20px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0))}
+.pill.orange{background:linear-gradient(#ffb066,#f06a1e 55%,#b53f06);text-shadow:0 1px 0 #5a1d00;box-shadow:0 3px 0 #6e2500,0 5px 8px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(255,220,190,.8)}
+.pill svg{width:18px;height:18px}
+.go{width:66px;height:66px;flex:none;border-radius:50%;position:relative;margin-top:-14px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 50% 30%,#fff3b8,#ffc23c 45%,#d98400 80%);color:#2a1700;font-family:NB;font-size:11px;
+ box-shadow:0 4px 0 #8a5200,0 6px 12px rgba(0,0,0,.5),0 0 18px rgba(255,200,60,.55),inset 0 0 0 2px #fff3c4}
+.go:after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,214,107,.55)}
+.go.stop{background:radial-gradient(circle at 50% 30%,#d6fbff,#3cc4ff 45%,#0d6fd1 80%);color:#04203f;box-shadow:0 4px 0 #063f7a,0 6px 12px rgba(0,0,0,.5),0 0 18px rgba(60,196,255,.6),inset 0 0 0 2px #e6fbff}
+.go.stop:after{border-color:rgba(120,220,255,.6)}
+.go svg{width:24px;height:24px;margin-bottom:1px}
+.back{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;position:relative;
+ background:linear-gradient(#5a6a86,#2c3a55);box-shadow:0 3px 0 #141d2e,0 5px 8px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(220,230,255,.6)}
+.back svg{width:20px;height:20px}
+.back small{position:absolute;bottom:-13px;font-size:8.5px;color:#a9bad4;white-space:nowrap}
+</style></head>
+<body>
+<div class="top">
+  <div class="plate">
+    <div class="emb"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 0C7 0 0 7.5 0 10.5A7 5.5 0 0 0 14 10.5C14 7.5 7 0 7 0Z" fill="#fff" opacity=".95"/></svg></div>
+    <div class="area"><small>WATER CAVE</small><b>しずくの洞窟</b></div>
+    <div class="sec">1-2</div>
+    <div class="steps"><small>のこり</small><b>588<i>歩</i></b></div>
+  </div>
+  <div class="route">
+    <div class="track"></div><div class="done"></div>
+    <div class="node on" style="left:calc(14px + (100% - 28px)*0)"><span>S</span></div>
+    <div class="node on" style="left:calc(14px + (100% - 28px)*.25)"><span>⑂</span></div>
+    <div class="node" style="left:calc(14px + (100% - 28px)*.55)"><span>⑂</span></div>
+    <div class="node" style="left:calc(14px + (100% - 28px)*.8)"><span>⑂</span></div>
+    <div class="node st" style="left:calc(14px + (100% - 28px)*1)"><span>▲</span></div>
+    <img class="mini" src="chara_r.png" style="left:calc(14px + (100% - 28px)*.42)">
+  </div>
+</div>
+<div class="scene"><img class="hero" src="chara_r.png"></div>
+<div class="bot">
+  <div class="card">
+    <div class="face"><div><img src="chara_l.png"></div></div>
+    <div class="st">
+      <div class="nm"><b>シオドラ</b><span class="lv">Lv<em>12</em></span><span class="tp">💧 水</span></div>
+      <div class="bar hp"><i>HP</i><div class="g"><div></div></div><span>82/100</span></div>
+      <div class="bar mp"><i>MP</i><div class="g"><div></div></div><span>28/50</span></div>
+    </div>
+  </div>
+  <div class="msg">シオドラは 歩いている…</div>
+  <div class="btns">
+    <div class="pill orange"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>もちもの</div>
+    <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ステータス</div>
+    <div class="go stop"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4.5" height="14" rx="1" fill="#04203f"/><rect x="13.5" y="5" width="4.5" height="14" rx="1" fill="#04203f"/></svg>とまる</div>
+    <div class="back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><small>もどる</small></div>
+  </div>
+</div>
+</body></html>
