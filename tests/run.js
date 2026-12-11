@@ -2393,6 +2393,23 @@ async function dgCheck(browser) {
     add('ダンジョン: 横スクロールの分かれ道は「ひだり・まっすぐ・みぎ」の3つ(通れない方は押せない・絵は通れる入口で選ぶ・選ぶと区画+1)', YF.n == 3 && YF.dis == '100' && YF.main && YF.still && /分かれ道/.test(YF.msg) && YF.img == 'forkL' && YF.s0 == '2-1' && YF.s1 == '2-2' && YF.back,
       `ボタン ${YF.n}つ(${YF.t})・押せない ${YF.dis}・左を押すと ${YF.still ? 'そのまま' : '進んだ'}・絵 ${YF.img}・区画 ${YF.s0} → ${YF.s1}・メッセージ「${YF.msg}」`);
   }
+  // 横スクロールの守護者の登場: 水の洞窟5階のいちばん奥で扉(door0)→ 部屋(room)・名前の帯・バトル開始の場面が出て、最後に今の守護者戦(ミズチ)になる
+  {
+    const { ctx: cG, page: pG } = await newPage(browser, size, { yoko: 1 });
+    await pG.evaluate(k => __T.setup(k, 12), k);
+    const YG = await pG.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), until = async (f, n = 1500) => { for (let i = 0; i < n && !f(); i++) await w(20); };
+      window.DAUTO = (o, k) => k == 'path' ? 'go' : o[0].k; DENC.foe = DENC.trp = 0; S.dgCk = 5; S.dg = null; openDungeon(5); await until(() => YK && YK.Y);
+      DG.evs = []; dstop(); DG.pg = dLen() - 1; DG.sk = null; DG.s0 = DG.s1 = DG.pg; dgo(); const r = {};
+      await until(() => DG.bs); await w(100); r.door = /最深部/.test($('ykm').textContent);
+      await until(() => YK.g && YK.g.st == 'room'); r.room = !!(YK.g && YK.g.st == 'room');
+      await until(() => /ykgb in/.test($('ykgb').className)); r.band = $('ykgb').textContent; await until(() => !$('ykgs').hidden); r.bs = $('ykgs').textContent;
+      await until(() => !$('ob').hidden && BT && BT.en); r.fight = !!(BT && BT.en && BT.en.ga == 'mizuchi'); await w(400); r.end = !YK.g; DG.run = 0; if (BT) BT.en.hp = 0; return r;
+    });
+    await cG.close();
+    add('ダンジョン: 水の洞窟5階は横スクロールで守護者の部屋と登場(扉→部屋→名前の帯→バトル開始)を見せて、守護者戦になる', YG.door && YG.room && /水の守護者ミズチ/.test(YG.band) && /バトル開始/.test(YG.bs) && YG.fight && YG.end,
+      `扉 ${YG.door ? 'OK' : 'NG'}・部屋 ${YG.room ? 'OK' : 'NG'}・帯「${YG.band}」・「${YG.bs}」・守護者戦 ${YG.fight ? 'ミズチ' : 'NG'}・かたづけ ${YG.end ? 'OK' : 'NG'}`);
+  }
   // 階層を選んで試す: 第12階層を選ぶと入口から歩き始め、終わったら(ひきかえす)本当の記録は元のまま
   {
     const { ctx: c9, page: p9 } = await newPage(browser, size, { reduce: true });
