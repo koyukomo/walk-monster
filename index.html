@@ -4174,9 +4174,9 @@ V.raf=requestAnimationFrame(go)}
 // YKN=階層名(エリアの1〜5階) YKE=上の札の英語の名前
 // YKW: px=画面の1歩で流れる量(CSS px) ov=絵のつなぎ目の重なり(絵の幅の割合) H=背景の高さ(CSS px。絵をこれより大きくしない) hx,hw=キャラの左・横幅 ob=道の物の大きさ
 // sp=階段1段の時間(ms) sh=階段で跳ぶ高さ(px) ss=階段の上での大きさ(倍) wf=出口で白く光る時間 bk=暗転 tt=階層名を出しておく時間 tf=明るくする時間
-// YKC=エリアの色: em=上の札のエンブレムの丸(明るい・まん中・暗い・光) c=地鳴り・ためるときにかける色
-const YKA=['water','wind'],YKF={},YKL={},YKN={water:['しずくの洞窟','せせらぎの水路','水晶の回廊','地底湖の石橋','ミズチの湖底'],wind:['そよ風の中庭','風鈴の回廊','風車の見張り廊','雲海の天橋','テンクウガの大竜巻']},YKE={water:'WATER CAVE',wind:'WIND RUINS'},
-YKC={water:{em:['#bff3ff','#2aa8ff','#0a4c9a','#39b7ff'],c:'#3fb8ff'},wind:{em:['#d9ffe2','#3fd776','#0c6a33','#4fe08a'],c:'#5fe08a'}},
+// YKC=エリアの色: em=上の札のエンブレムの丸(明るい・まん中・暗い・光) c=地鳴り・ためるときにかける色 at=エンブレムの属性マーク(エリア名とちがうとき)
+const YKA=['water','wind','lava'],YKF={},YKL={},YKN={water:['しずくの洞窟','せせらぎの水路','水晶の回廊','地底湖の石橋','ミズチの湖底'],wind:['そよ風の中庭','風鈴の回廊','風車の見張り廊','雲海の天橋','テンクウガの大竜巻'],lava:['マグマだまりの洞','溶岩の大滝','黒曜石の洞','鎖のつり橋','エンジャオウの火口']},YKE={water:'WATER CAVE',wind:'WIND RUINS',lava:'LAVA CAVERN'},
+YKC={water:{em:['#bff3ff','#2aa8ff','#0a4c9a','#39b7ff'],c:'#3fb8ff'},wind:{em:['#d9ffe2','#3fd776','#0c6a33','#4fe08a'],c:'#5fe08a'},lava:{em:['#fff0c2','#ff7a1f','#8a1a08','#ff5a1a'],c:'#ff6a2a',at:'fire'}},
 YKW={px:56,ov:.08,H:360,hx:62,hw:56,ob:50,sp:300,sh:16,ss:.7,wf:500,bk:450,tt:1300,tf:600,fc:.51,fv:140,fu:900,fs:.6,bl:1300},
 // 分かれ道(YKW): fc=カメラを止めたとき画面のまん中に来る絵の横の割合(入口の .25〜.77 が入る) fv=入口へ歩く速さ(px/秒) fu=入口の小道をのぼる時間(ms) fs=のぼりきった大きさ(倍) bl=ひとことを出してから歩きだすまで(ms)
 // YKFL=分かれ道で左右を選んだときのひとこと(成熟体から。タイプ別)
@@ -4227,7 +4227,7 @@ e.innerHTML=`<h4></h4><div class="g6">${['hp','mp','atk','def','spd','matk','mde
 e.querySelector('h4').textContent=ykNm()+'(第'+DG.fl+'階層)';e.hidden=false;AU.sfx('tap')}
 // 上の札・進み具合のルート・キャラカード・ボタン(変わったところだけ書きかえる)
 function ykUI(){const L=dLen(),fk=DG.evs.filter(e=>e.k=='frk'),c=chr(),sec=ykSec(),fc=DG.fkCur||YK.fa,k=[YK.d,DG.fl,sec,fk.map(e=>e.at+(e.done?'d':'')+(e===fc?'c':'')).join(),c&&c.k].join('|');
-if(YK.k!=k){YK.k=k;const em=$('ykem'),ec=(YKC[YK.d]||YKC.water).em;em.innerHTML=atMark(YK.d,'22px');em.style.background=`radial-gradient(circle at 35% 30%,${ec[0]},${ec[1]} 45%,${ec[2]} 80%)`;em.style.boxShadow=`0 0 10px ${ec[3]},inset 0 0 0 2px #ffd66b`;$('ykae').textContent=YKE[YK.d]||'';$('ykan').textContent=ykFl();$('yksc').textContent=((DG.fl-1)%DFL.area+1)+'-'+sec;
+if(YK.k!=k){YK.k=k;const em=$('ykem'),ec=(YKC[YK.d]||YKC.water).em;em.innerHTML=atMark((YKC[YK.d]||{}).at||YK.d,'22px');em.style.background=`radial-gradient(circle at 35% 30%,${ec[0]},${ec[1]} 45%,${ec[2]} 80%)`;em.style.boxShadow=`0 0 10px ${ec[3]},inset 0 0 0 2px #ffd66b`;$('ykae').textContent=YKE[YK.d]||'';$('ykan').textContent=ykFl();$('yksc').textContent=((DG.fl-1)%DFL.area+1)+'-'+sec;
 const gd=DG.fl%DGCK==0,nd=(x,on,cl,t)=>`<div class="yrn${on?' on':''}${cl?' '+cl:''}" style="left:calc(14px + (100% - 28px)*${x.toFixed(4)})"><span>${t}</span></div>`;
 $('ykrt').innerHTML='<div class="yrk"></div><div class="yrd" id="ykdn"></div>'+nd(0,1,'','S')+fk.map(e=>nd(Math.min(1,e.at/L),e.done,e===fc?'ycur':'','⑂')).join('')+nd(1,0,'yst',gd?'★':'▲')+(c?`<img class="yrm" id="ykmi" src="${c.u}" alt="">`:'');
 if(c){$('ykfi').src=c.u;$('ykh').src=c.u}$('yknm').textContent=ykNm();$('yklv').textContent=ST6[S.stage]||'';$('yktp').innerHTML=atIn(S.attr||ATR(S.chr))+(ATN[S.attr||ATR(S.chr)]||'')}
@@ -4281,7 +4281,7 @@ return true}
 // dx=扉のまん中を置く画面の横の割合 gh=守護者の高さ(背景の高さの割合) ax=祭壇を置く画面の横の割合 m=襲いかかったときの枠とのすき間(px)
 // YKRW=吠えたときの叫び(守護者ごと。ないときは YKRW.mizuchi)
 const YKG={rum:1600,dop:1200,walk:1300,in:700,wh:400,fade:800,mos:1200,band:2500,chg:1500,roar:1600,atk:700,bs:1800,px:700,dx:.68,gh:.55,ax:.66,m:12},
-YKRW={mizuchi:'グオオオオッ!!',tenkuuga:'カァーーーッ!!'};
+YKRW={mizuchi:'グオオオオッ!!',tenkuuga:'カァーーーッ!!',enjaou:'ゴオオオオッ!!'};
 const ykEz=p=>p<.5?2*p*p:1-2*(1-p)*(1-p),ykAn=(ms,f)=>new Promise(r=>{const t0=performance.now(),T=Math.max(1,gT(ms)),l=n=>{const p=Math.min(1,(n-t0)/T);f(p);if(p<1)requestAnimationFrame(l);else r()};requestAnimationFrame(l)}),
 ykF=(cls,op,ms)=>{const f=$('ykf');f.className='ykf'+(cls?' '+cls:'');f.style.transition='opacity '+gT(ms)+'ms';f.style.opacity=op;return wait(gT(ms))};
 // 守護者のセリフ: 吹き出し(名札=守護者の名前・しっぽは守護者の方)に1文字ずつ。タップで全文 → もう一度タップか少し待つと次へ
