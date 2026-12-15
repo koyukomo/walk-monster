@@ -3203,7 +3203,7 @@ async function gDefeat(en,gk){if(DFX.off)return;const A=gA(en.ga),G=GUARDART[en.
 await gSay(o,A.l[2]);o.querySelector('.gsay').remove();if(gk){o.insertAdjacentHTML('beforeend',`<div class="ggem">${itIco('g'+gk)}</div>`);AU.sfx('up');await gWait(o,GFX.float)}o.hidden=true;o.innerHTML=''}
 // ラスボスの2連戦(GK2): k=守護者 atk=2段階目の攻撃・魔攻(1段階目の倍) sz=2段階目の絵の大きさ(倍) wh=白く光る時間 rv=真の姿で吠える時間(ms) l=変身のセリフ rw=真の姿の叫び
 // 1段階目は本気にならない。2段階目はHP満タン・プレイヤーのHPはそのまま。絵は yoko_king.js の gd2(読めないときは GUARDART)
-const GK2={k:'haouryuu',atk:1.15,sz:1.2,wh:900,rv:1800,l:'…ふふ、ここまでとはな。ならば見せてやろう、我が真の姿を!',rw:'グオオオオオォォッ!!'};
+const GK2={k:'haouryuu',atk:.85,sz:1.2,wh:900,rv:1800,l:'…ふふ、ここまでとはな。ならば見せてやろう、我が真の姿を!',rw:'グオオオオオォォッ!!'};
 function g2Img(i){const Y=window.YOKO&&YOKO.king;if(!Y||!Y.gd2)return null;const a=Y.gi2||(Y.gi2=Y.gd2.map(u=>{const m=new Image();m.src=u;return m})),m=a[i];return m&&m.complete&&m.naturalWidth?m:null}
 // 2段階目の敵: 新しく作り直して(HP満タン)攻撃・魔攻を GK2.atk 倍
 function g2Enemy(e){e.g2=1;['atk','matk'].forEach(k=>e[k]=Math.max(1,Math.round(e[k]*GK2.atk)));return e}

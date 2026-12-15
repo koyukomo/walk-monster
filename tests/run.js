@@ -1404,7 +1404,7 @@ async function guardSpCheck(browser) {
   if (errors.length) add('守護者の必殺技のエラー', false, errors.slice(0, 3).join(' / '));
   await ctx.close();
 }
-// ラスボスの2連戦: 第50階層のハオウリュウは1段階目を倒すと勝利にならず、2段階目(yoko_king.js の gd2 の絵・HP満タン・攻撃1.15倍・HPはそのまま)になり、2段階目を倒すと勝利
+// ラスボスの2連戦: 第50階層のハオウリュウは1段階目を倒すと勝利にならず、2段階目(yoko_king.js の gd2 の絵・HP満タン・攻撃 GK2.atk 倍・HPはそのまま)になり、2段階目を倒すと勝利
 async function kingCheck(browser) {
   const { ctx, page, errors } = await newPage(browser, WIDTHS[0], { reduce: true, speed: 8, yoko: 1 });
   const k = await page.evaluate(() => SPR.fire.find(c => c.g == 4).k);
@@ -1413,7 +1413,7 @@ async function kingCheck(browser) {
   await page.evaluate(() => { dstop(); clearInterval(DG.iv); DG.fire = [0, 0]; DFX.off = 1; window.DAUTO = () => 'go'; dnext(); });
   await page.waitForFunction(() => !document.getElementById('ob').hidden && BT && BT.en.ga == 'haouryuu' && !BT.busy, null, { timeout: 20000 });
   const R = await page.evaluate(async () => {
-    const w = ms => new Promise(r => setTimeout(r, ms)), until = async f => { for (let i = 0; i < 500 && !f(); i++) await w(20); return f(); }, E1 = BT.en, r = { a1: E1.atk };
+    const w = ms => new Promise(r => setTimeout(r, ms)), until = async f => { for (let i = 0; i < 500 && !f(); i++) await w(20); return f(); }, E1 = BT.en, r = { a1: E1.atk, k: GK2.atk };
     BT.php = r.p0 = Math.max(1, BT.pmax - 5); BT.busy = 1; E1.hp = 0; bend(1);
     await until(() => BT.en !== E1 && !BT.busy && !document.getElementById('ob').hidden);
     const E2 = BT.en; r.g2 = E2.g2; r.a2 = E2.atk; r.full = E2.hp == E2.max; r.php = BT.php; r.win1 = (S.alb || []).some(a => a.g == 'haouryuu');
@@ -1421,8 +1421,8 @@ async function kingCheck(browser) {
     BT.busy = 1; E2.hp = 0; bend(1); await until(() => (S.alb || []).some(a => a.g == 'haouryuu'));
     r.win2 = (S.alb || []).some(a => a.g == 'haouryuu'); r.same = BT.en === E2; DG.run = 0; window.DAUTO = null; return r;
   });
-  add('ダンジョン: ラスボスは2連戦(1段階目を倒すと gd2 の真の姿・HP満タン・攻撃1.15倍・HPそのまま、2段階目を倒して勝利)',
-    R.g2 == 1 && !R.win1 && R.full && R.img && R.php == R.p0 && R.a2 == Math.round(R.a1 * 1.15) && R.sz == '1.2' && R.win2 && R.same,
+  add('ダンジョン: ラスボスは2連戦(1段階目を倒すと gd2 の真の姿・HP満タン・攻撃 GK2.atk 倍・HPそのまま、2段階目を倒して勝利)',
+    R.g2 == 1 && !R.win1 && R.full && R.img && R.php == R.p0 && R.a2 == Math.round(R.a1 * R.k) && R.sz == '1.2' && R.win2 && R.same,
     `2段階目 ${R.g2 ? 'OK' : 'NG'}・1段階目で勝利 ${R.win1 ? 'NG' : 'なし'}・絵 ${R.img ? 'gd2' : 'NG'}(×${R.sz})・攻撃 ${R.a1} → ${R.a2}・HP満タン ${R.full ? 'OK' : 'NG'}・プレイヤーHP ${R.p0} → ${R.php}・2段階目で勝利 ${R.win2 ? 'OK' : 'NG'}`);
   if (errors.length) add('ラスボスの2連戦のエラー', false, errors.slice(0, 3).join(' / '));
   await ctx.close();
