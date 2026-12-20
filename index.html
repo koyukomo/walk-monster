@@ -4205,6 +4205,16 @@ let YK=null;
 function ykGet(d){if(!YKA.includes(d)||YKF[d])return null;const Y=window.YOKO&&YOKO[d];
 if(Y){if(!Y.im){const mk=u=>{const i=new Image();i.onerror=()=>{YKF[d]=1};i.src=u;return i};Y.im={side:mk(Y.side),stairs:mk(Y.stairs),fork:mk(Y.fork),forkL:mk(Y.forkL),forkR:mk(Y.forkR),door0:mk(Y.door0),door1:mk(Y.door1),room:mk(Y.room)};Y.gi=Y.gd.map(mk);Y.gi2=(Y.gd2||[]).map(mk)}return Object.values(Y.im).concat(Y.gi,Y.gi2).every(i=>i.complete&&i.naturalWidth)?Y:false}
 if(!YKL[d]){YKL[d]=1;const e=document.createElement('script');e.src='yoko_'+d+'.js';e.onerror=()=>{YKF[d]=1};e.onload=()=>{if(!(window.YOKO&&YOKO[d]))YKF[d]=1};document.head.appendChild(e)}return false}
+// 階ごとの絵(yoko_エリア_階.js = YOKOF[エリア][階]={side,fork,forkL,forkR,stairs,pos?})。1〜4階に入るときに読み、読めるまで・読めなければエリアの絵。
+// 差しかえるのは YKFK の5枚と pos(steps・forkL・forkR)だけ。ほかはエリアのまま(Object.create で引きつぐ)。ed=ぼかしのキャッシュは階ごと。前の階は参照を外す(YKFY は今の階だけ)
+const YKFK=['side','fork','forkL','forkR','stairs'];let YKFY=null;
+function ykFlDrop(){const F=YKFY;YKFY=null;if(!F)return;if(window.YOKOF&&YOKOF[F.d])delete YOKOF[F.d][F.f];document.querySelectorAll('script[data-ykf="'+F.k+'"]').forEach(e=>e.remove())}
+function ykFloorY(Y,d){const f=(DG.fl-1)%DFL.area+1;if(f>=DFL.area){ykFlDrop();return Y}const k=d+'_'+f,has=()=>window.YOKOF&&YOKOF[d]&&YOKOF[d][f];
+if(!YKFY||YKFY.k!=k){ykFlDrop();const F=YKFY={k,d,f,Y:null,st:0};if(!has()){const e=document.createElement('script');e.src='yoko_'+k+'.js';e.dataset.ykf=k;e.onerror=()=>{F.st=2};
+e.onload=()=>{if(YKFY!==F){if(window.YOKOF&&YOKOF[d])delete YOKOF[d][f]}else if(!has())F.st=2};document.head.appendChild(e)}}
+const F=YKFY;if(F.st==2)return Y;
+if(!F.Y){const D=has();if(!D)return Y;const im=Object.assign({},Y.im);YKFK.forEach(n=>{if(D[n]){const i=new Image();i.onerror=()=>{F.st=2};i.src=D[n];im[n]=i}});F.Y=Object.assign(Object.create(Y),{im,pos:Object.assign({},Y.pos,D.pos||{}),ed:{}})}
+return YKFK.every(n=>F.Y.im[n].complete&&F.Y.im[n].naturalWidth)?F.Y:Y}
 // 左はしを YKW.ov ぶん透明にぼかした絵(fl=左右反転)。つなぎ目でうしろの絵となじませる。1回だけ作る
 function ykEdge(Y,k,fl){const ck=k+(fl?'f':''),C=Y.ed||(Y.ed={});if(C[ck])return C[ck];const im=Y.im[k],c=document.createElement('canvas'),w=c.width=im.naturalWidth,h=c.height=im.naturalHeight,x=c.getContext('2d');
 if(fl){x.translate(w,0);x.scale(-1,1)}x.drawImage(im,0,0);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,0,w*YKW.ov,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,w,h);return C[ck]=c}
@@ -4257,7 +4267,7 @@ const wk=!DG.pause&&!$('dbk').hidden,g=$('ykgo'),gk=wk?'s':DG.upz?'g':'o';if(g.d
 g.innerHTML=wk?'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4.5" height="14" rx="1" fill="#04203f"/><rect x="13.5" y="5" width="4.5" height="14" rx="1" fill="#04203f"/></svg>とまる':'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#2a1700"/></svg>すすむ'}
 $('ykbk').disabled=$('dbk').hidden}
 // 1こま描く(dview から。横スクロールのエリアでなければ false)
-function ykFrame(T,V){const od=$('od'),P=DPAL[dfp().pal],Y=DG.para?null:ykGet(P.d),on=Y!==null;od.classList.toggle('yk',on);if(!on){YK=null;return false}od.classList.remove('para');
+function ykFrame(T,V){const od=$('od'),P=DPAL[dfp().pal],Y0=DG.para?null:ykGet(P.d),on=Y0!==null,Y=Y0?ykFloorY(Y0,P.d):Y0;od.classList.toggle('yk',on);if(!on){YK=null;return false}od.classList.remove('para');
 if(!YK||YK.d!=P.d){YK={d:P.d,vp:DG.pg,lt:T,dd:0,st:-1,fl:0,sf:0,cl:null,blk:0,mt:0,k:''};$('ykm').textContent=$('odm').textContent;$('ykss').hidden=true}
 YK.Y=Y||null;const dt=Math.min(.1,Math.max(0,(T-YK.lt)/1000));YK.lt=T;
 // 進み具合: 一歩ごとの区切りを、止まらずに同じ速さで歩くように見せる(進むだけ。新しい階では最初から)

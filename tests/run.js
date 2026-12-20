@@ -2419,6 +2419,20 @@ async function dgCheck(browser) {
     add('ダンジョン: 横スクロールの分かれ道は「ひだり・まっすぐ・みぎ」の3つ(通れない方は押せない・絵は通れる入口で選ぶ・選ぶと区画+1)', YF.n == 3 && YF.dis == '100' && YF.main && YF.still && /分かれ道/.test(YF.msg) && YF.img == 'forkL' && YF.s0 == '2-1' && YF.s1 == '2-2' && YF.back,
       `ボタン ${YF.n}つ(${YF.t})・押せない ${YF.dis}・左を押すと ${YF.still ? 'そのまま' : '進んだ'}・絵 ${YF.img}・区画 ${YF.s0} → ${YF.s1}・メッセージ「${YF.msg}」`);
   }
+  // 横スクロールの階ごとの絵: 風の遺跡2階(第7階層)は yoko_wind_2.js を読み、side・pos.steps がその階の値になる(door0 はエリアのまま)
+  {
+    const { ctx: cK, page: pK } = await newPage(browser, size, { yoko: 1 });
+    await pK.evaluate(k => __T.setup(k, 12), k);
+    const YK2 = await pK.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)), until = async (f, n = 500) => { for (let i = 0; i < n && !f(); i++) await w(20); };
+      DENC.foe = DENC.trp = 0; S.dgCk = 10; S.dg = null; openDungeon(7); dstop();
+      const D = () => window.YOKOF && YOKOF.wind && YOKOF.wind[2]; await until(() => YK && YK.Y && D() && YK.Y.im.side.src == D().side);
+      const r = { side: !!(D() && YK.Y.im.side.src == D().side), st: !!(D() && JSON.stringify(YK.Y.pos.steps) == JSON.stringify(D().pos.steps)), door: YK.Y.im.door0 === YOKO.wind.im.door0 };
+      DG.run = 0; return r;
+    });
+    await cK.close();
+    add('ダンジョン: 横スクロールの1〜4階は階ごとの絵(風の遺跡2階=yoko_wind_2.js の side・steps。扉はエリアのまま)', YK2.side && YK2.st && YK2.door, `side ${YK2.side ? 'OK' : 'NG'}・steps ${YK2.st ? 'OK' : 'NG'}・扉 ${YK2.door ? 'OK' : 'NG'}`);
+  }
   // 横スクロールの守護者の登場: 水の洞窟5階のいちばん奥で扉(door0)→ 部屋(room)・名前の帯・バトル開始の場面が出て、最後に今の守護者戦(ミズチ)になる
   {
     const { ctx: cG, page: pG } = await newPage(browser, size, { yoko: 1 });
