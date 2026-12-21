@@ -2927,7 +2927,9 @@ function dsave(){if(!DG)return;S.dg={fl:DG.fl,pg:DG.pg,hp:DG.hp,mp:DG.mp,evs:DG.
 // 未確定のもの(DG.pend = {名前: 個数}。あとで進化のカギなどを入れる): ひきかえす・全クリアで確定(S.items へ)、中断ではそのまま保存、気絶で失う
 function dpendFix(){const p=DG.pend||{};S.items=S.items||{};for(const k in p){if(k.startsWith('key:')){S.keys=S.keys||{};S.keys[k.slice(4)]=1;continue}S.items[k]=(S.items[k]||0)+p[k]}DG.pend={}}
 // ひきかえすの確認(ゲーム内の選択肢。オートでも自動では選ばない)。fire=たき火のあと
-async function dbackAsk(fire){return await dchoose([{k:'yes',t:'はい',s:'ホームに帰る'},{k:'no',t:'いいえ',s:'このまま続ける'}],'back','<b>本当にひきかえしますか?</b><br>再開する場合は'+(fire?'たき火から':'第'+DG.fl+'階層の'+(wsHere()?'目印から':'初めから'))+'再開します')=='yes'}
+// 再開する場所の言葉: 横スクロールの1〜4階はボスが道に立つので「ボスの前から」、ほかは「たき火から」
+const dFireW=()=>ykStOk()?'ボスの前から':'たき火から';
+async function dbackAsk(fire){return await dchoose([{k:'yes',t:'はい',s:'ホームに帰る'},{k:'no',t:'いいえ',s:'このまま続ける'}],'back','<b>本当にひきかえしますか?</b><br>再開する場合は'+(fire?dFireW():'第'+DG.fl+'階層の'+(wsHere()?'目印から':'初めから'))+'再開します')=='yes'}
 // 歩数切れで止まったときの「中断してホームへ」: 今の位置・HP・MP・獲得・未確定のものを保存して帰る(次は同じ位置から。確認なし)
 function dpause(){if(!DG||!DG.run||!DG.nost||DCQ)return;clearInterval(DG.iv);DG.run=0;dsave();$('dns').hidden=$('dps').hidden=true;say('ダンジョンを中断(第'+DG.fl+'階層)');tick();$('ov').hidden=true;AU.scene('home');toast('中断しました。第'+DG.fl+'階層のここから再開できます');gaEnd()}
 // 歩いているときの「ひきかえす」ボタン
@@ -3912,7 +3914,7 @@ else if(c=='pray'){DG.hp=Math.min(DG.mx,DG.hp+h);DG.mp=Math.min(DG.mmx,DG.mp+m);
 else dm('祠の前を通り過ぎた')}
 dui();await wait(1500);ds.innerHTML='';if(DG.hp<=0)return dend(0);dsave();dgo()}
 // 終わり方 c: 0=力尽きた 1=魔王に負けた 2=全階層クリア 3=帰還。fire=たき火のあとで帰った(たき火から再開)
-function dend(c,fire){clearInterval(DG.iv);DG.run=0;const inc=Object.assign({},DG.inc);
+function dend(c,fire){const fw=dFireW();clearInterval(DG.iv);DG.run=0;const inc=Object.assign({},DG.inc);
 if(c==0)for(const k in inc)inc[k]=Math.max(1,Math.floor(inc[k]/2));
 const ko=c==0||DG.hp<=0,bk=c==1&&ko&&!!DG.fire;if(ko)DG.pend={};else dpendFix();DG.inc={};const cn=DG.coin||0;DG.coin=0;
 // 導きの石の目印: ひきかえす(たき火のあと以外)・気絶(ボス戦以外)のあとは、目印の場所から再開(目印はそこで消える)
@@ -3920,7 +3922,7 @@ const mk=c!=2&&c!=4&&!(fire&&!ko)&&!bk&&wsHere()?S.wmk:null;
 // ボス戦で気絶(bk): たき火(ボスの直前)から、HP・MP全回復で再開
 if(c==2)S.dg={fl:DFL.max+1};else if(fire&&!ko)dsave();else if(bk){DG.pg=Math.max(DG.pg,dLen());dsave();S.dg.hp=S.dg.mp=null;save()}else if(c==4)S.dg={fl:DG.fl,para:1,hp:DG.hp,mp:DG.mp,pend:{}};else if(mk){S.dg=Object.assign(JSON.parse(JSON.stringify(mk)),{hp:ko?null:DG.hp,mp:ko?null:DG.mp,inc:{},pend:{},mk:1});delete S.wmk}else S.dg={fl:DG.fl,hp:ko?null:DG.hp,mp:ko?null:DG.mp,pend:{}};DG.para=0;$('dns').hidden=$('dps').hidden=true;
 const bf=applyInc(inc);say(c==2?'ダンジョンを全'+DFL.max+'階層攻略!':'ダンジョンから帰還(第'+DG.fl+'階層)');save();tick();
-showGains(c==2?'全階層クリア!':c==0?'力尽きた…':'帰還',c==2?'ここまでが今の最後':'探索の成果',inc,bf,c==2?'第'+DFL.max+'階層のボスを倒した!':(c==4?'次は'+dpName(DG.fl)+'から':'次は第'+DG.fl+'階層の'+(fire&&!ko||bk?'たき火から':mk?'目印から':'初めから')+(ko?'(HP全回復)':'')),c==0?'sad':'',cn);AU.sfx(c==2?'jp':'fin');gaEnd()}
+showGains(c==2?'全階層クリア!':c==0?'力尽きた…':'帰還',c==2?'ここまでが今の最後':'探索の成果',inc,bf,c==2?'第'+DFL.max+'階層のボスを倒した!':(c==4?'次は'+dpName(DG.fl)+'から':'次は第'+DG.fl+'階層の'+(fire&&!ko||bk?fw:mk?'目印から':'初めから')+(ko?'(HP全回復)':'')),c==0?'sad':'',cn);AU.sfx(c==2?'jp':'fin');gaEnd()}
 // ダンジョンの一人称視点: 床・壁・天井を1ドットずつ遠近法で描く(横は画面の幅÷2ドット)。DG.pg(0〜階層の長さ)をそのままカメラの前進に使う。模様は座標から決めるので毎回同じ絵
 // エリアの表(5階層ごと): n=名前 d=飾り w/f/c=壁・床・天井 fog=奥の色 m=こけ・草 pc=柱(梁)の色 pu=水たまり cr=水晶 cp=じゅうたん bn=旗 mi=霧 lc=灯りの色 tf=炎の色(芯・中・先・光)
 const DPAL=[,
