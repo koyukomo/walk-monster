@@ -117,7 +117,8 @@ async function pickEgg(page, attr, name = 'テスト') {
 const measureFn = async sel => {
   const img = document.querySelector(sel);
   if (!img) return { err: '画像の要素がない' };
-  try { await img.decode(); } catch (e) { return { err: '画像が読み込めない' }; }
+  // ポーズの切り替え(poseTick)で src が変わると decode が中断されるので、数回やり直す
+  for (let i = 0; ; i++) { try { await img.decode(); break; } catch (e) { if (i >= 5) return { err: '画像が読み込めない' }; } }
   if (!img.complete || !img.naturalWidth) return { err: '画像が読み込めない' };
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   const VW = document.documentElement.clientWidth;
@@ -709,9 +710,9 @@ async function battleLayoutCheck(browser, size) {
       for (let j = 0; j < foes.length; j++) {
         const fe = Object.assign({}, EN[j % EN.length], { sp: foes[j].k, n: foes[j].n });
         BT.en = mkEnemy(fe, 1, 0); document.getElementById('esp').innerHTML = esv(fe); fitPx(); eCap(); eAlign(); __T.ek = Math.min(__T.ek || 9, parseFloat(document.querySelector('#esp img').style[document.querySelector('#esp img').dataset.d == 'w' ? 'width' : 'height']) / document.querySelector('#esp img').dataset.p);
-        const ei = document.querySelector('#esp img');
+        const ei = document.querySelector('#esp img'); poseTick();
         if (ei.getBoundingClientRect().right > R('#esp').right + 1 || ei.getBoundingClientRect().top < R('#ar').top + 2) { if (!why.includes('敵が枠からはみ出す')) why.push('敵が枠からはみ出す'); }
-        if (getComputedStyle(ei).imageRendering !== 'pixelated' && !why.includes('敵がぼやける')) why.push('敵がぼやける');
+        if (getComputedStyle(ei).imageRendering !== 'auto' && !why.includes('敵がギザギザ')) why.push('敵がギザギザ');
         if (R('#en .gg').top - ei.getBoundingClientRect().top > 4 && !why.includes('敵ゲージが頭の高さにない')) why.push('敵ゲージが頭の高さにない');
         const es = [...document.querySelectorAll('#esp svg *, #esp img')].map(e => e.getBoundingClientRect()).filter(q => q.width || q.height)
           .reduce((a, q) => ({ left: Math.min(a.left, q.left), top: Math.min(a.top, q.top), right: Math.max(a.right, q.right), bottom: Math.max(a.bottom, q.bottom) }), { left: 1e9, top: 1e9, right: -1e9, bottom: -1e9 });
@@ -722,7 +723,7 @@ async function battleLayoutCheck(browser, size) {
       }
       if (pi.left < box.left - 1 || pi.right > box.right + 1 || pi.top < box.top - 1 || pi.bottom > box.bottom + 1) why.push('味方が枠からはみ出す');
       if (Math.abs(pi.width / pi.height - img.naturalWidth / img.naturalHeight) > 0.05 * img.naturalWidth / img.naturalHeight) why.push('比率がくずれた');
-      if (getComputedStyle(img).imageRendering !== 'pixelated') why.push('ドット絵がぼやける');
+      if (getComputedStyle(img).imageRendering !== 'auto') why.push('新しい絵がギザギザになる');
       if (why.length) bad.push(c.n + '(' + why.join('・') + ')');
       minG = Math.min(minG, pg.width, eg.width);
       document.querySelectorAll('#ob .nm span').forEach(e => { if (e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > e.closest('.gg').getBoundingClientRect().right + 1) cut++; });
@@ -732,7 +733,7 @@ async function battleLayoutCheck(browser, size) {
   });
   add(`[${size.w}px] 全${O.n}体で、バトル画面のキャラとゲージが重ならない`, !O.bad.length && O.minG >= 100 && !O.cut,
     O.bad.length ? `${O.bad.length}体: ${O.bad.slice(0, 4).join('、')}` : O.minG < 100 ? `ゲージの幅が ${Math.round(O.minG)}px しかない` : O.cut ? '名前か数字がゲージからはみ出す' :
-    `重なりなし(同じ段階の敵全員・ボスとも・音ボタンとも、敵の縮小は最小 ${Math.round(O.ek * 100)}%)・味方は枠内で比率そのまま・ドット絵のまま、ゲージの幅 ${Math.round(O.minG)}px 以上`);
+    `重なりなし(同じ段階の敵全員・ボスとも・音ボタンとも、敵の縮小は最小 ${Math.round(O.ek * 100)}%)・味方は枠内で比率そのまま・なめらか表示、ゲージの幅 ${Math.round(O.minG)}px 以上`);
   add(`[${size.w}px] バトル画面の配置とボタン`, !ng.length, ng.length ? ng.join('、') :
     `${names}(${L.bs.map(b => Math.round(b.w) + '×' + Math.round(b.h)).join(', ')})、敵と味方の重なり ${Math.round(-L.gap)}px、上の空き ${Math.round(L.top)}px、下の余白 ${Math.round(L.H - L.cmdBot)}px`);
   // こうげき→技の一覧→もどる で、バトルの枠・背景・キャラ・ゲージの位置と大きさが変わらない(技が多いときは一覧の中でスクロール)
@@ -837,7 +838,7 @@ async function enemyLookCheck(browser) {
           if (['hp', 'atk', 'def', 'spd', 'matk', 'mdef'].some(x => a[x] != b[x])) bad.push(`${ST6[g]}: ${e.n} の強さが変わった`);
           const im = document.querySelectorAll('#oel .esp img')[k], sp = Object.values(SPR).flat().find(x => x.k == e.sp);
           if (!im || !sp || im.src != sp.u) bad.push(`${ST6[g]}: 敵選び画面の絵がドット絵でない`);
-          else if (getComputedStyle(im).imageRendering != 'pixelated') bad.push('敵選び画面の絵がぼやける');
+          else { poseTick(); if (getComputedStyle(im).imageRendering != 'auto') bad.push('敵選び画面の絵がギザギザ'); }
         });
         if (n == 0) { const e = BT.cands[0]; bfight(mkEnemy(e, e.f, e.boss), S.st.hp, null, false);
           const im = document.querySelector('#esp img'), sp = Object.values(SPR).flat().find(x => x.k == e.sp);
@@ -892,7 +893,7 @@ async function enemyLookCheck(browser) {
   const m3 = maoR.filter(([, M]) => !M.pIn || M.pOv || M.wide < .8 || M.bossOv);
   add('魔王戦: 味方のゲージが枠の一番下に横長で、ボタン・メッセージと重ならない', !m3.length, maoR.map(([w, M]) => `${w}px: 枠内${M.pIn ? 'OK' : 'NG'}・重なり${M.pOv ? 'あり' : 'なし'}・幅${Math.round(M.wide * 100)}%${M.bossOv ? '・魔王と重なる' : ''}`).join(' / '));
   add('敵の写真', true, `tests/output/ に ${files.length}枚(${files.join(', ')})`);
-  // ボス戦の敵の大きさ: 段階で変わる(幼年体・成長体は小さめ、完全体・究極体は枠いっぱい)。小さくする段階は整数倍
+  // ボス戦の敵の大きさ: 段階で変わる(幼年体・成長体は小さめ、完全体・究極体は枠いっぱい)
   {
     const { ctx, page } = await newPage(browser, { w: 375, h: 667 }, { reduce: true });
     const SZ = [];
@@ -901,11 +902,11 @@ async function enemyLookCheck(browser) {
         DG.be = Object.assign(dgBoss(7), { n: '👑 ' + t.n, sp: t.k }); window.DAUTO = () => 'go'; dnext(); }, g);
       await page.waitForFunction(() => !document.getElementById('ob').hidden && BT && BT.en.boss, null, { timeout: 15000 }); await sleep(400);
       SZ.push(await page.evaluate(g => { const i = document.querySelector('#esp img'), r = i.getBoundingClientRect(), a = document.getElementById('esp').getBoundingClientRect(), k = r.width / i.naturalWidth;
-        BT.busy = 1; clearInterval(DG.iv); DG.run = 0; window.DAUTO = null; return { g, w: r.width / a.width, k, int: Math.abs(k - Math.round(k)) < .02 }; }, g));
+        BT.busy = 1; clearInterval(DG.iv); DG.run = 0; window.DAUTO = null; return { g, w: r.width / a.width, k }; }, g));
     }
     await ctx.close();
     const [a, b, c] = SZ;
-    add('ボス戦の敵の大きさが段階で変わる(成長体<成熟体<究極体・成長体と成熟体は整数倍)', a.w < b.w && b.w < c.w && a.w < .6 * c.w && a.int && b.int,
+    add('ボス戦の敵の大きさが段階で変わる(成長体<成熟体<究極体)', a.w < b.w && b.w < c.w && a.w < .6 * c.w,
       SZ.map(x => `${['', '幼年体', '成長体', '成熟体', '完全体', '究極体'][x.g]}: 枠の${Math.round(x.w * 100)}%・${x.k.toFixed(2)}倍`).join(' / '));
   }
 }
@@ -1270,9 +1271,9 @@ async function decoCheck(browser) {
   await page.reload(); await page.waitForFunction(() => typeof S !== 'undefined' && window.SPR); await sleep(300);
   const after = await page.evaluate(() => ({ n: document.querySelectorAll('.stage .dco').length, zone: document.querySelectorAll('.dzn,.dcbar,.dctray').length }));
   const p0 = sv.pl[0] || {};
-  add('模様替え: 買った飾りを置くと保存される', sv.own.tent && sv.coin == 3000 - 400 && sv.pl.length == 1 && p0.i == 'tent' && p0.x < x0 - .1 && after.n == 1 && after.zone == 0,
+  add('模様替え: 買った飾りを置くと保存される', Object.keys(sv.own).join() == 'tent' && sv.coin == 3000 - 400 && sv.pl.length == 1 && p0.i == 'tent' && p0.x < x0 - .1 && after.n == 1 && after.zone == 0,
     `持っている ${Object.keys(sv.own).join(',')}・🪙${sv.coin}・置いた ${sv.pl.map(o => o.i + '(x' + o.x.toFixed(2) + '←' + x0.toFixed(2) + ')').join(',')}・読み直して ${after.n}個・枠とボタン ${after.zone}`);
-  // 2本指で大きく広げても、奥・手前の枠からはみ出さない
+  // 2本指で大きく広げても、大きさの上限(DCS)を超えず、下のはしは置ける範囲(手前〜奥)に残る。飾りは勝手に配られない
   const R = await page.evaluate(async () => {
     S.deco.own.flower = 1; S.deco.own.ball = 1; DEC = { t: 'mv', sel: -1 }; render();
     dcAdd('flower'); dcAdd('ball'); const out = [];
@@ -1283,13 +1284,13 @@ async function decoCheck(browser) {
       f('pointerdown', 1, cx - 5, cy); f('pointerdown', 2, cx + 5, cy);
       for (let k = 1; k <= 12; k++) { f('pointermove', 1, cx - 5 - k * 30, cy - k * 20); f('pointermove', 2, cx + 5 + k * 30, cy + k * 20); }
       f('pointerup', 1, 0, 0); f('pointerup', 2, 0, 0);
-      const q = document.querySelector(`.stage .dco[data-n="${n}"]`).getBoundingClientRect(), z = document.querySelector(n ? '.dzn.dzf' : '.dzn.dzb').getBoundingClientRect();
-      out.push({ i: S.deco.pl[n].i, s0, s: S.deco.pl[n].s, in: q.left >= z.left - 1 && q.right <= z.right + 1 && q.top >= z.top - 1 && q.bottom <= z.bottom + 1 });
+      const q = document.querySelector(`.stage .dco[data-n="${n}"]`).getBoundingClientRect(), lo = document.querySelector('.dzn.dzf').getBoundingClientRect().bottom, hi = document.querySelector('.dzn.dzb').getBoundingClientRect().top;
+      out.push({ i: S.deco.pl[n].i, s0, s: S.deco.pl[n].s, in: S.deco.pl[n].s <= DCS[1] && q.bottom <= lo + 1 && q.bottom >= hi - 1 });
     }
     DEC = null; render(); return out;
   });
-  add('模様替え: 2本指で拡大しても枠からはみ出さない', R.every(r => r.in && r.s > r.s0 * 1.2) && !errors.length,
-    R.map(r => `${r.i} ×${r.s0.toFixed(2)}→×${r.s.toFixed(2)} ${r.in ? '枠の中' : 'はみ出した'}`).join('・') + (errors.length ? ' / ' + errors.slice(0, 2).join(' / ') : ''));
+  add('模様替え: 2本指で拡大しても上限と置ける範囲を守る', R.every(r => r.in && r.s > r.s0 * 1.2) && !errors.length,
+    R.map(r => `${r.i} ×${r.s0.toFixed(2)}→×${r.s.toFixed(2)} ${r.in ? '範囲の中' : '範囲の外'}`).join('・') + (errors.length ? ' / ' + errors.slice(0, 2).join(' / ') : ''));
   await ctx.close();
 }
 
@@ -2390,7 +2391,7 @@ async function dgCheck(browser) {
     const YKR = await pY.evaluate(async () => {
       const w = ms => new Promise(r => setTimeout(r, ms)); DENC.foe = DENC.trp = 0; S.dg = null; openDungeon(); DG.evs.forEach(e => e.done = 1);
       for (let i = 0; i < 300 && !(YK && YK.Y); i++) await w(20); await w(200);
-      const od = document.getElementById('od'), r = { yk: od.classList.contains('yk'), h: $('dsc').clientHeight, nm: $('ykan').textContent, sc: $('yksc').textContent, hero: $('ykh').getBoundingClientRect().width,
+      const od = document.getElementById('od'), r = { yk: od.classList.contains('yk'), h: $('dsc').clientHeight, nm: $('ykan').textContent, sc: $('yksc').textContent, hero: $('ykh').offsetWidth, /* 段階ごとの拡大(poseTick の scale)をかける前の幅 */
         src: [...document.scripts].some(e => (e.getAttribute('src') || '') == 'yoko_water.js'), classic: getComputedStyle($('dcv')).display == 'none' };
       dstop(); DG.pg = dLen() - 1; DG.sk = null; dgo(); let t = 0; for (; t < 400 && !DG.bs; t++) await w(20); await w(100); r.stair = DG.bs == 1 && YK.sf != 1 && !!document.querySelector('#dob .ykbo') && !/たき火/.test($('dev').innerHTML);
       DG.run = 0; await w(50); openDungeon(); dstop(); DG.fl = 6; for (let i = 0; i < 300 && !(YK && YK.d == 'wind' && YK.Y && od.classList.contains('yk')); i++) await w(20); await w(200);
