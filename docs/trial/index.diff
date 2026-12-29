@@ -1,0 +1,324 @@
+--- a/index.html
++++ b/index.html
+@@ -37,7 +37,7 @@
+ .gnd{position:absolute;left:0;right:0;bottom:0;height:calc(var(--abot) + 60px);background:repeating-linear-gradient(90deg,var(--grl) 0 2px,transparent 2px 36px),repeating-linear-gradient(0deg,var(--grl) 0 2px,transparent 2px 28px),linear-gradient(#3f7bff,var(--gr));border-top:3px solid #0b1736}
+ /* ホームのドット絵背景: 地面の上端は --abot+60px(前の .gnd と同じ)。地面は奥行き --hg ぶん描き、上は空が伸びる */
+ .hbg{position:absolute;left:0;width:100%;bottom:calc(var(--abot) + 60px - var(--hg,270px));image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
+-.psh{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
++.psh{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);pointer-events:none}
+ .plat{position:absolute;left:50%;bottom:calc(var(--abot) + 6px);width:min(86%,430px);height:64px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#fff 0 30%,#9fdcff 31% 56%,#2a63e8 57%);border:3px solid #0b1736;box-shadow:0 0 24px rgba(130,210,255,.9),0 8px 0 #0b1736}
+ .petw{position:absolute;left:0;right:0;bottom:calc(var(--abot) - 2px);height:min(56%,320px);display:flex;justify-content:center}
+ .pet{height:100%;aspect-ratio:1/1;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+@@ -1373,7 +1373,7 @@
+ .dzn span{position:absolute;left:4px;top:2px;font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000;background:rgba(0,0,0,.35);border-radius:6px;padding:0 5px}
+ .dzn.dzf{border-color:rgba(255,226,74,.9)}.dzn.dzf span{top:auto;bottom:2px}
+ .dzn.dztl,.dzn.dztr{border-color:rgba(255,150,200,.95)}.dzn.dztl span,.dzn.dztr span{top:auto;bottom:40px}.dzn{z-index:3}
+-.dcbar{position:absolute;left:0;right:0;top:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr) auto 1.2fr;gap:6px;align-items:center;padding:8px 8px 4px;background:linear-gradient(#1a2a55,#080e20);border-bottom:3px solid #ffd36b}
++.dcbar{position:absolute;left:0;right:0;top:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:center;padding:8px 8px 4px;background:linear-gradient(#1a2a55,#080e20);border-bottom:3px solid #ffd36b}
+ .dcbar button{min-height:50px;padding:2px 0;border:3px solid #3a4a7a;border-radius:12px;background:#0a1030;color:#fff;font-size:20px;line-height:1.1;display:grid;place-items:center}
+ .dcbar button small{font-size:11px;font-weight:700;color:#cfe0ff}
+ .dcbar button.on{border-color:#ffd36b;background:#2a2a5a}.dcbar button.on small{color:#ffd36b}
+@@ -1384,6 +1384,7 @@
+ .dctray button{flex:none;width:62px;display:grid;grid-template-rows:1fr auto;place-items:center;padding:3px;border:3px solid #3a4a7a;border-radius:12px;background:#0a1030;color:#fff}
+ .dctray img{max-width:44px;max-height:40px;image-rendering:pixelated}
+ .dctray small{font-size:10px;font-weight:700;white-space:nowrap}
++.dctray,.dctray *{touch-action:pan-x}
+ .dctray p{margin:auto;color:#cfe0ff;font-size:13px}
+ .ico.dci{background-size:contain;background-repeat:no-repeat;background-position:50% 50%}
+ .dcgo{grid-column:1/-1;margin:0}.dcgo small{display:block;font-size:11px}
+@@ -1585,7 +1586,17 @@
+ @media (prefers-reduced-motion:reduce){.sky b,.sky .shoot,.zzz i,.petw.sleep .pet{animation:none}.zzz i{opacity:1}.zzz i:nth-child(2){transform:translate(14px,-22px)}.zzz i:nth-child(3){transform:translate(26px,-40px)}}
+ .clk{text-align:center;margin:0 0 8px}.clk b{font-size:22px}
+ .petw.sleep .pm{animation:none}.petw.sleep .pet:has(.zs){filter:brightness(.85) saturate(.9) drop-shadow(0 6px 4px rgba(0,0,0,.35))}
+-.petw.emo,.petw.emo .pm{animation-play-state:paused!important}.efx .sigh{font:800 30px sans-serif;color:#2e4c94;text-shadow:0 0 4px #fff}.efx{position:absolute;z-index:6;pointer-events:none;image-rendering:pixelated}</style>
++.petw.emo,.petw.emo .pm{animation-play-state:paused!important}.efx .sigh{font:800 30px sans-serif;color:#2e4c94;text-shadow:0 0 4px #fff}.efx{position:absolute;z-index:6;pointer-events:none;image-rendering:pixelated}img[src^="data:image/webp;x=hd"]{image-rendering:auto!important;object-fit:contain}
++.dco img.dca.windmill_b[src^="data:image/webp;x=hd"]{left:0.0%;top:0.0%;width:100.0%;height:79.3%;object-fit:fill}
++.dco img.dca.flag_f[src^="data:image/webp;x=hd"]{transform-origin:5.4% 30%}
++.dco img.dca.fire_f[src^="data:image/webp;x=hd"]{transform-origin:50% 80.1%;animation-timing-function:ease-in-out;animation-duration:.45s}
++.poo img{display:block;width:40px;height:auto}
++.hbg2{position:absolute;left:0;right:0;background-position:50% 0;background-repeat:no-repeat;pointer-events:none;isolation:isolate}
++.hbg2::after,.hbg2::before{content:"";position:absolute;inset:0;display:none}
++.hbg2.eve::after{display:block;background:linear-gradient(#8a6ad0,#ff9a52 55%,#d8a070);mix-blend-mode:multiply;opacity:.75}
++.hbg2.night::after{display:block;background:linear-gradient(#101a5a,#27357a 55%,#2a3a6a);mix-blend-mode:multiply;opacity:.9}
++.hbg2.night::before{display:block;z-index:1;background:radial-gradient(circle at 20% 24%,#fff6d0 0 16px,rgba(255,240,180,.25) 17px 26px,transparent 34px),radial-gradient(circle,#fff 0 1px,transparent 2px) 0 0/97px 83px,radial-gradient(circle,#dfe6ff 0 1px,transparent 2px) 41px 29px/131px 119px,radial-gradient(circle,#fff 0 .8px,transparent 1.8px) 17px 57px/71px 149px;-webkit-mask:linear-gradient(#000 38%,transparent 50%);mask:linear-gradient(#000 38%,transparent 50%)}
++</style>
+ </head>
+ <body>
+ <div id="app"></div>
+@@ -1599,12 +1610,12 @@
+ <div id="onm" hidden><h2>名前をつけよう</h2><small>1〜6文字</small><span class="egi" id="nmp"></span><input id="nmi" class="nmi" type="text" maxlength="6" autocomplete="off" enterkeyhint="done" aria-label="名前" placeholder="なまえ"><button class="big" id="nmok" disabled>けってい</button></div>
+ <div id="otk" hidden></div><div id="ogy" hidden></div><div id="osh" hidden></div><div id="oxc" hidden></div><div id="ocl" hidden></div><div id="oga" hidden></div><div id="oe" hidden><h2>対戦相手をえらぼう</h2><small>スタミナ3を使います。相手の特ちょうを見て選ぼう</small><div id="oel" class="oel"></div><button class="big" onclick="document.getElementById('ov').hidden=true;AU.scene('home')">やめる</button></div><div id="ob" hidden><div class="bh"><b id="bt"></b><span id="bturn"></span></div><div class="arena" id="ar"><canvas id="abg" class="abg" hidden></canvas><div class="unit e" id="en"><div class="gg"><div class="nm"><span id="enm"></span><span id="ehv"></span></div><div class="ehn" id="ehn"></div><div class="hpb e"><i id="ehp"></i></div><div class="bfx" id="efx"></div></div><div class="spr" id="esp"></div></div><div class="unit p" id="pl"><div class="spr" id="psp"></div><div class="gg"><div class="nm"><span id="pnm"></span><span id="phv"></span></div><div class="hpb"><i id="php"></i></div><div class="hpb m"><i id="pmp"></i></div><div class="sg" id="psg"></div><div class="bch" id="pch"></div><div class="bfx" id="pfx"></div></div></div><div class="flr"></div></div><div class="blw"><div id="blog" class="blog"></div><button class="aut" id="bau" onclick="dauto()" hidden></button></div><div class="cmd" id="cmd"><button id="c0" onclick="bmenu(1)"></button><button id="c2" onclick="bturn({k:'g'})"></button><button id="c5" onclick="itOpen()" hidden></button><button id="c3" onclick="bturn({k:'sp'})"></button><button id="c4" onclick="brun()"></button></div><div class="skm" id="skm" hidden><div class="skt2"><button class="big" onclick="bmenu(0)">← もどる</button><button id="bna" class="sk2 na" onclick="bturn({k:'sk',s:NATK(myAt())})"></button></div><div id="skl" class="skl2" onscroll="skMore()"></div></div></div><div id="od" hidden><div class="ykt" id="ykt"><div class="ykpl"><div class="ykem" id="ykem"></div><div class="ykar"><small id="ykae"></small><b id="ykan"></b></div><div class="yksc" id="yksc"></div><div class="ykst"><small>のこり</small><b><span id="ykps"></span><i>歩</i></b></div></div><div class="ykrt" id="ykrt"></div></div><div class="bh"><b id="odt"></b><span id="odhv"></span></div><div class="hpb"><i id="odh"></i></div><div class="dsc" id="dsc"><canvas class="dcv" id="dcv"></canvas><canvas class="ykc" id="ykc"></canvas><img class="ykh" id="ykh" alt=""><div class="dob" id="dob"></div><div class="dev" id="dev"></div><div class="dpop" id="dpop"></div><div class="dns" id="dns" hidden></div><canvas class="dcv dpxc" id="dpxc" hidden></canvas><div class="dex" id="dex" hidden>!</div><div class="dup" id="dup" hidden></div><div class="dar" id="dar" hidden></div><div class="ykbl" id="ykbl" hidden></div><div class="ykbl r" id="ykgy" hidden></div><div class="ykgr" id="ykgr" hidden></div><div class="ykgb" id="ykgb"></div><div class="ykgs" id="ykgs" hidden><i class="b1"></i><i class="b2"></i><b>バトル開始</b><small>BATTLE START</small><i class="ln"></i></div><div class="ykf" id="ykf"><b></b></div><div class="ykss" id="ykss" hidden></div></div><div class="dpr"><i id="dpg"></i><b id="dpgv"></b></div><div class="dch" id="dch" hidden><div class="dgn" id="dgn" hidden></div><div class="cmd dcb" id="dcb"></div></div><div class="blw"><div id="odm" class="blog"></div><button class="aut" id="dau" onclick="dauto()"></button></div><div class="dbr"><button class="big" id="dps" onclick="dpause()" hidden>中断してホームへ<small>ここから再開/未確定のものはそのまま</small></button><button class="big" id="dbk" onclick="dback()">ひきかえす<small>階層の初めから再開</small></button><button class="big" id="dib" onclick="ditem()">持ち物<small>回復アイテム</small></button></div><div class="ykb" id="ykb"><div class="ykcd"><div class="ykfa"><div><img id="ykfi" alt=""></div></div><div class="ykcs"><div class="yknm"><b id="yknm"></b><span class="yklv" id="yklv"></span><span class="yktp" id="yktp"></span></div><div class="ykbar hp"><i>HP</i><div class="g"><div id="ykhp"></div></div><span id="ykhv"></span></div><div class="ykbar mp"><i>MP</i><div class="g"><div id="ykmp"></div></div><span id="ykmv"></span></div></div></div><div class="ykm" id="ykm"></div><div class="ykbt" id="ykbt"><button class="ykp or" onclick="ditem()"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>もちもの</button><button class="ykp" onclick="ykStat()"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ステータス</button><button class="ykgo" id="ykgo" onclick="ykGo()"></button><button class="ykbk" id="ykbk" onclick="ykBack()"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><small>もどる</small></button></div><div class="ykbt ykfk" id="ykfk" hidden><button class="ykp" data-k="l">◀ ひだり</button><button class="ykp" data-k="m">まっすぐ ▲</button><button class="ykp" data-k="r">みぎ ▶</button></div></div></div><div id="odn" hidden></div><div id="osg" hidden></div><div id="osge" hidden></div><div id="otwe" hidden></div><div id="otr" hidden></div><div id="ty" hidden><h2>タイプをえらぼう</h2><small>伸びやすいステータスと、覚える技、必殺技が変わります</small><div id="tyl" class="oel"></div></div><div id="or" hidden></div></div><div id="brs" class="brs" hidden></div><div id="dit" class="brs" hidden></div></div>
+ <div id="toast" role="status"></div>
+-<script src="sprites.js"></script>
++<script src="sprites.js"></script><script src="homebg.js"></script> <script src="hd_fire.js"></script> <script src="hd_water.js"></script> <script src="hd_wind.js"></script> <script src="hd_thunder.js"></script> <script src="hd_earth.js"></script> <script src="hd_light.js"></script> <script src="hd_dark.js"></script>
+ <script src="gymart.js"></script>
+ <script src="shopart.js"></script>
+ <script src="gemart.js"></script>
+-<script src="decoart.js"></script>
+-<script src="guardart.js"></script>
++<script src="decoart.js"></script><script src="decohd.js"></script><script src="decohd2.js"></script><script src="decohd3.js"></script><script src="decoicon.js"></script>
++<script src="guardart.js"></script><script src="guardhd.js"></script>
+ <script src="attrmark.js"></script>
+ <script src="gachaart.js"></script>
+ <script src="cardbg.js"></script>
+@@ -1831,7 +1842,7 @@
+ // テスト用: キャラを選ぶと段階もそのキャラに合わせ、年齢がその段階の範囲外なら段階の始まりの年齢にする
+ function setChr(v){S.chr=v||null;S.route=S.chr?evoBack(S.chr):[];const c=chr();if(c){S.stage=c.g;S.noUlt=0;S.end=0;delete S.evPick;S.stDay=TH[c.g];setTypeFor(c.k);const d=dNow();if(d<TH[c.g]||(TH[c.g+1]!=null&&d>=TH[c.g+1])){S.born+=(d-TH[c.g])*864e5;const C=S.cr;if(C){const a=aw(dNow());C.ht=C.pt=a;if(C.hz!=null)C.hz=a;if(C.p0!=null)C.p0=a}}}save();render();toast(c?c.n+'('+ST6[c.g]+')':'元の絵に戻しました')}
+ const histList=()=>'<h3>歴代の子</h3>'+(S.hist&&S.hist.length?'<ul class="hist">'+S.hist.slice().reverse().map(h=>`<li>${h.gen}代目 ${h.name} / ${ST6[h.stage]||''} / ${h.age}才${h.kev?' / 🔑カギで進化':''}${h.medal?' / 🏅×'+h.medal:''}</li>`).join('')+'</ul>':'<p><small>まだいません</small></p>');
+-const chrSel=()=>window.SPR?'<h3>キャラ表示(試作)</h3><select class="csel" onchange="setChr(this.value)"><option value="">元の絵</option>'+SPR[S.attr||ATR(S.chr)||'fire'].map(c=>`<option value="${c.k}"${S.chr==c.k?' selected':''}>${ST6[c.g]}:${c.n}</option>`).join('')+'</select>':'';
++const chrSel=()=>window.SPR?'<h3>新しい絵のおためし</h3><p>全105体から選べます</p><select class="csel" onchange="tryHd(this.value)"><option value="">選んでください</option>'+Object.entries({fire:'火',water:'水',wind:'風',thunder:'雷',earth:'土',light:'光',dark:'闇'}).map(([a,n])=>`<optgroup label="${n}">`+SPR[a].map(c=>`<option value="${c.k}"${S.chr==c.k?' selected':''}>${ST6[c.g]}:${c.n}</option>`).join('')+'</optgroup>').join('')+'</select><h3>キャラ表示(試作)</h3><select class="csel" onchange="setChr(this.value)"><option value="">元の絵</option>'+SPR[S.attr||ATR(S.chr)||'fire'].map(c=>`<option value="${c.k}"${S.chr==c.k?' selected':''}>${ST6[c.g]}:${c.n}</option>`).join('')+'</select>':'';
+ // ---- おもちゃ・模様替え(docs/life.md)。絵は decoart.js ----
+ // DCO: z=置ける枠(b=奥・t=おもちゃ・f=手前)、p=値段、a=重ねる動く絵、r=近づいたときの反応[セリフ, 動き(warm=温まる/peek=のぞく/sit=すわる/look=見上げる)]
+ // 持っている物 S.deco.own={種類:1}(一度買えば何個でも置ける)、置いた物 S.deco.pl=[{i:種類, x:横の中心(画面幅の割合), y:下のはしの高さ(枠の基準からpx), s:大きさ, f:向き}]。寿命が来ても引き継ぐ
+@@ -1844,9 +1855,9 @@
+ ...Object.fromEntries(Object.keys(window.GUARDART||{}).map(k=>['gs_'+k,{n:GUARDART[k].n+'の石像',z:'b',p:0,xc:50,r:['つよそう… いつか こえてみせる!','look']}])),
+ trophy:{n:'金のトロフィー台',z:'b',p:0,xc:80,r:['ピカピカ! いちばんの しるし!','look']},rfount:{n:'虹の噴水',z:'b',p:0,xc:120,a:'rfount_w',r:['にじいろ… きれ〜い!','peek']},
+ ...Object.fromEntries(['fire','water','wind','thunder','earth','light','dark'].map(a=>{const k=window.DECOART&&DECOART.gk('gg_'+a),g=k&&window.GUARDART&&GUARDART[k];return['gg_'+a,{n:'金の'+(g?g.n:'守護者')+'像',z:'b',p:0,rw:1,r:['キラキラ… ぜんぶ あつめた しるし!','look']}]}))},
+-DCK=3,DCMX=10,DCS=[.5,2.4],DZN={b:'奥',t:'キャラの左右',f:'手前'},
++DCK=3,DCMX=10,DCS=[.3,3.5],DZN={b:'どこでも',t:'どこでも',f:'どこでも'},
+ // 置ける枠。基準 a: g=草原の上のはし(--abot+60px)・f=キャラの足もと。x=[左,右](画面幅の割合)、y=[下,上](基準からpx)、bm=下のはしの上限(奥=草原に乗る・手前=足もとより下)
+-DZ={b:{a:'g',x:[0,1],y:[-46,120],bm:-4,n:'奥'},tl:{a:'f',x:[.01,.27],y:[-8,130],n:'おもちゃ'},tr:{a:'f',x:[.73,.99],y:[-8,130],n:'おもちゃ'},f:{a:'f',x:[0,1],y:[-86,28],bm:-14,n:'手前'}},
++DZ={b:{a:'g',x:[0,1],y:[-208,-4]},tl:{a:'f',x:[0,1],y:[-90,114]},tr:{a:'f',x:[0,1],y:[-90,114]},f:{a:'f',x:[0,1],y:[-90,114]}},
+ DZA={g:'var(--abot) + 60px',f:'var(--abot) + 12px - var(--pdn)'},
+ // タイプごとの好きなおもちゃ(選ばれやすい)。一緒に遊ぶと なつき度+play(1日 max 回まで)。PWK=歩く時間・PON=遊ぶ時間(ミリ秒)。PLP=tick(30秒)ごとに遊びはじめる確率
+ TYF={dra:'taiko',bst:'ball',gho:'nui',rob:'tsumiki',ins:'bub'},DCV={play:2,max:3},PWK=1400,PON=7000,PLP=.3,
+@@ -1857,16 +1868,17 @@
+ let DEC=null,DCP=null,PLY=null,RO=0;
+ // 枠に収める(大きさ→高さ→横の順)。おもちゃは大きさを変えない
+ function dcFit(o,SW){SW=SW||dcSW();const Z=dcZ(o),[bw,bh]=DECOART.sz[o.i];
+-if(DCO[o.i].z=='t')o.s=1;else o.s=Math.min((Z.x[1]-Z.x[0])*SW/(bw*DCK),(Z.y[1]-Z.y[0])/(bh*DCK),Math.max(DCS[0],Math.min(DCS[1],o.s||1)));
+-const[w,h]=dcWH(o);o.y=Math.max(Z.y[0],Math.min(Z.bm!=null?Z.bm:1e9,Z.y[1]-h,o.y));const hw=w/2/SW;o.x=Math.max(Z.x[0]+hw,Math.min(Z.x[1]-hw,o.x));return o}
++o.s=Math.max(DCS[0],Math.min(DCS[1],o.s||1));
++const[w,h]=dcWH(o);o.y=Math.max(Z.y[0],Math.min(Z.y[1],o.y));const hw=Math.min(.5,w/2/SW);o.x=Math.max(Z.x[0]+hw,Math.min(Z.x[1]-hw,o.x));return o}
+ function dcEl(o,n,SW){dcFit(o,SW);const d=DCO[o.i],Z=dcZ(o),[w,h]=dcWH(o);
+ return`<div class="dco z${d.z}${DEC&&DEC.sel==n?' sel':''}${PLY&&PLY.n==n&&PLY.on&&!PLY.bk?' dpl':''}" data-n="${n}" style="left:${(o.x*SW-w/2).toFixed(1)}px;bottom:calc(${DZA[Z.a]} + ${o.y.toFixed(1)}px);width:${w.toFixed(1)}px;height:${h.toFixed(1)}px"><div class="dcf${o.f?' fl':''}"><img src="${DECOART.img(o.i)}" alt="${d.n}">${d.a?`<img class="dca ${d.a}" src="${DECOART.img(d.a)}" alt="">`:''}</div></div>`}
+ // ホームの飾り: fr=0 はキャラのうしろ(奥・おもちゃ)、1 は前(手前)。奥にあるもの(下のはしが高いもの)から描く
+-function dcHtml(fr,SW){if(!window.DECOART||!S.deco)return'';const P=S.deco.pl;return P.map((o,n)=>[o,n]).filter(([o])=>DCO[o.i]&&(DCO[o.i].z=='f')==!!fr).sort((a,b)=>(DCO[a[0].i].z=='t')-(DCO[b[0].i].z=='t')||b[0].y-a[0].y).map(([o,n])=>dcEl(o,n,SW)).join('')}
++const DCSAMPLE=[['tree',.15,-22],['windmill',.84,-28],['bench',.73,-76],['flower',.2,-56],['rock',.83,-62]];
++function dcHtml(fr,SW){if(fr||!window.DECOART)return'';const D=dcD();if(!D.gift){D.gift=1;/* 試作版だけ: ためせるように飾りを配る */for(const[i]of DCSAMPLE)D.own[i]=D.own[i]||1;D.own.ball=D.own.ball||1;if(!D.pl.length)D.pl=DCSAMPLE.map(([i,x,y])=>({i,x,y,s:1,f:0}));save()}if(!D.gift2){D.gift2=1;for(const i of['kino','bed','tent','tsumiki'])D.own[i]=D.own[i]||1;save()}if(!D.gift3){D.gift3=1;for(const i of['windmill','flag','fire','fount','bub','nui','taiko'])D.own[i]=D.own[i]||1;save()}if(!D.gift4){D.gift4=1;for(const i of['statue','nawa','trophy','rfount','gs_mizuchi','gs_enjaou','gg_fire','gg_water'])D.own[i]=D.own[i]||1;save()}const P=D.pl,base=dcBase;return P.map((o,n)=>[o,n]).filter(([o])=>DCO[o.i]).sort((a,b)=>base(b[0])-base(a[0])).map(([o,n])=>dcEl(o,n,SW)).join('')}
+ // 模様替えモードだけ: 置ける枠(点線)・上の道具・下の持っている飾り
+-function dcZones(SW){return Object.keys(DZ).map(k=>{const Z=DZ[k];return`<div class="dzn dz${k}" style="left:${(Z.x[0]*SW).toFixed(1)}px;width:${((Z.x[1]-Z.x[0])*SW).toFixed(1)}px;bottom:calc(${DZA[Z.a]} + ${Z.y[0]}px);height:${Z.y[1]-Z.y[0]}px"><span>${Z.n}</span></div>`}).join('')}
+-function dcBar(){const n=dcD().pl.length;return`<div class="dcbar">${[['mv','✋','動かす'],['fl','↔️','向き'],['rm','📦','しまう']].map(([k,i,t])=>`<button data-t="${k}"${DEC.t==k?' class="on"':''}>${i}<small>${t}</small></button>`).join('')}<span class="dcn"><b>${n}</b>/${DCMX}</span><button class="ok" data-t="ok">✔<small>完了</small></button><p>${DEC.t=='fl'?'飾りをタップすると 向きが かわる':DEC.t=='rm'?'飾りをタップすると しまう':'下から えらんで置く・指で動かす・2本指で大きさ'}</p></div>`}
+-function dcTray(){const O=dcD().own,L=Object.keys(DCO).filter(k=>O[k]);return`<div class="dctray">${L.length?L.map(k=>`<button data-k="${k}"><img src="${DECOART.img(k)}" alt=""><small>${DCO[k].n}</small></button>`).join(''):'<p>ショップで おもちゃ・飾りを買おう</p>'}</div>`}
++function dcZones(SW){return[['b','奥',45,114],['m','中',-20,45],['f','手前',-90,-20]].map(([k,n,a,b])=>`<div class="dzn dz${k}" style="left:0;width:${SW}px;bottom:calc(${DZA.f} + ${a}px);height:${b-a}px"><span>${n}</span></div>`).join('')}
++function dcBar(){const n=dcD().pl.length;return`<div class="dcbar">${[['mv','✋','動かす'],['fl','↔️','向き'],['rm','📦','しまう'],['dn','➖','小さく'],['up','➕','大きく'],['bk','⬇️','後ろへ'],['ft','⬆️','前へ']].map(([k,i,t],j)=>(j==3?`<span class="dcn"><b>${n}</b>/${DCMX}</span><button class="ok" data-t="ok">✔<small>完了</small></button>`:'')+`<button data-t="${k}"${DEC.t==k?' class="on"':''}>${i}<small>${t}</small></button>`).join('')}<p>${DEC.t=='fl'?'飾りをタップすると 向きが かわる':DEC.t=='rm'?'飾りをタップすると しまう':'下から えらんで置く・指で動かす・➕➖か2本指で大きさ'}</p></div>`}
++function dcTray(){const O=dcD().own,L=Object.keys(DCO).filter(k=>O[k]);return`<div class="dctray">${L.length?L.map(k=>`<button data-k="${k}"><img src="${window.DCICON&&DCICON[k]||DECOART.img(k)}" alt=""><small>${DCO[k].n}</small></button>`).join(''):'<p>ショップで おもちゃ・飾りを買おう</p>'}</div>`}
+ function dcStart(){if(!ITH||!window.DECOART)return;DEC={t:'mv',sel:-1};PLY=null;tab=null;FDO=0;AU.sfx('open');itClose()}
+ function dcEnd(){DEC=null;DCP=null;save();AU.sfx('ok');toast('模様替え 完了!');render()}
+ function dcAdd(k){const D=dcD();if(D.pl.length>=DCMX){AU.sfx('ng');toast('置けるのは '+DCMX+'個まで');return}const z=DCO[k].z,L=D.pl.filter(o=>DCO[o.i].z=='t'&&o.x<.5).length,R=D.pl.filter(o=>DCO[o.i].z=='t'&&o.x>=.5).length;
+@@ -1874,23 +1886,30 @@
+ function dcUpd(n){const o=dcD().pl[n],e=document.querySelector(`.stage .dco[data-n="${n}"]`);if(!o||!e)return;const t=document.createElement('div');t.innerHTML=dcEl(o,n,dcSW());e.style.cssText=t.firstChild.style.cssText}
+ function dcTap(n){const D=dcD(),o=D.pl[n];if(!o)return;if(DEC.t=='fl'){o.f=o.f?0:1;DEC.sel=n;AU.sfx('tap');save();render();return}
+ if(DEC.t=='rm'){D.pl.splice(n,1);DEC.sel=-1;AU.sfx('ok');toast(DCO[o.i].n+'を しまった');save();render();return}}
+-function dcTool(t){if(t=='ok')return dcEnd();const D=dcD(),o=D.pl[DEC.sel];DEC.t=t;AU.sfx('tap');
++// 重なりの前後: dz(px)だけ手前あつかいにする。大きさの遠近も、重ねた相手にそろう
++function dcBase(o){return o.y+(dcZ(o).a=='g'?118:0)-(o.dz||0)}
++function dcOver(n){const q=x=>document.querySelector(`.stage>.dco[data-n="${x}"]`),a=q(n);if(!a)return[];const r=a.getBoundingClientRect();return dcD().pl.filter((o,i)=>{if(i==n)return false;const e=q(i);if(!e)return false;const t=e.getBoundingClientRect();return r.left<t.right&&t.left<r.right&&r.top<t.bottom&&t.top<r.bottom})}
++function dcTool(t){if(t=='ok')return dcEnd();if(t=='ft'||t=='bk'){const q=dcD().pl[DEC.sel];if(!q){toast('前後を変える飾りを タップしてね');return}const L=dcOver(DEC.sel).map(dcBase);if(!L.length){toast('重なっている飾りが ないよ');return}const to=t=='ft'?Math.min(...L)-1:Math.max(...L)+1;q.dz=(q.dz||0)+dcBase(q)-to;AU.sfx('tap');save();render();return}if(t=='up'||t=='dn'){const q=dcD().pl[DEC.sel];if(!q){toast('大きさを変える飾りを タップしてね');return}q.s=(q.s||1)*(t=='up'?1.15:1/1.15);dcFit(q);AU.sfx('tap');save();render();return}const D=dcD(),o=D.pl[DEC.sel];DEC.t=t;AU.sfx('tap');
+ // 選んでいる飾りがあれば、ボタンでそのまま向き・しまうをする
+ if(o&&t=='fl'){o.f=o.f?0:1;save()}else if(o&&t=='rm'){D.pl.splice(DEC.sel,1);DEC.sel=-1;toast(DCO[o.i].n+'を しまった');save()}render()}
++// 下の飾りの列は、指を離した「タップ」だけで置く(横にスライドしたときは置かない)。スクロール位置は置いたあとも保つ
++let DCSX=0;
++document.addEventListener('click',e=>{if(!DEC)return;const t=e.target.closest&&e.target.closest('.dctray button');if(t)dcAdd(t.dataset.k)});
++document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('dctray'))DCSX=t.scrollLeft},true);
+ // 指の動き: 1本=ドラッグで動かす(枠の中だけ)、2本=ピンチで大きさ(奥・手前だけ。枠からはみ出さない大きさまで)
+-document.addEventListener('pointerdown',e=>{if(!DEC)return;const t=e.target.closest&&e.target.closest('.dcbar button,.dctray button');if(t){if(t.dataset.t)dcTool(t.dataset.t);else dcAdd(t.dataset.k);return}
++document.addEventListener('pointerdown',e=>{if(!DEC)return;const t=e.target.closest&&e.target.closest('.dcbar button');if(t){dcTool(t.dataset.t);return}
+ if(!e.target.closest||!e.target.closest('.stage'))return;const P=DCP&&e.isPrimary===false?DCP:(DCP={pt:new Map()});P.pt.set(e.pointerId,{x:e.clientX,y:e.clientY});const el=e.target.closest('.dco'),D=dcD();
+ if(P.pt.size==1){if(!el){if(DEC.sel>=0){DEC.sel=-1;render()}return}const n=+el.dataset.n;if(DEC.t!='mv'){dcTap(n);DCP=null;return}if(DEC.sel!=n){DEC.sel=n;document.querySelectorAll('.stage .dco.sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel')}const o=D.pl[n];P.dr={n,x:e.clientX,y:e.clientY,ox:o.x,oy:o.y};e.preventDefault()}
+-else if(P.pt.size==2){const o=D.pl[DEC.sel];P.dr=null;if(o&&DCO[o.i].z!='t'){const[a,b]=[...P.pt.values()];P.pz={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s:o.s}}}},true);
++else if(P.pt.size==2){const o=D.pl[DEC.sel];P.dr=null;if(o){const[a,b]=[...P.pt.values()];P.pz={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s:o.s}}}},true);
+ document.addEventListener('pointermove',e=>{const P=DCP;if(!DEC||!P||!P.pt.has(e.pointerId))return;P.pt.set(e.pointerId,{x:e.clientX,y:e.clientY});const D=dcD();
+ if(P.pz&&P.pt.size>=2){const o=D.pl[DEC.sel];if(!o)return;const[a,b]=[...P.pt.values()];o.s=P.pz.s*Math.hypot(a.x-b.x,a.y-b.y)/P.pz.d;dcFit(o);dcUpd(DEC.sel);e.preventDefault();return}
+ if(P.dr){const o=D.pl[P.dr.n];if(!o)return;o.x=P.dr.ox+(e.clientX-P.dr.x)/dcSW();o.y=P.dr.oy-(e.clientY-P.dr.y);dcFit(o);dcUpd(P.dr.n);e.preventDefault()}},{capture:true,passive:false});
+-const dcUp=e=>{const P=DCP;if(!P)return;P.pt.delete(e.pointerId);if(P.pt.size<2)P.pz=null;if(!P.pt.size){const m=P.dr;DCP=null;if(m)save()}};addEventListener('pointerup',dcUp,true);addEventListener('pointercancel',dcUp,true);
++const dcUp=e=>{const P=DCP;if(!P)return;P.pt.delete(e.pointerId);if(P.pt.size<2)P.pz=null;if(!P.pt.size){const m=P.dr;DCP=null;if(m){const q=DEC&&dcD().pl[DEC.sel];if(q&&q.dz&&!dcOver(DEC.sel).length)delete q.dz;save();render()}}};addEventListener('pointerup',dcUp,true);addEventListener('pointercancel',dcUp,true);
+ // 持ち物の「かざり」タブ
+-function dcInv(){const D=dcD(),L=Object.keys(DCO).filter(k=>D.own[k]);return`<button class="big ok dcgo" id="dcgo"${ITH&&L.length?'':' disabled'}>🛠 模様替えする${ITH?'':'<small>ホームで できる</small>'}</button>`+(L.length?L.map(k=>`<div class="itr dcr"><i class="ico dci" style="background-image:url(${DECOART.img(k)})"></i><span><b>${DCO[k].n}</b>${TYF[S.type]==k?'<em class="dcfv">★すき</em>':''}<small>${DZN[DCO[k].z]}・置いている ${D.pl.filter(o=>o.i==k).length}</small></span></div>`).join(''):'<p class="itn">ショップで おもちゃ・飾りを買おう</p>')}
++function dcInv(){const D=dcD(),L=Object.keys(DCO).filter(k=>D.own[k]);return`<button class="big ok dcgo" id="dcgo"${ITH&&L.length?'':' disabled'}>🛠 模様替えする${ITH?'':'<small>ホームで できる</small>'}</button>`+(L.length?L.map(k=>`<div class="itr dcr"><i class="ico dci" style="background-image:url(${window.DCICON&&DCICON[k]||DECOART.img(k)})"></i><span><b>${DCO[k].n}</b>${TYF[S.type]==k?'<em class="dcfv">★すき</em>':''}<small>${DZN[DCO[k].z]}・置いている ${D.pl.filter(o=>o.i==k).length}</small></span></div>`).join(''):'<p class="itn">ショップで おもちゃ・飾りを買おう</p>')}
+ // ショップ: 一度だけ買える(買ったら何個でも置ける)
+-function dcShop(){const D=dcD();return`<h3 class="shh">おもちゃ・かざり</h3>`+Object.keys(DCO).filter(k=>DCO[k].p>0).map(k=>{const d=DCO[k],ng=D.own[k]?'持っている':(S.coin||0)<d.p?'コインが足りない':'';return`<button class="shr dcs" data-dc="${k}"${ng?' disabled':''}><i class="ico dci" style="background-image:url(${DECOART.img(k)})"></i><span><b>${d.n}</b><small>${d.z=='t'?'おもちゃ':'飾り'}・${DZN[d.z]}に置ける${ng?'・'+ng:''}</small></span><em>🪙${d.p}</em></button>`}).join('')}
+-function dcBuyQ(k){const d=DCO[k];$('osh').innerHTML=shBg('買う',`<div class="shq"><i class="ico dci dcbig" style="background-image:url(${DECOART.img(k)})"></i><b>${d.n}</b><small>${DZN[d.z]}に置ける${d.z=='t'?'おもちゃ':'飾り'}<br>一度買えば 何個でも置ける・寿命が来ても引き継ぐ<br>持ち物の「かざり」から 模様替えで置く</small><b>代金 🪙${d.p}</b></div><div class="g2c"><button class="big" id="shqb">もどる</button><button class="big ok" id="shok">買う</button></div>`);
++function dcShop(){const D=dcD();return`<h3 class="shh">おもちゃ・かざり</h3>`+Object.keys(DCO).filter(k=>DCO[k].p>0).map(k=>{const d=DCO[k],ng=D.own[k]?'持っている':(S.coin||0)<d.p?'コインが足りない':'';return`<button class="shr dcs" data-dc="${k}"${ng?' disabled':''}><i class="ico dci" style="background-image:url(${window.DCICON&&DCICON[k]||DECOART.img(k)})"></i><span><b>${d.n}</b><small>${d.z=='t'?'おもちゃ':'飾り'}・${DZN[d.z]}に置ける${ng?'・'+ng:''}</small></span><em>🪙${d.p}</em></button>`}).join('')}
++function dcBuyQ(k){const d=DCO[k];$('osh').innerHTML=shBg('買う',`<div class="shq"><i class="ico dci dcbig" style="background-image:url(${window.DCICON&&DCICON[k]||DECOART.img(k)})"></i><b>${d.n}</b><small>${DZN[d.z]}に置ける${d.z=='t'?'おもちゃ':'飾り'}<br>一度買えば 何個でも置ける・寿命が来ても引き継ぐ<br>持ち物の「かざり」から 模様替えで置く</small><b>代金 🪙${d.p}</b></div><div class="g2c"><button class="big" id="shqb">もどる</button><button class="big ok" id="shok">買う</button></div>`);
+ $('shqb').onclick=()=>shList('buy');$('shok').onclick=()=>{const D=dcD();if(D.own[k]||(S.coin||0)<d.p)return shList('buy');S.coin-=d.p;D.own[k]=1;say('ショップで'+d.n+'を買った(🪙-'+d.p+')');save();AU.sfx('chrn');shTop(rndOf(SHW.buy))};view('osh')}
+ // ---- キャラが おもちゃで遊ぶ・飾りに近づいて反応する ----
+ // PLY={n:置いた物の番号, k:'toy'|'deco', x0:歩きはじめ, x1:行き先(px・中央から), t0, u:遊び終わる時刻, on:遊んでいる, bk:{x0,x1,t0}もどる}
+@@ -1922,10 +1941,10 @@
+ function fitPx(){const VW=document.documentElement.clientWidth,M=6;document.querySelectorAll('img.pm.px[data-p]').forEach(i=>{const ps=i.parentElement,d=i.dataset,wd=d.d=='w',b=wd?ps.clientWidth:ps.clientHeight;if(!b)return;
+ // ボス戦の段階ごとの大きさ: 目安(枠×ig)にいちばん近い整数倍(枠は超えない)
+ if(d.ig){const L=+d.L;d.p=(Math.max(1,Math.min(Math.floor(b/L),Math.round(b*d.ig/L)))*L/b*100).toFixed(3)}
+-const w=wd?b*d.p/100:b*d.p/100*d.r,h=w/d.r,A=i.closest('.stage,.dsc,.lfp,#psp,#esp'),r=ps.getBoundingClientRect(),pw=i.closest('.petw');let cx=r.left+r.width/2;
++const P=d.p*(i.closest('.stage .petw')?5/6:1),w=wd?b*P/100:b*P/100*d.r,h=w/d.r,A=i.closest('.stage,.dsc,.lfp,#psp,#esp'),r=ps.getBoundingClientRect(),pw=i.closest('.petw');let cx=r.left+r.width/2;
+ if(pw){const t=getComputedStyle(pw).transform;if(t&&t!='none')cx-=new DOMMatrix(t).m41}
+ const ar=A&&A.getBoundingClientRect(),L=A?Math.max(0,ar.left+A.clientLeft):0,R=A?Math.min(VW,ar.left+A.clientLeft+A.clientWidth):VW,aw=2*(Math.min(cx-L,R-cx)-M),ah=A?r.bottom-ar.top-A.clientTop-M:1/0,k=Math.max(0,Math.min(1,aw/w,ah/h));
+-i.style[wd?'width':'height']=Math.min(d.p*k,d.cap||1/0).toFixed(2)+'%';if(pw)pw.style.setProperty('--rx',Math.max(0,Math.min(.16*pw.clientWidth,(aw-w*k)/2)).toFixed(1)+'px')})}
++i.style[wd?'width':'height']=Math.min(P*k,d.cap||1/0).toFixed(2)+'%';if(pw)pw.style.setProperty('--rx',Math.max(0,Math.min(.16*pw.clientWidth,(aw-w*k)/2)).toFixed(1)+'px')})}
+ new MutationObserver(fitPx).observe(document.documentElement,{childList:true,subtree:true});addEventListener('resize',fitPx);
+ let EVS=0;function evolve(){if(!EVS)AU.jingle('evo');for(const k in S.st)if(k!='sp')S.st[k]+=GR(k,k=='hp'?15:3);say(ST[S.stage]+'に進化した!');toast(ST[S.stage]+'に進化!')}
+ const CH=1/6,CP=1/4,CMH=1/4,CMP=1/3,SCH=[[20,8],[20,8],[21,7],[22,6],[22,6],[22,6]];
+@@ -2641,7 +2660,7 @@
+ const BSZ={1:.5,2:.5,3:.8};
+ // 魔王戦は専用の画面: 味方は映さず、魔王を枠いっぱい(幅80%・高さ65%まで)に
+ const mao=!!(dun&&(en.boss||col));$('ar').classList.toggle('mao',mao);$('psp').innerHTML=mao?'':pet(S.stage);
+-if(mao){const i=$('esp').querySelector('img.pm'),c=!en.ga&&eChr(en);if(i){i.dataset.p=100;i.style[i.dataset.d=='w'?'width':'height']='100%';if(c&&BSZ[c.g]){i.dataset.ig=BSZ[c.g];i.dataset.L=Math.max(c.w,c.h)}}}
++if(mao){const i=$('esp').querySelector('img.pm'),c=!en.ga&&eChr(en);if(i){i.dataset.p=100;i.style[i.dataset.d=='w'?'width':'height']='100%';if(c&&c.hd&&BSZ[c.g]){i.dataset.p=100*BSZ[c.g];i.style[i.dataset.d=='w'?'width':'height']=100*BSZ[c.g]+'%'}else if(c&&BSZ[c.g]){i.dataset.ig=BSZ[c.g];i.dataset.L=Math.max(c.w,c.h)}}}
+ $('c0').innerHTML='こうげき<small>わざをえらぶ</small>';$('c2').innerHTML='ぼうぎょ<small>ダメージ半分</small>';$('c3').innerHTML='必殺技<small>'+(S.stage>=2?TY[S.type].sp[0]:'成長体で解放')+'</small>';$('cmd').classList.toggle('it',!!dun);$('c5').hidden=!dun;itClose();$('c4').innerHTML='にげる<small>'+(en.boss?'ボスからは にげられない':col?'コロッセオでは にげられない':dun?'成功 '+Math.round(dfleeP()*100)+'%':'ごほうびなし')+'</small>';
+ $('en').className='unit e';$('pl').className='unit p';BT.lg=[];blg(en.n+'があらわれた!');bmenu(0);view('ob');bupd();fitPx();eCap();eAlign();abg(1);
+ // 画面が開くアニメーション(拡大)の途中で測るとずれるので、終わったらもう一度合わせる
+@@ -2705,7 +2724,7 @@
+ function pxShadow(x,cx,cy,rx){const ry=Math.max(1.2,rx*.22);x.fillStyle='rgba(0,0,0,.38)';for(let j=Math.floor(-ry);j<=ry;j++)for(let i=Math.floor(-rx);i<=rx;i++)if((i/rx)**2+(j/ry)**2<=1)x.fillRect(Math.round(cx+i),Math.round(cy+j),1,1)}
+ // ホームの背景(ドット絵): 空・太陽/月・雲・星・山・丘と木・草原と花。地面の上端は前と同じ高さ
+ function hbg(s0,T0){const ow=!!(s0&&s0.nodeType),st=ow?s0:document.querySelector('.stage'),c=st&&st.querySelector('.hbg');if(!c)return;const W=128,k=st.clientWidth/W;if(!k)return;
+-const G=Math.ceil(270/k),gy=Math.ceil(st.clientHeight/k)+2,H=gy+G,T=ow&&T0!=null?T0:pxT(),P=PXP[T];c.style.setProperty('--hg',G*k+'px');st.style.background=P.sky[4];
++const G=Math.ceil(270/k),gy=Math.ceil(st.clientHeight/k)+2,H=gy+G,T=ow&&T0!=null?T0:pxT(),P=PXP[T];if(!ow)homeBg(st,c,T);c.style.setProperty('--hg',G*k+'px');st.style.background=P.sky[4];
+ const g=pxCv(c,W,H,k),{x,px,R}=g,disk=(cx,cy,r,f,cut)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+r*.8&&!(cut&&cut(i,j)))px(cx+i,cy+j,f)};
+ const hh=pxSky(g,W,gy,T,P,()=>{
+ if(T==0){disk(26,gy-50,9,'rgba(255,246,190,.35)');disk(26,gy-50,6,'#ffe98a');disk(25,gy-51,4,'#fff8d0')}
+@@ -2725,7 +2744,7 @@
+ requestAnimationFrame(()=>{const sh=st.querySelector('.psh'),pm=st.querySelector('.petw .pm');if(!sh||!pm)return;
+ if(pm.tagName=='IMG'&&!pm.complete){pm.addEventListener('load',hbg,{once:true});return}
+ const w=pm.getBoundingClientRect().width;if(!w)return;const rx=Math.max(3,w/k*.3),ry=Math.max(1.2,rx*.22),cw=2*Math.ceil(rx)+1,ch=2*Math.ceil(ry)+1;
+-sh.width=cw;sh.height=ch;sh.style.width=cw*k+'px';pxShadow(sh.getContext('2d'),Math.ceil(rx),Math.ceil(ry),rx)})}
++sh.width=200;sh.height=Math.round(200*ch/cw);sh.style.width=cw*k+'px';const q=sh.getContext('2d');q.scale(100,sh.height/2);const G=q.createRadialGradient(1,1,0,1,1,1);G.addColorStop(0,'rgba(10,30,10,.6)');G.addColorStop(.55,'rgba(10,30,10,.42)');G.addColorStop(1,'rgba(10,30,10,0)');q.fillStyle=G;q.fillRect(0,0,2,2)})}
+ addEventListener('resize',hbg);
+ // 修行バトルの背景。下から 地面→丘→山→雲→空
+ // 地平線(山のふもと)は敵の絵の見えている下端=敵の足元。手前の地面に敵と味方が立つ。大きい画面は空だけが伸びる
+@@ -3017,7 +3036,7 @@
+ return{C,M,g,clr:f=>end||f<=(S.dgCk||0)||!!C&&f<C,ok:f=>f<=M||f==C,fr:f=>f!=C?1:g&&!g.para?Math.min(1,(g.pg||0)/dLen(f)):0}}
+ // すごろく: キャラ(SG.f=立っている階層=選んだ階層)を ◀▶ で1マスずつ歩かせる。画面(エリア)はキャラのいるエリアに自動で切り替わる
+ // SGW: 1マスを歩く時間(ミリ秒)、扉を出入りする時間、はねる高さ(px)・はねる間かく(横幅に対する%)
+-const SGW={ms:700,door:450,hop:5,hl:2.6};
++const SGW={ms:700,door:450,hop:0,hl:2.6};
+ function sgOpen(){sgLoad();const n=dgNext(),f=n?n.fl:DFL.max;SG={f,a:Math.ceil(f/DFL.area)-1,q:0,busy:0};AU.sfx('open');$('osg').innerHTML=`<h2 class="sgh">階層を選ぶ</h2><div class="sgw" id="sgw"></div><div class="sgs" id="sgs"></div><div class="sgn"><button class="wd" id="sgl" onclick="sgMove(-1)" aria-label="下の階層へ">◀</button><span id="sgdt"></span><button class="wd" id="sgr" onclick="sgMove(1)" aria-label="上の階層へ">▶</button></div><button class="wd sgx" onclick="sgBack()">もどる</button>`;view('osg');sgDraw()}
+ function sgBack(){if(SG&&SG.busy)return;SG=null;dgEntry('今日はどこまで行く?ワン!')}
+ // 折れ線の上に、等間かくで点を置く(縦横の比 3:4 で距離をはかる)。戻り値: [[x,y],...]
+@@ -3578,7 +3597,7 @@
+ XCI=[['fstk',15],['fpie',15],['fjel',30],['apot',20],['amst',20],['key',60],['gcoin',40],...Object.keys(DCO).filter(k=>DCO[k].xc).map(k=>[k,DCO[k].xc])],
+ xcKeyL=()=>{const me=S.attr||ATR(S.chr),L=a=>((window.SPR||{})[a]||[]).filter(c=>c.g>=4&&!(S.keys||{})[c.k]);return me&&L(me).length?L(me):EGA.flatMap(a=>L(a[0]))},
+ xcNm=k=>DCO[k]?DCO[k].n:k=='key'?'進化のカギ':IT[k].n,
+-xcIco=k=>DCO[k]?`<i class="ico dci" style="background-image:url(${DECOART.img(k)})"></i>`:k=='key'?'<i class="kico">🔑</i>':itIco(k),
++xcIco=k=>DCO[k]?`<i class="ico dci" style="background-image:url(${window.DCICON&&DCICON[k]||DECOART.img(k)})"></i>`:k=='key'?'<i class="kico">🔑</i>':itIco(k),
+ xcDesc=k=>DCO[k]?'交換所だけの飾り・'+DZN[DCO[k].z]+'に置ける':k=='key'?'完全体・究極体のどれかのカギ(持ち物で使う)':k=='gcoin'?'ガチャ1回分':shDesc(k),
+ // 一度に交換できる数と、できない理由
+ xcMax=k=>{const c=(XCI.find(x=>x[0]==k)||[])[1]||0,can=Math.floor(xcP()/c);let room=ITMAX-((S.items||{})[k]||0),why='';
+@@ -3612,7 +3631,7 @@
+ function xcList(){const I=S.items||{};$('oxc').innerHTML=xcBg('交換する',`<div class="shgi xcg">${XCI.map(([k,c])=>{const x=xcMax(k);return`<button class="shi" data-k="${k}"${x.n?'':' disabled'}>${xcIco(k)}<b>${xcNm(k)}</b><em>🔍${c}</em><small>${x.why||(DCO[k]?'交換所だけ':k=='key'?'カギ':'持っている '+(I[k]||0))}</small></button>`}).join('')}</div><button class="big" id="xcbk" onclick="xcTop('ほかに ご用はございますか?')">もどる</button>`);
+ $('oxc').querySelectorAll('.shi').forEach(e=>e.onclick=()=>{AU.sfx('tap');xcTq(e.dataset.k,1)});view('oxc')}
+ function xcTq(k,n){const x=xcMax(k);if(!x.n)return xcList();n=Math.max(1,Math.min(x.n,n));const one=x.n<=1&&(DCO[k]||k=='key');
+-$('oxc').innerHTML=xcBg('交換する',`<div class="shq">${DCO[k]?`<i class="ico dci dcbig" style="background-image:url(${DECOART.img(k)})"></i>`:xcIco(k)}<b>${xcNm(k)}</b><small>${xcDesc(k)}</small>${one?'':`<div class="shn"><button class="big" id="xcm"${n<=1?' disabled':''}>−</button><b id="xcnn">${n}</b><button class="big" id="xcp"${n>=x.n?' disabled':''}>+</button></div>`}<b>🔍${x.c*n}ポイント</b><small>今 ${xcP()}ポイント</small></div><div class="g2c"><button class="big" id="xcqb">もどる</button><button class="big ok" id="xcok">交換する</button></div>`);
++$('oxc').innerHTML=xcBg('交換する',`<div class="shq">${DCO[k]?`<i class="ico dci dcbig" style="background-image:url(${window.DCICON&&DCICON[k]||DECOART.img(k)})"></i>`:xcIco(k)}<b>${xcNm(k)}</b><small>${xcDesc(k)}</small>${one?'':`<div class="shn"><button class="big" id="xcm"${n<=1?' disabled':''}>−</button><b id="xcnn">${n}</b><button class="big" id="xcp"${n>=x.n?' disabled':''}>+</button></div>`}<b>🔍${x.c*n}ポイント</b><small>今 ${xcP()}ポイント</small></div><div class="g2c"><button class="big" id="xcqb">もどる</button><button class="big ok" id="xcok">交換する</button></div>`);
+ if(!one){$('xcm').onclick=()=>xcTq(k,n-1);$('xcp').onclick=()=>xcTq(k,n+1)}$('xcqb').onclick=xcList;$('xcok').onclick=()=>xcDo(k,n)}
+ function xcDo(k,n){const x=xcMax(k);n=Math.min(n,x.n);if(n<1)return xcList();S.exP=xcP()-x.c*n;let nm=xcNm(k);
+ if(DCO[k])dcD().own[k]=1;else if(k=='key'){const c=rndOf(xcKeyL());S.keys=S.keys||{};S.keys[c.k]=1;nm=c.n+'のカギ'}else{S.items=S.items||{};S.items[k]=(S.items[k]||0)+n}
+@@ -4199,7 +4218,7 @@
+ // YKC=エリアの色: em=上の札のエンブレムの丸(明るい・まん中・暗い・光) c=地鳴り・ためるときにかける色 at=エンブレムの属性マーク(エリア名とちがうとき) ic=属性マークの代わりの絵(svg。光=翼、闇=三日月と交差した大剣、星=亀の甲羅の星座と金の宝玉、闘技=炎の輪の中に交差した2本の剣、王=王冠と竜の翼)
+ const YKA=['water','wind','lava','earth','thunder','light','dark','star','arena','king'],YKF={},YKL={},YKN={water:['しずくの洞窟','せせらぎの水路','水晶の回廊','地底湖の石橋','ミズチの湖底'],wind:['そよ風の中庭','風鈴の回廊','風車の見張り廊','雲海の天橋','テンクウガの大竜巻'],lava:['マグマだまりの洞','溶岩の大滝','黒曜石の洞','鎖のつり橋','エンジャオウの火口'],earth:['トロッコの坑道','たて穴の足場','琥珀の大洞','木の根のこけ道','ダイダラの地底森'],thunder:['灯ろうの参道','雷太鼓の廊下','しめ縄の祠','雷雲の板道','ナルカミリンの千本鳥居'],light:['白亜の噴水回廊','ステンドグラスの廊下','金の木の庭','光の書庫','セラフィオンの天空橋'],dark:['月夜の城壁','紫炎の回廊','黒い尖塔の門','闇の大階段','ノクスベインの月の祭壇'],star:['星くずの小道','天球儀の回廊','星座の石だたみ','銀河のかけ橋','ホシワタリの星見台'],arena:['剣と盾の通路','砂岩の迷路','武器庫の訓練場','夕焼けの闘技場','トウキオウの戦士峡谷'],king:['黄金の大廊下','財宝の宝物庫','竜像の回廊','シャンデリアの大広間','ハオウリュウの玉座']},YKE={water:'WATER CAVE',wind:'WIND RUINS',lava:'LAVA CAVERN',earth:'EARTH MINE',thunder:'THUNDER TOWER',light:'LIGHT SANCTUM',dark:'DARK CASTLE',star:'STAR CORRIDOR',arena:'ARENA CANYON',king:'THRONE OF THE DRAGON KING'},
+ YKC={water:{em:['#bff3ff','#2aa8ff','#0a4c9a','#39b7ff'],c:'#3fb8ff'},wind:{em:['#d9ffe2','#3fd776','#0c6a33','#4fe08a'],c:'#5fe08a'},lava:{em:['#fff0c2','#ff7a1f','#8a1a08','#ff5a1a'],c:'#ff6a2a',at:'fire'},earth:{em:['#ffe7b0','#d9962e','#5a3412','#ffb347'],c:'#d0954a'},thunder:{em:['#fff6c2','#9b5cff','#2e0c66','#ffd23a'],c:'#b98cff'},light:{em:['#ffffff','#ffd84a','#a8740c','#fff3a8'],c:'#ffe98a',ic:'<svg viewBox="0 0 24 24" width="22" height="22"><g fill="#fff" stroke="#a87a10" stroke-width="1" stroke-linejoin="round"><path d="M12 19C9 16 4 15 2 9c3 1 5 1 7 3-2-3-3-5-3-8 3 2 5 5 6 9 1-4 3-7 6-9 0 3-1 5-3 8 2-2 4-2 7-3-2 6-7 7-10 10z"/></g><circle cx="12" cy="17" r="1.6" fill="#ffd23a"/></svg>'},dark:{em:['#e8d0ff','#8a3cff','#1a0630','#b06bff'],c:'#9a5cff',ic:'<svg viewBox="0 0 24 24" width="22" height="22"><path d="M15.5 3.2a9 9 0 1 0 5.3 12.6A7.2 7.2 0 1 1 15.5 3.2z" fill="#f3e6ff" stroke="#5a2a8a" stroke-width=".8"/><g stroke="#1a0630" stroke-width=".7" stroke-linejoin="round"><g transform="rotate(-40 12 12)"><path d="M11 2.5h2v13h-2z" fill="#e6dcff"/><path d="M12 2.5v13" stroke="#8a6cc8" stroke-width=".6"/><path d="M8.5 15.5h7v1.4h-7z" fill="#ffd66b"/><path d="M11.2 16.9h1.6v3h-1.6z" fill="#3a1a5a"/><circle cx="12" cy="20.4" r=".9" fill="#ffd66b"/></g><g transform="rotate(40 12 12)"><path d="M11 2.5h2v13h-2z" fill="#e6dcff"/><path d="M12 2.5v13" stroke="#8a6cc8" stroke-width=".6"/><path d="M8.5 15.5h7v1.4h-7z" fill="#ffd66b"/><path d="M11.2 16.9h1.6v3h-1.6z" fill="#3a1a5a"/><circle cx="12" cy="20.4" r=".9" fill="#ffd66b"/></g></g></svg>'},star:{em:['#fff3c4','#22307a','#070b26','#ffd24a'],c:'#ffd86a',ic:'<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.6l7.6 4.4v8.8L12 20.2l-7.6-4.4V7z" fill="#16205a" stroke="#ffd24a" stroke-width="1.1" stroke-linejoin="round"/><g stroke="#ffe7a0" stroke-width=".55" fill="none" opacity=".9"><path d="M12 2.6v4.2M19.6 7l-3.7 2.1M19.6 15.8l-3.7-2.1M12 20.2V16M4.4 15.8l3.7-2.1M4.4 7l3.7 2.1"/><path d="M12 6.8l3.9 2.3v4.6L12 16l-3.9-2.3V9.1z"/></g><g fill="#fff6d0"><circle cx="12" cy="6.8" r=".8"/><circle cx="15.9" cy="9.1" r=".8"/><circle cx="15.9" cy="13.7" r=".8"/><circle cx="12" cy="16" r=".8"/><circle cx="8.1" cy="13.7" r=".8"/><circle cx="8.1" cy="9.1" r=".8"/></g><circle cx="12" cy="11.4" r="2.4" fill="#ffc21a" stroke="#8a5a00" stroke-width=".6"/><circle cx="11.2" cy="10.6" r=".8" fill="#fff8d8"/></svg>'},arena:{em:['#ffe0c2','#e0502a','#6a1a0c','#ff7a3a'],c:'#ff5a2a',ic:'<svg viewBox="0 0 24 24" width="22" height="22"><g fill="#ff7a1a" stroke="#6a1a0c" stroke-width=".6" stroke-linejoin="round"><path transform="rotate(0 12 12)" d="M12 .9c1.4 1.6 1.9 2.8 1.3 4.1-.4.9-2.2.9-2.6 0-.6-1.3-.1-2.5 1.3-4.1z"/><path transform="rotate(45 12 12)" d="M12 .9c1.4 1.6 1.9 2.8 1.3 4.1-.4.9-2.2.9-2.6 0-.6-1.3-.1-2.5 1.3-4.1z"/><path transform="rotate(90 12 12)" d="M12 .9c1.4 1.6 1.9 2.8 1.3 4.1-.4.9-2.2.9-2.6 0-.6-1.3-.1-2.5 1.3-4.1z"/><path transform="rotate(135 12 12)" d="M12 .9c1.4 1.6 1.9 2.8 1.3 4.1-.4.9-2.2.9-2.6 0-.6-1.3-.1-2.5 1.3-4.1z"/><path transform="rotate(180 12 12)" d="M12 .9c1.4 1.6 1.9 2.8 1.3 4.1-.4.9-2.2.9-2.6 0-.6-1.3-.1-2.5 1.3-4.1z"/><path transform="rotate(225 12 12)" d="M12 .9c1.4 1.6 1.9 2.8 1.3 4.1-.4.9-2.2.9-2.6 0-.6-1.3-.1-2.5 1.3-4.1z"/><path transform="rotate(270 12 12)" d="M12 .9c1.4 1.6 1.9 2.8 1.3 4.1-.4.9-2.2.9-2.6 0-.6-1.3-.1-2.5 1.3-4.1z"/><path transform="rotate(315 12 12)" d="M12 .9c1.4 1.6 1.9 2.8 1.3 4.1-.4.9-2.2.9-2.6 0-.6-1.3-.1-2.5 1.3-4.1z"/></g><circle cx="12" cy="12" r="7.6" fill="none" stroke="#ffd23a" stroke-width="1.6"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="#c8300c" stroke-width=".6"/><g stroke="#2a0a04" stroke-width=".7" stroke-linejoin="round"><g transform="rotate(-40 12 12)"><path d="M11.1 3h1.8v11h-1.8z" fill="#f2f2f6"/><path d="M12 3v11" stroke="#9aa0b4" stroke-width=".5"/><path d="M8.6 14h6.8v1.4H8.6z" fill="#ffd23a"/><path d="M11.2 15.4h1.6v3.2h-1.6z" fill="#5a1a0c"/><circle cx="12" cy="19.2" r=".9" fill="#ffd23a"/></g><g transform="rotate(40 12 12)"><path d="M11.1 3h1.8v11h-1.8z" fill="#f2f2f6"/><path d="M12 3v11" stroke="#9aa0b4" stroke-width=".5"/><path d="M8.6 14h6.8v1.4H8.6z" fill="#ffd23a"/><path d="M11.2 15.4h1.6v3.2h-1.6z" fill="#5a1a0c"/><circle cx="12" cy="19.2" r=".9" fill="#ffd23a"/></g></g></svg>'},king:{em:['#ffd84a','#b0122a','#1a0508','#fff4fa'],c:'#ffd23a',ic:'<svg viewBox="0 0 24 24" width="22" height="22"><path transform="translate(0 0)" d="M8.2 13.6C6.6 11.4 4.2 10.6 1.4 10.9c1.3.9 1.9 1.7 2 2.6-1-.4-2-.4-2.9 0 1.4.6 2.2 1.4 2.5 2.4-.8-.1-1.6.1-2.2.6 2.6.5 4.9 1.4 7.4 1.4z" fill="#b0122a" stroke="#1a0508" stroke-width=".6" stroke-linejoin="round"/><path transform="translate(24 0) scale(-1 1)" d="M8.2 13.6C6.6 11.4 4.2 10.6 1.4 10.9c1.3.9 1.9 1.7 2 2.6-1-.4-2-.4-2.9 0 1.4.6 2.2 1.4 2.5 2.4-.8-.1-1.6.1-2.2.6 2.6.5 4.9 1.4 7.4 1.4z" fill="#b0122a" stroke="#1a0508" stroke-width=".6" stroke-linejoin="round"/><g stroke="#5a3a00" stroke-width=".7" stroke-linejoin="round"><path d="M6.6 17.2l-.9-8.4 3.5 3.3L12 5.6l2.8 6.5 3.5-3.3-.9 8.4z" fill="#ffd23a"/><path d="M6.8 17.2h10.4v2.2H6.8z" fill="#e0a010"/></g><g fill="#fff4fa"><circle cx="12" cy="5.4" r="1"/><circle cx="5.7" cy="8.6" r=".8"/><circle cx="18.3" cy="8.6" r=".8"/></g><circle cx="12" cy="13.8" r="1.4" fill="#b0122a" stroke="#fff4fa" stroke-width=".5"/><circle cx="9" cy="18.3" r=".6" fill="#b0122a"/><circle cx="15" cy="18.3" r=".6" fill="#b0122a"/></svg>'}},
+-YKW={px:56,ov:.08,H:360,hx:62,hw:56,ob:50,sp:300,sh:16,ss:.7,wf:500,bk:450,tt:1300,tf:600,fv:140,fu:900,fs:.6,bl:1300,bd:80,bg:24,bs:1.3},
++YKW={px:56,ov:.08,H:360,hx:62,hw:56,ob:50,sp:300,sh:16,ss:.7,wf:500,bk:450,tt:1300,tf:600,fv:140,fu:900,fs:.6,bl:1300,bd:110,bg:24,bs:1.3},
+ // 1〜4階のボス(YKW): 階段の1段目(pos.steps[0])より bg px 左に立つ。キャラはボスの bd px 手前で止まる。bs=ボスの大きさ(キャラの倍)。勝つとボスは消え、キャラが階段まで歩いて(fv)のぼる
+ // 分かれ道(YKW): カメラは左右の入口(pos.forkL・forkR)のまん中で止める。fv=入口へ歩く速さ(px/秒) fu=入口の小道をのぼる時間(ms) fs=のぼりきった大きさ(倍) bl=ひとことを出してから歩きだすまで(ms)
+ // YKFL=分かれ道で左右を選んだときのひとこと(成熟体から。タイプ別)
+@@ -4300,7 +4319,7 @@
+ hx=a0[0]+(a1[0]-a0[0])*u;fy=a0[1]+(a1[1]-a0[1])*u;hy=k>=n?0:Math.sin(Math.PI*u)*YKW.sh;hs=1-(1-YKW.ss)*p}
+ else if(bw&&bu<1&&!rm){const dd=bz*bu,hl=SGW.hl/100*AW,n=Math.floor(dd/hl);if(n!=YK.st){YK.st=n;AU.sfx('step')}hy=Math.abs(Math.sin(dd/hl*Math.PI))*SGW.hop}
+ else if(wk&&!rm){YK.dd+=(YK.vp-v0)*YKW.px;const hl=SGW.hl/100*AW,n=Math.floor(YK.dd/hl);if(n!=YK.st){YK.st=n;AU.sfx('step')}hy=Math.abs(Math.sin(YK.dd/hl*Math.PI))*SGW.hop}
+-ykDraw(x,Y,AW,R,sc,stX,ek);if(GD&&stX!=null)ykDoorFx(x,GD,stX-sc+Y.pos.door[0]*tw,Y.pos.door[2]*H,(Y.pos.door[1]-Y.pos.door[0])*tw,(Y.pos.door[3]-Y.pos.door[2])*H,AW);
++he.dataset.sc=Math.round(sc);ykDraw(x,Y,AW,R,sc,stX,ek);if(GD&&stX!=null)ykDoorFx(x,GD,stX-sc+Y.pos.door[0]*tw,Y.pos.door[2]*H,(Y.pos.door[1]-Y.pos.door[0])*tw,(Y.pos.door[3]-Y.pos.door[2])*H,AW);
+ const sh=GD&&GD.sh?[(Math.random()-.5)*GD.sh*2,(Math.random()-.5)*GD.sh*2]:null;c.style.transform=sh?`translate(${sh[0]}px,${sh[1]}px)`:'';if(sh){hx+=sh[0];fy+=sh[1]}
+ // キャラ: 右向き、足の高さ pos.gy
+ const w=YKW.hw*hs,ih=he.naturalWidth?w*he.naturalHeight/he.naturalWidth:w;he.style.visibility='';he.style.width=w+'px';he.style.left=hx-w/2+'px';he.style.top=fy-ih-hy+'px';he.style.transform='scaleX('+fl+')';he.style.opacity=op;const bl=$('ykbl');if(!bl.hidden){bl.style.left=Math.max(6,hx-YKW.hw/2)+'px';bl.style.bottom=H-(fy-ih)+12+'px'}
+@@ -4310,8 +4329,8 @@
+ if(!e.el){if(e.k=='foe'&&!e.en)e.en=dfoe();e.el=document.createElement('div');e.el.className='dobj';if(e.k=='box'&&e.gold==null)e.gold=Math.random()<DGOLD();e.el.innerHTML=e.k=='foe'?esv(e.en,2):dpx(e.k=='box'&&e.gold?'gbox':e.k);ob.appendChild(e.el)}
+ put(e.el,X);e.el.style.zIndex=1400;keep.add(e.el)});
+ // 1〜4階のボス: 階段の手前の道に左向きで立つ(勝つと消える)
+-if(ek=='stairs'&&stX!=null&&!YK.cl&&YK.bd!=DG.fl){let b=ob.querySelector('.ykbo');if(!b){b=document.createElement('div');b.className='dobj ykbo';b.innerHTML=esv(dbe(),2);ob.appendChild(b)}const B=YKW.hw*YKW.bs;
+-b.style.left=stX-sc+st0-YKW.bg-B/2+'px';b.style.top=gy-B+'px';b.style.width=b.style.height=B+'px';b.style.zIndex=1400;keep.add(b)}
++if(ek=='stairs'&&stX!=null&&!YK.cl&&YK.bd!=DG.fl){let b=ob.querySelector('.ykbo');if(!b){b=document.createElement('div');b.className='dobj ykbo';b.innerHTML=esv(dbe(),2);ob.appendChild(b)}const bc=eChr(dbe()),B=Math.round(YKW.hw*((bc&&bc.sx)||1)*([.85,.85,1.05,1.25,1.45,1.65][bc&&bc.g!=null?bc.g:5])),BH=Math.round(B*(bc&&bc.w?bc.h/bc.w:1)),bi=b.querySelector('img');if(bi)bi.style.cssText+=';width:100%;height:100%;max-width:none;object-fit:contain';
++b.style.left=stX-sc+st0-YKW.bg-B/2+'px';b.style.top=gy-BH+'px';b.style.width=B+'px';b.style.height=BH+'px';b.style.zIndex=1400;keep.add(b)}
+ [...ob.children].forEach(el=>{if(!keep.has(el))el.remove()});put($('dev'),fx);
+ return true}
+ // 1〜4階のボスに勝ったあと: ボスが消えて、キャラが階段の1段目まで歩いてのぼる(のぼりきると暗転したまま次の階へ。YK.bc=暗転を残す)
+@@ -4678,18 +4697,69 @@
+ <div class="emb">${clockSvg()}</div>
+ <div class="hr"><div class="pill"><em>👟</em><b>${S.steps.toLocaleString()}</b><button class="plus" onclick="setTab('ts')" aria-label="歩数を足す">+</button></div><div class="pill"><em>🔷</em><b>${S.pts}</b><button class="plus" onclick="setTab('st')" aria-label="ステータス">+</button></div><button class="pill cn" onclick="shopOpen()" aria-label="ショップ"><em>🪙</em><b>${(S.coin||0).toLocaleString()}</b></button></div></div>
+ <div class="stage${SKY?' '+SKY:''}"><canvas class="hbg" data-t="${SKY||'day'}"></canvas>${DEC?dcZones(SW):''}${dcHtml(0,SW)}<div class="petw${ZZ?' sleep':S.stage&&!FDO&&!PLY?' roam':''}${PL.c}${tkHtml()?' tkon':''}" style="animation-delay:-${(Date.now()-RO)%16000}ms${PL.s}"><canvas class="psh"></canvas><div class="pet">${pet(S.stage,ZZ)}</div>${ZZ?'<div class="zzz"><i>Z</i><i>z</i><i>z</i></div>':''}${ndHtml(ZZ)}${tkHtml()}</div>${dcHtml(1,SW)}
+-${S.cr?`${[12,78,24,66].slice(0,S.cr.po).map(x=>`<span class="poo" style="left:${x}%">💩</span>`).join('')}<div class="care${S.stage?'':' off'}"><button onclick="fdOpen()" aria-label="ごはん"${ZZ?' class="dis"':FDO?' class="on"':''}>🍙<small>${'❤'.repeat(S.cr.hu)+'♡'.repeat(4-S.cr.hu)}</small></button><button onclick="clean()" aria-label="そうじ">🧹${S.cr.po?`<i class="bd">${S.cr.po}</i>`:''}</button><button onclick="AU.sfx('open');itHome()" aria-label="持ち物">🎒</button></div>`:''}${cbAmt()?`<button class="cbn" onclick="cbGet()" aria-label="歩数ボーナス">🎁<small>+${cbAmt()}</small></button>`:''}<div class="info">${infoHtml()}</div>${tab?'':fdHtml()}</div>
++${S.cr?`${[12,78,24,66].slice(0,S.cr.po).map(x=>`<span class="poo" style="left:${x}%">${window.POOIMG?`<img src="${POOIMG}" alt="うんち">`:'💩'}</span>`).join('')}<div class="care${S.stage?'':' off'}"><button onclick="fdOpen()" aria-label="ごはん"${ZZ?' class="dis"':FDO?' class="on"':''}>🍙<small>${'❤'.repeat(S.cr.hu)+'♡'.repeat(4-S.cr.hu)}</small></button><button onclick="clean()" aria-label="そうじ">🧹${S.cr.po?`<i class="bd">${S.cr.po}</i>`:''}</button><button onclick="AU.sfx('open');itHome()" aria-label="持ち物">🎒</button></div>`:''}${cbAmt()?`<button class="cbn" onclick="cbGet()" aria-label="歩数ボーナス">🎁<small>+${cbAmt()}</small></button>`:''}<div class="info">${infoHtml()}</div>${tab?'':fdHtml()}</div>
+ ${tab=='tr'?mapHtml():tab?`<div class="sheet"><div class="sh"><div class="tt"><i>${TTI[tab]}</i><b>${ttl}</b></div><button class="x" onclick="setTab('${tab}')" aria-label="閉じる">×</button></div>${pf}<div class="sb${fx=='swap'?' swap':''}">${p}</div></div>`:''}
+ ${DEC?dcBar()+dcTray():''}<div class="foot"${DEC?' hidden':''}>${[[null,'🏠','ホーム',0,'goHome()'],['st',FC?`<img class="fti" src="${FC.u}" alt="">`:'🥚','ステータス',spCan()],['tr','🗺️','おでかけ',tkCan()],['ga',FG?`<img class="fti" src="${FG}" alt="">`:'🎰','ガチャ',0,'gaOpen()'],['ts','⚙️','設定',0]].map(t=>`<button data-t="${t[0]||'home'}" aria-pressed="${tab==t[0]}" onclick="${t[4]||`setTab('${t[0]}')`}"><span>${t[1]}</span>${t[2]}${bd(t[3])}</button>`).join('')}</div>`;
+ {const sg=app.querySelector('.stage'),om=app.querySelector('.omap'),hd=app.querySelector('.hud');if(om&&hd)om.style.top=hd.offsetHeight+'px';if(om)twCam();const tsh=tab=='st'&&app.querySelector('.sheet'),rt=om?om.getBoundingClientRect().bottom-48:tsh?tsh.getBoundingClientRect().top+6:sg?sg.getBoundingClientRect().top+16:0;if(rt)document.documentElement.style.setProperty('--sndt',rt+'px')}
+ hbg();requestAnimationFrame(ndPos);const nb=document.querySelector('.sb');if(nb&&!fx)nb.scrollTop=sc;if(fx=='open')setTimeout(()=>app.classList.remove('fx-open'),340);fx=null;hot=null;if(MQ){MQ=0;setTimeout(()=>emote('sad',{lock:1}),400)}}
+-setInterval(()=>{const n=Date.now(),t=((n-RO)%16000)/16000,mv=t<.38||(t>=.5&&t<.88),f=1+Math.floor(n/120)%8;document.querySelectorAll('.petw.roam .pm,.petw.plgo .pm,.dsc:not(.stop) .dpet .pm').forEach(e=>{const q=+e.dataset.s;if(!(SPN[q]>1))return;const w=e.closest('.petw')?mv:true;e.style.backgroundPositionX=((w?f:0)/(SPN[q]-1)*100)+'%'})},120);
++setInterval(()=>{const n=Date.now(),t=((n-RO)%16000)/16000,mv=WKM,f=1+Math.floor(n/120)%8;document.querySelectorAll('.petw.roam .pm,.petw.plgo .pm,.dsc:not(.stop) .dpet .pm').forEach(e=>{const q=+e.dataset.s;if(!(SPN[q]>1))return;const w=e.closest('.petw')?mv:true;e.style.backgroundPositionX=((w?f:0)/(SPN[q]-1)*100)+'%'})},120);
++
++/* ---- 新しい絵のポーズ切り替え(c.p があるキャラだけ) ---- */
++let HDC;function poseTick(){if(!window.SPR)return;if(!HDC){const hd=Object.values(SPR).flat().filter(c=>c.hd),set=new Set(hd.flatMap(c=>[c.u,c.z,...Object.values(c.p||{})])),SX=new Map(hd.flatMap(c=>[c.u,c.z,...Object.values(c.p||{})].map(u=>[u,c.sx||1])));HDC={set,SX,DET:new Map(hd.filter(c=>c.p).map(c=>[c.u,c.p.determined]))}}const{set,SX,DET}=HDC;document.querySelectorAll('#esp img').forEach(e=>{const d=DET.get(e.getAttribute('src'));if(d)e.setAttribute('src',d)});
++document.querySelectorAll('img').forEach(e=>{if(set.has(e.getAttribute('src')))e.style.imageRendering='auto'});
++// 町・すごろく・横スクロールの子: 新しい絵は余白のぶん少し大きくする
++const DK=[.85,.85,1.05,1.25,1.45,1.65][(chr()||{}).g??S.stage]||1;// ダンジョン: 段階ごとの大きさ(たまご〜究極体)
++document.querySelectorAll('#ykh,#twme img,#sgme').forEach(e=>{const x=SX.get(e.getAttribute('src'));if(e.id=='ykh'){e.style.scale=String(((x||1)*DK).toFixed(3));e.style.transformOrigin='50% 100%'}else if(e.id=='sgme')e.style.width=x?(11*x).toFixed(1)+'%':'';else{e.style.scale=x?String(x):'';e.style.transformOrigin='50% 100%'}});
++document.querySelectorAll('.tpet img.pm').forEach(e=>{const h=set.has(e.getAttribute('src'));e.style.scale=h?Math.max(1,Math.min(1.3,124/(e.offsetWidth||1))).toFixed(2):'';// ジムの拡大は1.3倍。横長は幅124pxまで(左にはみ出さない)
++e.style.transformOrigin='50% 100%'});
++const c=chr();if(!c||!c.p)return;const n=Date.now(),t=((n-RO)%16000)/16000,mv=WKM,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,run=rm?'':n/300%2<1?'run1':'run2',mine=new Set([c.u,...Object.values(c.p)]);
++document.querySelectorAll('img.pm:not(.zs)').forEach(e=>{if(!mine.has(e.getAttribute('src'))||e.closest('.lfp,#esp'))return;const w=e.closest('.petw');let p='';
++if(w)p=w.classList.contains('emo')?w.dataset.pose||'':w.classList.contains('plgo')||(w.classList.contains('roam')&&!w.classList.contains('eat')&&mv)?run:'';
++else if(e.closest('.dpet'))p=e.closest('.dsc.stop')?'':run;
++else if(e.closest('#psp'))p='determined';else if(e.closest('.tpet'))p=GYH||n-GYU<400?'determined':'';
++const u=c.p[p]||c.u;if(e.getAttribute('src')!==u)e.setAttribute('src',u)});
++// 町・すごろく・横スクロール: 位置やはね方が変わっている間は走る
++document.querySelectorAll('#ykh,#twme img,#sgme').forEach(e=>{if(!mine.has(e.getAttribute('src')))return;const q=e.closest('#twme')||e,k=q.style.left+q.style.top+(q.dataset.sc||'');if(e._k!==k){if(e._k!=null)e._t=n;e._k=k}const u=c.p[n-(e._t||0)<250?run:'']||c.u;if(e.getAttribute('src')!==u)e.setAttribute('src',u)})}
++setInterval(poseTick,100);
++let GYH=0,GYU=0;// ジム: ボタン(画面の操作部分)を押している間と、離してから0.4秒はやる気
++addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#gyc,#gys')){GYH=1;poseTick()}},true);
++['pointerup','pointercancel','blur'].forEach(t=>addEventListener(t,()=>{if(GYH){GYH=0;GYU=Date.now()}},true));
++function tryHd(k){if(k)setChr(k)}
++
++/* ---- ホームの奥行き(試作): PZ 0=今の位置、1=草原の奥、-0.2=少し手前。奥ほど小さく(最小6割) ---- */
++let PZ=0,PZT=0,PZL=0,PZN=0;
++var WKT=(Date.now()-RO)%20000,WKM=true;// 横の歩き(20秒で1往復)。画面の端の近くまで使う
++function decoDepth(){const w=document.querySelector('.stage .petw');if(!w)return;const base=w.offsetTop+w.offsetHeight,feet=base-(PZ>0?PZ*95:PZ*100);
++w.style.zIndex=2;w.style.pointerEvents='none';const pe=w.querySelector('.pet');if(pe)pe.style.pointerEvents=DEC?'':'auto';
++w.parentNode.querySelectorAll(':scope>.dco').forEach(e=>{const o=S.deco&&S.deco.pl[+e.dataset.n],b=e.offsetTop+e.offsetHeight+(o&&o.dz||0),d=Math.max(0,Math.min(1,(base-b)/95)),z=b>feet+2?'3':'1',k=(1-.4*d).toFixed(3);
++if(e.style.zIndex!==z)e.style.zIndex=z;if(e.style.scale!==k){e.style.transformOrigin='50% 100%';e.style.scale=k}if(+e.dataset.n<0)e.style.pointerEvents='none'})}
++/* ---- ホームの背景の絵(地平線は、キャラの足もとより128px上) ---- */
++function homeBg(st,c,T){const B=window.HOMEBG;if(!B)return;let e=st.querySelector(':scope>.hbg2');if(!e){e=document.createElement('div');c.after(e)}
++const k=Math.max(st.clientWidth/B.w,(st.clientHeight-220)/B.hz,220/(B.h-B.hz));c.style.visibility='hidden';
++e.className='hbg2'+(T==1?' eve':T==2?' night':'');e.style.height=(B.h*k).toFixed(1)+'px';e.style.bottom=`calc(var(--abot) + 140px - var(--pdn) - ${((B.h-B.hz)*k).toFixed(1)}px)`;
++if(e.dataset.k!==k.toFixed(3)){e.dataset.k=k.toFixed(3);e.style.backgroundImage=`url(${B.u})`;e.style.backgroundSize=(B.w*k).toFixed(1)+'px '+(B.h*k).toFixed(1)+'px'}}
++function walkApply(){const w=document.querySelector('.stage .petw');if(!w)return;const pm=w.querySelector('.pm'),on=w.classList.contains('roam')&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
++if(!on){if(w.dataset.wk){delete w.dataset.wk;w.style.animation=w.style.transform='';if(pm)pm.style.animation=pm.style.transform=''}return}
++const t=WKT/20000,f=t<.38?1-2*t/.38:t<.5?-1:t<.88?-1+2*(t-.5)/.38:1,cw=pm?pm.getBoundingClientRect().width:0,A=Math.max(0,(w.clientWidth-cw)/2-8);
++w.dataset.wk=1;w.style.animation='none';w.style.transform=`translateX(${(f*A).toFixed(1)}px)`;if(pm){pm.style.animation='none';pm.style.transform=`scaleX(${t<.5?1:-1})`}}
++function depthApply(){const tr=document.querySelector('.dctray');if(tr&&!tr.dataset.r){tr.dataset.r=1;tr.scrollLeft=DCSX}walkApply();decoDepth();const w=document.querySelector('.stage .petw');if(!w)return;const s=(1-.4*PZ).toFixed(3),dy=(-(PZ>0?PZ*95:PZ*100)).toFixed(1)+'px',e=w.querySelector('.pet'),h=w.querySelector('.psh');
++if(e){e.style.translate='0 '+dy;e.style.scale=s;e.style.transformOrigin='50% 100%'}
++if(h){h.style.translate='0 '+dy;h.style.scale=s;h.style.transformOrigin='0% 100%'}}
++function depthTick(now){requestAnimationFrame(depthTick);const dt=Math.min(.1,Math.max(0,(now-PZL)/1000));PZL=now;const w=document.querySelector('.stage .petw');if(!w)return;
++const c=w.classList,free=c.contains('roam')&&!c.contains('eat')&&!tab&&!matchMedia('(prefers-reduced-motion:reduce)').matches,hold=c.contains('emo')||c.contains('pat')||c.contains('nope')||c.contains('tkon'),o=PZ,pt=WKT;
++if(!hold)WKT=(WKT+dt*1000)%20000;const u=WKT/20000,mv=u<.38||(u>=.5&&u<.88);WKM=mv&&!hold;
++const it=PLY&&c.contains('ply')||PLY&&c.contains('plgo')?w.parentNode.querySelector(`:scope>.dco[data-n="${PLY.n}"]`):null;
++if(it){const tz=Math.max(-.2,Math.min(1,(w.offsetTop+w.offsetHeight-it.offsetTop-it.offsetHeight)/95-.05));PZ+=Math.max(-.8*dt,Math.min(.8*dt,tz-PZ))}
++else if(!free)PZ-=Math.sign(PZ)*Math.min(Math.abs(PZ),1.5*dt);// ごはん・遊び・ねる等は、いつもの位置に戻る
++else if(!hold&&mv){if(Math.abs(PZT-PZ)<.02)PZT=Math.random()*1.2-.2;PZ+=Math.max(-.14*dt,Math.min(.14*dt,PZT-PZ))}
++depthApply();if((o!==PZ||pt!==WKT)&&now-PZN>150&&w.querySelector('.ndb')){PZN=now;ndPos()}}
++new MutationObserver(depthApply).observe(document.documentElement,{childList:true,subtree:true});requestAnimationFrame(depthTick);
+ 
+ /* ---- 気持ちの動き(喜ぶ/攻撃/ガッカリ): 立ち絵を動かしてエフェクトを出す ---- */
+ function pxs(rows,cols,k){const h=rows.length,w=rows[0].length;let r='';rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!='.')r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${cols[ch]}"/>`}));return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w*k}" height="${h*k}" shape-rendering="crispEdges">${r}</svg>`}
+ const EFX={heart:pxs(['.oo.oo.','ohhrrro','orrrrro','.orrro.','..oro..','...o...'],{o:'#7a1630',h:'#ffb3c4',r:'#ef4b6e'},4),star:pxs(['..y..','..y..','yyWyy','..y..','..y..'],{y:'#ffd23f',W:'#fff8d6'},4),drop:pxs(['..b..','.bwb.','bbwbb','bbbbb','.bbb.'],{b:'#6fb6ff',w:'#e6f4ff'},3),gloom:pxs(['b','b','b','.','b','b','b','b'],{b:'#3d5fa8'},4),star2:pxs(['...y...','...y...','..yWy..','yyWWWyy','..yWy..','...y...','...y...'],{y:'#ffd23f',W:'#fffbe6'},5)};
+ function emote(kind,o){o=o||{};const w=document.querySelector('.petw'),p=w&&w.querySelector('.pet');if(!w||!p||w.classList.contains('sleep'))return Promise.resolve();
+-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,lk=o.lock&&!CB;if(lk)CB=1;w.classList.add('emo');
++const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,lk=o.lock&&!CB;if(lk)CB=1;w.classList.add('emo');w.dataset.pose=kind=='joy'?'happy':kind=='sad'?'sad':'';poseTick();
+ const W=w.getBoundingClientRect(),P=(p.querySelector('.pm')||p).getBoundingClientRect(),cx=P.left-W.left+P.width/2,top=P.top-W.top;
+ const fx=(html,x,y,fr,op)=>{const d=document.createElement('div');d.className='efx';d.innerHTML=html;d.style.left=x+'px';d.style.top=y+'px';w.appendChild(d);const a=d.animate(fr,Object.assign({duration:900,easing:'ease-out',fill:'forwards'},op));a.onfinish=()=>d.remove()};
+ let T=0;
+@@ -4703,7 +4773,7 @@
+  if(!rm){for(let i=0;i<4;i++)fx(EFX.gloom,P.left-W.left+P.width*(.25+i*.17),top-6,[{opacity:0,transform:'translateY(-10px)'},{opacity:.85,transform:'translateY(0)',offset:.25},{opacity:.85,transform:'translateY(4px)',offset:.75},{opacity:0,transform:'translateY(8px)'}],{duration:T,easing:'linear',delay:i*80});
+   setTimeout(()=>fx(EFX.drop,P.left-W.left+P.width*.78,top+P.height*.18,[{opacity:0,transform:'translateY(0)'},{opacity:1,transform:'translateY(4px)',offset:.2},{opacity:1,transform:'translateY(26px)',offset:.85},{opacity:0,transform:'translateY(32px)'}],{duration:1300,easing:'ease-in'}),300);
+   setTimeout(()=>fx('<b class="sigh">…</b>',P.left-W.left-8,top+P.height*.3,[{opacity:0,transform:'translate(0,0)'},{opacity:1,transform:'translate(-10px,-6px)',offset:.3},{opacity:0,transform:'translate(-24px,-18px)'}],{duration:1400}),500)}}
+-return new Promise(r=>setTimeout(()=>{w.classList.remove('emo');if(lk){CB=0;render()}r()},T+(rm?0:300)))}
++return new Promise(r=>setTimeout(()=>{w.classList.remove('emo');poseTick();if(lk){CB=0;render()}r()},T+(rm?0:300)))}
+ tick();setInterval(tick,30000);if(!S.type)S.hpk?showHrtPick():showEggPick();else if(!S.name)showName();
+ </script>
+ </body>
