@@ -306,17 +306,17 @@ p{margin:4px 2px 8px;font-size:13px}
 .shq .ico{width:56px;height:56px}.shq small{color:#cfe0ff;font-size:12px}
 .shn{display:flex;align-items:center;gap:14px}.shn b{min-width:64px;text-align:center;font-size:24px}.shn button{width:48px;height:48px;border-radius:50%;font-size:24px;padding:0}
 .omap{position:absolute;left:0;right:0;top:88px;bottom:68px;z-index:3;overflow:hidden;touch-action:none;background:#2f7a2a;container-type:size;animation:fadein .2s}
-.mapb{position:absolute;left:0;top:0;width:max(100cqw,calc(100cqh*360/644));aspect-ratio:360/644;background-size:100% 100%;image-rendering:pixelated;will-change:transform}
+.mapb{position:absolute;left:0;top:0;width:max(100cqw,calc(100cqh*360/644));aspect-ratio:360/644;background-size:100% 100%;will-change:transform}
 .msp{position:absolute;background:none;border:0;padding:0;border-radius:12px;color:#fff}.msp:active{background:rgba(255,255,255,.18)}
 .msp.off .mlb{opacity:.55;filter:grayscale(.7)}
 .mlb{position:absolute;left:50%;display:grid;justify-items:center;padding:2px 9px 3px;border-radius:6px;background:linear-gradient(#c98a4b,#8a5426);border:2px solid #4a2a10;box-shadow:inset 0 1px 0 #f0c890,0 2px 0 #3a1e08;white-space:nowrap;line-height:1.15;pointer-events:none}
 .mlb b{font-size:12px;font-weight:800;-webkit-text-stroke:3px #3a1e08;paint-order:stroke fill}.mlb small{font-size:9px;font-weight:700;color:#ffe9a8}
 .mlb.b{bottom:0;transform:translate(-50%,50%)}.mlb.t{top:0;transform:translate(-50%,-50%)}.mlb.i{bottom:4px;transform:translateX(-50%)}.mlb.c{top:50%;transform:translate(-50%,-50%)}
-.twme{position:absolute;width:12%;display:flex;justify-content:center;align-items:flex-end;font-size:28px;pointer-events:none;z-index:4;will-change:left,top,transform;filter:drop-shadow(0 2px 0 #0008)}.twme img{width:100%;image-rendering:pixelated;animation:mbob 2.6s ease-in-out infinite}.twme.mv img{animation:none}@keyframes mbob{50%{transform:translateY(-4px)}}
+.twme{transform-origin:50% 88%;position:absolute;width:12%;display:flex;justify-content:center;align-items:flex-end;font-size:28px;pointer-events:none;z-index:4;will-change:left,top,transform;filter:drop-shadow(0 2px 0 #0008)}.twme img{width:100%;animation:mbob 2.6s ease-in-out infinite}.twme.mv img{animation:none}@keyframes mbob{50%{transform:translateY(-4px)}}
 .mbag{position:absolute;right:10px;bottom:10px;z-index:5;width:44px;height:44px;border-radius:50%;border:3px solid #ffd23a;background:rgba(8,16,42,.82);font-size:22px;line-height:1;padding:0}
 .twn{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:5;padding:2px 10px;border-radius:10px;background:rgba(8,16,42,.78);color:#ffe9a8;font-size:11px;font-weight:800;pointer-events:none;white-space:nowrap}
 .twa{position:absolute;z-index:5;display:grid;justify-items:center;padding:3px 6px;border:2px solid #ffd23a;border-radius:10px;background:rgba(8,16,42,.72);color:#fff;line-height:1.1}.twa i{font-style:normal;font-size:14px;color:#ffd23a}.twa small{font-size:9px;font-weight:700}
-.twa.N{left:50%;top:28px;transform:translateX(-50%)}.twa.S{left:50%;bottom:10px;transform:translateX(-50%)}.twa.W{left:4px;top:30%}.twa.E{right:4px;top:30%}
+.twa.N{left:50%;top:28px;transform:translateX(-50%)}.twa.S{left:50%;bottom:10px;transform:translateX(-50%)}.twa.W{left:4px;top:50%;transform:translateY(-50%)}.twa.E{right:4px;top:50%;transform:translateY(-50%)}
 .twem{position:relative;width:100%;aspect-ratio:360/644;background:#2f7a2a center/100% 100% no-repeat;image-rendering:pixelated;cursor:crosshair}.twem svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.twem line{stroke:#ff3030;stroke-width:.6;vector-effect:non-scaling-stroke;stroke-width:2}
 .twel{position:absolute;transform:translate(-50%,-150%);font-size:10px;font-weight:400;color:#fff;background:#000a;padding:0 3px;white-space:nowrap;pointer-events:none;z-index:4}
 .twek{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center}.twek small{color:#cfe0ff;font-size:12px}.twek .wd{font-size:12px;padding:4px 6px}.twek .wd.on{box-shadow:inset 0 0 0 2px #6fe07a}
@@ -4463,23 +4463,24 @@ const TTI={st:'📊',tr:'🗺️',ts:'⚙️'};
 const capf=(k,v)=>Math.max(k=='hp'?60:k=='mp'?30:15,Math.ceil(v*1.2/5)*5);
 // おでかけ: 町の地図4枚(townart.js 360x644。TOWNART.center/north/west/east)。施設のタップ範囲は絵に対する%(左・上・幅・高さ)。札の位置 l: b=下はし t=上はし i=中の下 c=まんなか
 // TWM[地図]: n=名前、f=施設 [記号,名前,[左,上,幅,高さ],札,札の横の位置(タップ範囲に対する%。なし=まんなか)]、go=となりの地図 {向き:[地図,その地図のはしの名前]}(向き N=上 W=左 E=右 S=下)
-const TWM={center:{n:'中央の町',f:[['shop','ショップ',[16,17,23,13],'b'],['xc','交換所',[65,11,26,20],'b'],['home','ホーム広場',[31,36,39,21],'b'],['gym','ジム',[39,61,22,15],'b']],go:{N:['north','S'],W:['west','E'],E:['east','W']}},
-north:{n:'北の山',f:[['dg','ダンジョン',[32,28,35,16],'b']],go:{S:['center','N']}},
-west:{n:'西の闘技場',f:[['col','コロッセオ',[20,13,60,32],'i']],go:{E:['center','W']}},
-east:{n:'東の修行の森',f:[['bt','修行場',[41,34,44,20],'b',30]],go:{W:['center','E']}}},
+const TWM={center:{n:'中央の町',ar:4/3,f:[['shop','ショップ',[4,7,42,25],'b'],['xc','交換所',[60,6,37,29],'b'],['home','ホーム広場',[31,35,38,16],'c'],['gym','ジム',[40,60,55,29],'b']],go:{N:['north','S'],W:['west','E'],E:['east','W']}},
+north:{n:'北の山',ar:4/3,z:[95,2.2,66,.65],f:[['dg','ダンジョン',[29,33,42,32],'t']],go:{S:['center','N']}},
+west:{n:'西の闘技場',ar:4/3,f:[['col','コロッセオ',[13,10,74,40],'c']],go:{E:['center','W']}},
+east:{n:'東の修行の森',ar:4/3,f:[['bt','修行場',[14,12,68,36],'c']],go:{W:['center','E']}}},
 TWK=['center','north','west','east'],TWO={shop:()=>shopOpen(),xc:()=>xcOpen(),gym:()=>gymOpen(),dg:()=>dgEntry(),col:()=>clOpen(),bt:()=>trEntry(),home:()=>goHome()},
 TWA={N:'▲',S:'▼',W:'◀',E:'▶'},
-// 道: p=点(曲がり角。絵に対する% [x,y])、e=つながっている点の組 [a,b]、m=名前のついた点(home=広場・施設の入口・N/S/W/E=道のはし)。※4枚とも、実機の位置合わせモード(twEdit)で打った値
-TWP={center:{p:[[50,76.8],[49.7,79.6],[34.3,78.9],[33.1,58.3],[50.3,58.4],[64.4,58],[73,56],[74,52.5],[76.8,46.3],[94.4,45.5],[74.7,38.1],[74.2,33.2],[65.2,34.3],[54.5,33.6],[49.5,31.6],[49.5,16.8],[36.9,33.3],[27.3,31.5],[25.5,44],[5.3,44.3]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[8,10],[10,11],[11,12],[12,13],[13,14],[14,15],[14,16],[16,17],[17,18],[18,19],[18,3]],m:{"gym":0,"home":4,"E":9,"xc":11,"N":15,"shop":17,"W":19}},
-north:{p:[[50,99],[50,56],[50,42]],e:[[0,1],[1,2]],m:{"S":0,"dg":2}},
-west:{p:[[94.7,45.3],[79.3,45.6],[58.1,53.1],[51,53.5],[50.5,46.7]],e:[[0,1],[1,2],[2,3],[3,4]],m:{"E":0,"col":4}},
-east:{p:[[6.8,45.5],[24.5,45.5],[27,56.9],[50.8,58.7],[58.3,54.5]],e:[[0,1],[1,2],[2,3],[3,4]],m:{"W":0,"bt":4}}},
+// 道: p=点(曲がり角。絵に対する% [x,y])、e=つながっている点の組 [a,b]、m=名前のついた点(home=広場・施設の入口・N/S/W/E=道のはし)。※4枚とも、今の絵(3:4)に合わせて打った値。実機で直すときは位置合わせモード(twEdit)
+TWP={center:{p:[[48,36],[65,39],[71,45],[63,51],[49,53],[34,51],[28,45],[36,39],[47,32],[47.5,28],[53,22],[56,15],[52,8],[49,2],[40,33],[33,31],[70,39],[73,36.5],[82,46],[97,46.5],[16,46],[3,46],[33,58],[28,63],[21,69],[17,74.5],[18,81],[25,87],[36,91.5],[47,92],[55,89.5]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[0,8],[8,9],[9,10],[10,11],[11,12],[12,13],[9,14],[14,15],[1,16],[16,17],[2,18],[18,19],[6,20],[20,21],[5,22],[22,23],[23,24],[24,25],[25,26],[26,27],[27,28],[28,29],[29,30]],m:{"home":4,"N":13,"E":19,"W":21,"shop":15,"xc":17,"gym":30}},
+north:{p:[[50,95],[50,80],[50,66]],e:[[0,1],[1,2]],m:{"S":0,"dg":2}},
+west:{p:[[98.4,88.4],[83.3,86.8],[69.4,85.5],[57.9,83.5],[46.3,80.9],[35.9,78.1],[29.9,75.3],[30.7,72.5],[37.6,69.6],[48.6,67.3],[59.6,64.7],[68.9,61.6],[73.8,58.3],[71.8,55.1],[66.0,52.1],[62.5,49.9]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[14,15]],m:{"E":0,"col":15}},
+east:{p:[[1.6,82.9],[12.7,79.4],[24.3,76.6],[34.7,73.4],[42.2,69.9],[44.6,66.4],[42.2,62.7],[35.3,59.2],[27.8,56.0],[23.7,52.5],[24.9,49.9],[33.0,46.4]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11]],m:{"W":0,"bt":11}}},
 // TWW: 歩く速さ(横幅に対する%/秒)、地図がスライドする時間(ミリ秒)。はね方・足音の間かくは すごろくと同じ SGW
 TWW={v:50,sl:450},
-TWPK='walkmon-twp',twNeed=k=>[...TWM[k].f.map(f=>f[0]),...Object.keys(TWM[k].go)],
+TWPK='walkmon-twp6',twNeed=k=>[...TWM[k].f.map(f=>f[0]),...Object.keys(TWM[k].go)],
 twSaved=()=>{try{return JSON.parse(localStorage.getItem(TWPK)||'{}')||{}}catch(e){return{}}},
 twP=k=>{const s=twSaved()[k];return s&&Array.isArray(s.p)&&Array.isArray(s.e)&&s.m&&twNeed(k).every(n=>s.p[s.m[n]])?s:TWP[k]},
-twD=(a,b)=>Math.hypot(b[0]-a[0],(b[1]-a[1])*644/360);
+twA=m=>TWM[m].ar||644/360,
+twD=(a,b)=>Math.hypot(b[0]-a[0],(b[1]-a[1])*twA(TW?TW.m:'center'));
 // TW: 今の地図 m、いる位置 pos、最後に通った点 last、これから通る点 q、行き先 goal({k:施設} か {d:向き})
 let TW=null;
 function twReset(){const D=twP('center');TW={m:'center',last:D.m.home,pos:D.p[D.m.home].slice(),q:[],goal:null,fl:1,raf:0,sl:0,sw:0}}
@@ -4487,12 +4488,13 @@ function twReset(){const D=twP('center');TW={m:'center',last:D.m.home,pos:D.p[D.
 function twRoute(D,st,t){const n=D.p.length,d=Array(n).fill(1/0),pr=Array(n).fill(-1),dn=Array(n).fill(0),adj=D.p.map(()=>[]);D.e.forEach(([a,b])=>{if(D.p[a]&&D.p[b]){adj[a].push(b);adj[b].push(a)}});
 st.forEach(([i,v])=>{if(v<d[i])d[i]=v});for(;;){let u=-1;for(let i=0;i<n;i++)if(!dn[i]&&d[i]<1/0&&(u<0||d[i]<d[u]))u=i;if(u<0||u==t)break;dn[u]=1;adj[u].forEach(w=>{const v=d[u]+twD(D.p[u],D.p[w]);if(v<d[w]){d[w]=v;pr[w]=u}})}
 if(d[t]==1/0)return null;const r=[];for(let i=t;i>=0;i=pr[i])r.unshift(i);return r}
+function twZ(y){const z=TWM[TW.m].z;if(!z)return 1;const t=Math.max(0,Math.min(1,(z[0]-y)/(z[0]-z[2])));return z[1]/(1+t*(z[1]/z[3]-1))}
 function mapHtml(){if(!TW)twReset();const M=TWM[TW.m];
 return`<div class="omap" id="twv" onpointerdown="twPd(event)" onpointerup="twPu(event)">${twBoard()}<div class="twn">${M.n}</div>${Object.keys(M.go).map(d=>`<button class="twa ${d}" data-d="${d}" onclick="twEdge('${d}')" aria-label="${TWM[M.go[d][0]].n}へ"><i>${TWA[d]}</i><small>${TWM[M.go[d][0]].n}</small></button>`).join('')}<button class="mbag" onclick="AU.sfx('open');itHome()" aria-label="持ち物">🎒</button></div>`}
 function twBoard(){const eg=S.stage<1,c=chr(),g=dgCont(),M=TWM[TW.m],sub={bt:'第'+(S.wins+1)+'戦',dg:'第'+(g?g.fl:1)+'階層'};
-return`<div class="mapb" id="twb" style="background-image:url(${window.TOWNART?TOWNART[TW.m]:''})">${M.f.map(([k,n,[l,t,w,h],lp,lx])=>{const off=eg&&k!='shop'&&k!='xc'&&k!='home',sm=off?'たまごが孵ったら':sub[k]||'';
+return`<div class="mapb" id="twb" style="width:max(100cqw,calc(100cqh/${twA(TW.m)}));aspect-ratio:${1/twA(TW.m)};background-image:url(${window.TOWNART?TOWNART[TW.m]:''})">${M.f.map(([k,n,[l,t,w,h],lp,lx])=>{const off=eg&&k!='shop'&&k!='xc'&&k!='home',sm=off?'たまごが孵ったら':sub[k]||'';
 return`<button class="msp${off?' off':''}" data-m="${k}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%" onclick="twTap('${k}')" aria-label="${n}"><span class="mlb ${lp}"${lx!=null?` style="left:${lx}%"`:''}><b>${n}</b>${sm?`<small>${sm}</small>`:''}</span></button>`}).join('')}
-<span class="twme" id="twme" style="left:${TW.pos[0]}%;top:${TW.pos[1]}%;transform:translate(-50%,-88%) scaleX(${TW.fl})">${c?`<img src="${c.u}" alt="${c.n}">`:'🥚'}</span></div>`}
+<span class="twme" id="twme" style="left:${TW.pos[0]}%;top:${TW.pos[1]}%;transform:translate(-50%,-88%) scale(${TW.fl*twZ(TW.pos[1])},${twZ(TW.pos[1])})">${c?`<img src="${c.u}" alt="${c.n}">`:'🥚'}</span></div>`}
 // 地図を動かして、キャラが見えるようにする(地図が画面より大きいとき)
 function twCam(b){const v=$('twv');b=b||$('twb');if(!v||!b||!TW)return;const W=b.offsetWidth,H=b.offsetHeight,vw=v.clientWidth,vh=v.clientHeight,cl=(a,m)=>Math.max(0,Math.min(m,a));
 b.style.left=-cl(TW.pos[0]/100*W-vw/2,W-vw)+'px';b.style.top=-cl(TW.pos[1]/100*H-vh*.55,H-vh)+'px'}
@@ -4507,10 +4509,10 @@ function twTo(t,goal){const D=twP(TW.m);if(t==null||!D.p[t])return;const st=TW.q
 if(!TW.q.length&&r.length==1){TW.goal=goal;return twArrive()}TW.q=r[0]==TW.last&&!TW.q.length?r.slice(1):r;TW.goal=goal;if(!TW.raf){TW.dd=0;TW.st=-1;TW.t0=0;TW.raf=requestAnimationFrame(twFrame)}}
 // 1こま歩く。1歩ごとにはね(SGW.hop)、進む向きで左右を変え、足音を鳴らす
 function twFrame(now){if(!TW)return;const e=$('twme');if(!e||tab!='tr'){TW.raf=0;TW.q=[];TW.pos=twP(TW.m).p[TW.last].slice();return}
-const dt=TW.t0?Math.min(.1,(now-TW.t0)/1000):0;TW.t0=now;let mv=dt*TWW.v;const D=twP(TW.m);
+const dt=TW.t0?Math.min(.1,(now-TW.t0)/1000):0;TW.t0=now;let mv=dt*TWW.v*Math.min(1.4,Math.sqrt(twZ(TW.pos[1])));const D=twP(TW.m);
 while(mv>0&&TW.q.length){const p=D.p[TW.q[0]],l=twD(TW.pos,p),dx=p[0]-TW.pos[0];if(Math.abs(dx)>.3)TW.fl=dx>0?-1:1;if(l<=mv){TW.pos=p.slice();TW.last=TW.q.shift();mv-=l;TW.dd+=l}else{const k=mv/l;TW.pos=[TW.pos[0]+(p[0]-TW.pos[0])*k,TW.pos[1]+(p[1]-TW.pos[1])*k];TW.dd+=mv;mv=0}}
 const n=Math.floor(TW.dd/SGW.hl),go=TW.q.length>0;if(go&&n!=TW.st){TW.st=n;AU.sfx('step')}const hy=go?Math.abs(Math.sin(TW.dd/SGW.hl*Math.PI))*SGW.hop:0;
-e.style.left=TW.pos[0]+'%';e.style.top=TW.pos[1]+'%';e.style.transform=`translate(-50%,-88%) translateY(${-hy}px) scaleX(${TW.fl})`;e.classList.toggle('mv',go);twCam();
+e.style.left=TW.pos[0]+'%';e.style.top=TW.pos[1]+'%';e.style.transform=`translate(-50%,-88%) translateY(${-hy*twZ(TW.pos[1])}px) scale(${TW.fl*twZ(TW.pos[1])},${twZ(TW.pos[1])})`;e.classList.toggle('mv',go);twCam();
 if(go)TW.raf=requestAnimationFrame(twFrame);else{TW.raf=0;twArrive()}}
 function twArrive(){const g=TW.goal;TW.goal=null;if(!g)return;if(g.k)return mapGo(g.k);if(g.d)twSlide(g.d)}
 // となりの地図へ: 画面をスライドして、次の地図の来た方向の道のはしに出て止まる(施設をタップしたときだけ歩く)
@@ -4542,7 +4544,7 @@ TWE.copied=t;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.cli
 function tweDraw(){if(!TWE)return;const K=TWK[TWE.i],P=TWE.p,nm={};Object.entries(TWE.m).forEach(([n,i])=>{if(P[i])(nm[i]=nm[i]||[]).push(TWNM[n])});
 const ln=TWE.e.filter(([a,b])=>P[a]&&P[b]).map(([a,b])=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('');
 const h=P.map((q,i)=>`<i class="sgec${i==TWE.cur?' last':''}" style="left:${q[0]}%;top:${q[1]}%"></i>${nm[i]?`<b class="twel" style="left:${q[0]}%;top:${q[1]}%">${nm[i].join('・')}</b>`:''}`).join('');
-$('twew').innerHTML=`<div class="twem" id="twem" onclick="tweTap(event)" style="background-image:url(${window.TOWNART?TOWNART[K]:''})"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${ln}</svg>${h}</div>`;
+$('twew').innerHTML=`<div class="twem" id="twem" onclick="tweTap(event)" style="aspect-ratio:${1/twA(K)};background-image:url(${window.TOWNART?TOWNART[K]:''})"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${ln}</svg>${h}</div>`;
 $('twen').textContent=TWM[K].n;$('twel').disabled=TWE.i<=0;$('twer').disabled=TWE.i>=TWK.length-1;
 $('twek').innerHTML='<small>ここは入口:</small>'+twNeed(K).map(n=>`<button class="wd${P[TWE.m[n]]?' on':''}" data-n="${n}" onclick="tweMark('${n}')"${TWE.cur<0?' disabled':''}>${TWNM[n]}</button>`).join('');
 const k=twNeed(K).filter(n=>P[TWE.m[n]]).length;$('twes').textContent=`曲がり角 ${P.length}・入口の印 ${k}/${twNeed(K).length}${twSaved()[K]?'・保存した値':''}`;$('tweu').disabled=!TWE.h.length}
