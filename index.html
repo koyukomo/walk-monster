@@ -1187,13 +1187,13 @@ background:repeating-linear-gradient(180deg,var(--w2) 0 5px,var(--w1) 5px 6px,va
 clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
 .wd.au{--w0:#5a3400;--w1:#c88a10;--w2:#f0b828;--w3:#ffd84a;color:#4a2400;text-shadow:0 1px 0 #fff6}
 .wd:disabled{filter:grayscale(1) brightness(.6)}.wd:active:not(:disabled){transform:translateY(2px)}
-.sgw{flex:1;min-height:0;overflow-y:auto;margin:0 -14px;overscroll-behavior:contain;touch-action:pan-y}
+.sgw{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin:0 -14px;overscroll-behavior:contain;touch-action:pan-y}
 .sgm{position:relative;width:100%;aspect-ratio:3/4;background:#0a0a14 center/100% 100% no-repeat;image-rendering:pixelated}
 .sgld{position:absolute;inset:40% 0 auto;text-align:center;color:#cfe0ff}
 .sgt{position:absolute;left:3%;top:1.5%;display:grid;text-align:left;padding:6px 12px;min-height:0;z-index:3}.sgt b{font-weight:400;font-size:16px}.sgt small{font-size:12px;color:#ffe9a8}
-.sgd{position:absolute;width:1.4%;aspect-ratio:1;transform:translate(-50%,-50%);background:#4a4a5a;box-shadow:0 0 0 1px #0a0a14;z-index:1}
-.sgd.on{background:#ffe56a;box-shadow:0 0 0 1px #5a3400,0 0 5px #ffd23a}
-.sgp{position:absolute;width:9%;padding:0;border:0;background:none;transform:translate(-50%,-50%);z-index:2;line-height:0}.sgp img{width:100%;image-rendering:pixelated;display:block}
+.sgd{position:absolute;width:2%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#fff,#9cc4e8 45%,#3c5a86);box-shadow:0 0 0 1px #0a1224b0,0 1px 3px #000a;z-index:1}
+.sgd.on{background:radial-gradient(circle at 35% 30%,#fff,#ffe36a 45%,#e08a00);box-shadow:0 0 0 1px #5a3400,0 0 7px 2px #ffd23a}
+.sgp{position:absolute;width:10.5%;padding:0;border:0;background:none;transform:translate(-50%,-46%);z-index:2;line-height:0}.sgp img{width:100%;display:block}
 .sgp:disabled{opacity:1}.sgp.sel img{filter:drop-shadow(0 0 4px #fff) brightness(1.15);animation:sgb .8s ease-in-out infinite alternate}
 @keyframes sgb{to{transform:translateY(-3px)}}
 .sgg{position:absolute;width:24%;transform:translate(-50%,-92%);image-rendering:pixelated;pointer-events:none;z-index:2}.sgg.sh{filter:brightness(0);opacity:.85}
@@ -1201,7 +1201,10 @@ clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(10
 .sgs{padding:8px 10px;background:#2a1606;box-shadow:inset 0 0 0 3px #a86c30;clip-path:polygon(0 6px,6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px))}
 .sgs p{margin:0 0 6px;text-align:center;color:#fff3d8}.sgs p b{display:block;font-weight:400;font-size:16px;color:#ffe9a8}.sgs p small{font-size:12px}.sgs .g2c{gap:8px}
 .sgn{display:flex;align-items:center;gap:8px}.sgn .wd{width:56px}#sgdt{flex:1;display:flex;justify-content:center;gap:5px}#sgdt i{width:8px;height:8px;background:#5a4a3a;box-shadow:0 0 0 1px #1a0e04}#sgdt i.on{background:#ffd23a;box-shadow:0 0 0 1px #5a3400,0 0 5px #ffd23a}
-.sgx{width:100%}
+.sgn .wd.sgx{width:100%;min-height:36px;padding:4px 10px}.sgc{flex:1;display:flex;flex-direction:column;gap:6px}.sgn .wd#sgl,.sgn .wd#sgr{align-self:stretch}
+#osg{container-type:inline-size}#osg .sgw{flex:100 1 0;max-height:calc((100cqw + 28px)*1.18);container-type:size}
+.sgm.sq{width:clamp(100cqw,100cqh,118cqw);margin-left:calc((100cqw - clamp(100cqw,100cqh,118cqw))/2)}.sgm.sq .sgt{left:calc((clamp(100cqw,100cqh,118cqw) - 100cqw)/2 + 8px)}
+#osg .sgs{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}#osg .sgs .sgok{flex:1;min-height:56px;max-height:84px;font-size:17px}#osg .sgn .wd{min-height:58px}#osg .sgn .wd.sgx{min-height:46px}.sgm.sq .sgme{width:13%}
 .sgen{flex:1;text-align:center;font-weight:400;font-size:17px;color:#ffe9a8}.sges{text-align:center;color:#cfe0ff;font-size:12px}
 .sgeb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sgeb .wd{font-size:14px;padding:6px 4px}#sgem{cursor:crosshair}
 .sgec{position:absolute;width:2.2%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:#ff3030;box-shadow:0 0 0 1px #fff,0 0 4px #000;z-index:3;pointer-events:none}.sgec.last{background:#ff9a30;width:3%}
@@ -1596,6 +1599,25 @@ html[data-ty=rob] :is(.pet,.tpet,.dpet,#psp) .pm{filter:grayscale(.75) brightnes
 .hbg2.eve::after{display:block;background:linear-gradient(#8a6ad0,#ff9a52 55%,#d8a070);mix-blend-mode:multiply;opacity:.75}
 .hbg2.night::after{display:block;background:linear-gradient(#101a5a,#27357a 55%,#2a3a6a);mix-blend-mode:multiply;opacity:.9}
 .hbg2.night::before{display:block;z-index:1;background:radial-gradient(circle at 20% 24%,#fff6d0 0 16px,rgba(255,240,180,.25) 17px 26px,transparent 34px),radial-gradient(circle,#fff 0 1px,transparent 2px) 0 0/97px 83px,radial-gradient(circle,#dfe6ff 0 1px,transparent 2px) 41px 29px/131px 119px,radial-gradient(circle,#fff 0 .8px,transparent 1.8px) 17px 57px/71px 149px;-webkit-mask:linear-gradient(#000 38%,transparent 50%);mask:linear-gradient(#000 38%,transparent 50%)}
+
+/* すごろくの画面: ホームと同じ紺紫+金の枠 */
+#osg{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:700}
+#osg h2.sgh{margin:0 -14px;padding:10px 0;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:18px;color:#fff;text-shadow:0 2px 0 #140a30;background:linear-gradient(#35235f,#170f33);border-bottom:3px solid #e8b84a;box-shadow:0 2px 0 #7a551c}
+#osg .sgw{margin-top:-6px}
+#osg .wd{clip-path:none;font-family:inherit;font-weight:700;color:#fff;text-shadow:0 1px 2px #000a;border:2px solid #f2c75c;border-radius:14px;background:linear-gradient(#2c3a78,#141c46);box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 #0006}
+#osg .wd::before,#osg .wd::after{content:none}
+#osg .wd:active{transform:translateY(2px);box-shadow:none}
+#osg .wd:disabled{filter:saturate(.3) brightness(.65)}
+#osg .wd.au{background:linear-gradient(#ffe7a0,#f6b93b 55%,#d9901c);border-color:#fff3c4;color:#4a2400;text-shadow:0 1px 0 #fff8;font-family:"Dela Gothic One",sans-serif;font-weight:400}
+#osg .sgt{left:calc((clamp(100cqw,100cqh,118cqw) - 100cqw)/2 + 8px);top:10px;border-radius:999px;padding:5px 16px;background:#0f1538e6}
+#osg .sgt b{font-family:"Dela Gothic One",sans-serif;font-size:15px}
+#osg .sgt small{color:#ffd86a}
+#osg .sgs{clip-path:none;border:2px solid #f2c75c;border-radius:18px;background:linear-gradient(#2e2158,#161033);box-shadow:inset 0 1px 0 #ffffff30,0 3px 0 #0006;padding:10px 12px}
+#osg .sgs p{color:#fff}#osg .sgs p b{font-family:"Dela Gothic One",sans-serif;font-size:17px;color:#ffe08a}#osg .sgs p small{color:#cfd6ff}
+#osg .sgn .wd#sgl,#osg .sgn .wd#sgr{border-radius:999px;align-self:center;width:58px;height:58px;padding:0;color:#ffd86a;font-size:18px}
+#osg .sgn .wd.sgx{border-radius:999px}
+#osg #sgdt i{border-radius:50%;background:#3a3470;box-shadow:0 0 0 1px #0a0820}
+#osg #sgdt i.on{background:#ffd23a;box-shadow:0 0 0 1px #7a4a00,0 0 6px #ffd23a}
 </style>
 </head>
 <body>
@@ -1615,6 +1637,7 @@ html[data-ty=rob] :is(.pet,.tpet,.dpet,#psp) .pm{filter:grayscale(.75) brightnes
 <script src="shopart.js"></script>
 <script src="gemart.js"></script>
 <script src="decoart.js"></script><script src="decohd.js"></script><script src="decohd2.js"></script><script src="decohd3.js"></script><script src="decoicon.js"></script>
+<script src="sgui.js"></script>
 <script src="guardart.js"></script><script src="guardhd.js"></script>
 <script src="attrmark.js"></script>
 <script src="gachaart.js"></script>
@@ -2986,7 +3009,7 @@ const DGCK=5,dgMaxF=()=>Math.min(DFL.max,(S.dgCk||0)+1);
 // 板と点の位置(背景の絵に対する%、[x,y])。p=1〜5階の板(階段を登りきってすぐの床。5階=守護者の祭壇)、w=その階の板から次の階の板までに通る点(床の上→階段の段のまん中→上の階)
 // ※10枚とも、実機の位置合わせモード(sgEdit)で打った値
 const SGP={
-water:{p:[[19.1,92.8],[80.3,73.6],[19.9,57.2],[84.6,37.3],[37.3,18.3]],w:[[[31.3,93.8],[45.7,93.8],[56.1,95.0],[75.5,93.8],[88.8,86.4],[88.3,77.7]],[[60.6,74.1],[34.3,74.4],[29.5,75.2],[21.4,70.3],[11.6,66.7],[13.6,58.0]],[[36.4,57.0],[49.7,57.0],[60.6,56.8],[72.2,56.6],[81.3,50.0],[88.3,49.1]],[[71.0,34.1],[53.2,28.8],[38.3,35.0],[28.0,34.1],[20.5,28.8],[11.1,26.3],[22.2,16.7]]]},
+water:{p:[[23.9,90.5],[77.1,73.9],[23.4,57.4],[76.2,40.8],[52.0,22.7]],w:[[[41.0,90.6],[62.5,90.5],[75.4,90.0],[85.7,83.8],[84.2,81.1],[83.5,75.8]],[[62.5,73.9],[43.9,73.8],[27.5,73.4],[17.1,67.0],[12.7,65.6],[16.1,58.8]],[[41.0,57.4],[55.7,57.1],[68.4,57.1],[75.4,57.1],[85.2,51.0],[85.9,48.6],[83.0,43.0]],[[69.5,40.8],[64.0,38.4],[58.6,37.7],[52.7,38.7],[48.6,40.8],[37.1,40.8],[26.6,40.6],[17.1,33.8],[12.2,32.4],[16.1,25.6],[26.4,24.1],[41.0,24.0]]]},
 wind:{p:[[29.5,91.3],[66.9,72.9],[31.8,57.5],[66.9,35.0],[36.3,20.5]],w:[[[40.7,92.2],[55.6,92.8],[65.7,93.2],[78.7,83.3],[71.0,74.4]],[[48.9,73.9],[33.5,74.6],[19.9,65.2]],[[43.9,57.2],[55.6,57.8],[64.9,57.4],[77.0,50.2],[72.4,38.6]],[[38.3,34.2],[27.2,21.2],[21.7,24.4]]]},
 fire:{p:[[30.1,90.2],[68.9,72.5],[29.3,58.5],[76.5,38.1],[37.3,21.0]],w:[[[39.1,92.6],[51.0,93.8],[60.4,93.4],[67.6,91.7],[76.7,84.8],[78.7,83.0],[72.9,73.9]],[[57.3,73.9],[43.1,75.6],[31.8,74.1],[20.2,65.7]],[[42.9,57.2],[52.2,58.3],[61.4,58.9],[67.1,57.8],[76.0,50.2],[73.2,43.0]],[[73.9,35.0],[67.6,34.2],[52.0,36.6],[38.8,35.0],[27.2,29.2],[21.2,23.6]]]},
 earth:{p:[[28.7,90.2],[68.9,72.3],[29.0,57.4],[70.5,38.8],[35.4,21.0]],w:[[[39.4,92.0],[48.2,94.1],[57.3,94.7],[65.4,91.7],[71.0,88.3],[77.5,84.2],[74.5,77.1]],[[56.8,73.9],[39.9,73.1],[32.0,72.5],[21.7,66.9]],[[39.1,56.3],[45.7,56.8],[54.0,58.0],[65.9,57.8],[77.7,50.3]],[[59.0,37.7],[49.7,38.1],[38.3,37.8],[30.1,36.9],[32.5,31.6],[20.2,23.5]]]},
@@ -2998,16 +3021,15 @@ arena:{p:[[30.3,91.9],[70.7,73.9],[30.3,56.6],[70.7,41.4],[37.5,29.4]],w:[[[42.6
 king:{p:[[29.8,91.7],[70.5,73.5],[29.8,56.8],[69.4,41.9],[37.0,29.2]],w:[[[44.9,92.6],[55.6,93.8],[67.9,93.0],[80.3,83.9],[74.7,74.1]],[[61.8,72.9],[51.3,74.1],[37.6,74.4],[32.8,73.6],[22.4,67.0]],[[39.9,57.8],[54.3,57.2],[63.6,58.5],[78.7,49.1],[72.7,41.4]],[[54.5,41.9],[38.6,41.9],[33.8,41.3],[23.2,35.2],[29.0,29.5]]]}},
 SGK=['water','wind','fire','earth','thunder','light','dark','star','arena','king'],
 // 点の間かく(横幅に対する%)と、板のまわりで点を置かない長さ
-SGD={gap:3,pad:6},
+SGD={gap:5.6,pad:6},
 // 板のドット絵(横長の楕円。上の面+側面+ふち+光)。色: 金=今の階層、水色=クリア、灰色=まだ
 SGC={gold:['#4a2a00','#a8700c','#ffcf3a','#fff4b0'],blue:['#06304a','#2486b0','#6fe0ff','#e0fbff'],gray:['#1a1a22','#4a4a56','#7c7c88','#a8a8b4']},
-sgPlate=k=>{const P=SGC[k],W=24,H=8,T=3;let s='';const el=(cx,cy,rx,ry,c,dy)=>{for(let y=0;y<H;y++){const d=(y+.5-H/2)/ry;if(Math.abs(d)>=1)continue;const h=Math.round(rx*Math.sqrt(1-d*d));if(h>0)s+=`<rect x="${cx-h}" y="${y+dy}" width="${h*2}" height="1" fill="${c}"/>`}};
-const L=(dy,c)=>{el(W/2+1,0,W/2+1,H/2+1,P[0],dy);el(W/2+1,0,W/2,H/2,c,dy+1)};L(T,P[1]);for(let i=1;i<T;i++)el(W/2+1,0,W/2,H/2,P[1],1+i);L(0,P[2]);el(W/2-3,0,W/4,H/4.2,P[3],1);
-return'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W+2} ${H+T+2}" shape-rendering="crispEdges">${s}</svg>`)};
+sgPlate=k=>{if(window.SGUI)return SGUI[k];const C={gold:['#fff6c2','#ffcf3a','#8a5200','#ffdf6a'],blue:['#e2fbff','#35c4ee','#0b4f78','#8fe6ff'],gray:['#e9e9f0','#8d8fa3','#3b3d4e','#b9bbcc']}[k];
+return'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="192" height="104" viewBox="0 0 96 52"><defs><radialGradient id="t" cx=".5" cy=".38" r=".62"><stop offset="0" stop-color="${C[0]}"/><stop offset=".55" stop-color="${C[1]}"/><stop offset="1" stop-color="${C[2]}"/></radialGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a6f86"/><stop offset="1" stop-color="#1c1e2c"/></linearGradient></defs><ellipse cx="48" cy="31" rx="46" ry="19" fill="#05060c" opacity=".45"/><path d="M4 22v8c0 10 20 17 44 17s44-7 44-17v-8z" fill="url(#s)" stroke="#10111a" stroke-width="2"/><ellipse cx="48" cy="22" rx="44" ry="18" fill="#c9ccdc" stroke="#10111a" stroke-width="2"/><ellipse cx="48" cy="22" rx="36" ry="13.5" fill="url(#t)" stroke="${C[2]}" stroke-width="2"/><ellipse cx="48" cy="22" rx="24" ry="8.5" fill="none" stroke="${C[3]}" stroke-width="2" stroke-dasharray="7 5"/><ellipse cx="40" cy="17" rx="12" ry="3.5" fill="#fff" opacity=".55"/></svg>`)};
 let SG=null,SGLD=0;
 // ---- すごろくの位置合わせ(テストメニュー): 絵をタップした順に曲がり角を置き、「ここは板」で板の印をつける。保存は localStorage(SGPK)。すごろくは保存した値を SGP より優先して使う
 // 形は SGP と同じ: p=板5つ、w[i]=板 i と板 i+1 のあいだの曲がり角。最初の板より前・最後の板より後の角は使わない
-const SGPK='walkmon-sgp',sgSaved=()=>{try{return JSON.parse(localStorage.getItem(SGPK)||'{}')||{}}catch(e){return{}}},sgP=k=>{const s=sgSaved()[k];return s&&s.p&&s.p.length==5&&s.w&&s.w.length==4?s:SGP[k]};
+const SGPK='walkmon-sgp2',sgSaved=()=>{try{return JSON.parse(localStorage.getItem(SGPK)||'{}')||{}}catch(e){return{}}},sgP=k=>{const s=sgSaved()[k];return s&&s.p&&s.p.length==5&&s.w&&s.w.length==4?s:SGP[k]};
 let SGE=null;
 const sgeFrom=D=>{const o=[];D.p.forEach((p,i)=>{o.push([p[0],p[1],1]);if(i<4)D.w[i].forEach(q=>o.push([q[0],q[1],0]))});return o},
 sgeTo=L=>{const ix=L.map((q,i)=>q[2]?i:-1).filter(i=>i>=0);if(ix.length!=5)return null;const r=q=>[q[0],q[1]];return{p:ix.map(i=>r(L[i])),w:[0,1,2,3].map(j=>L.slice(ix[j]+1,ix[j+1]).map(r))}},
@@ -3024,10 +3046,10 @@ function sgeSave(){const D=sgeTo(SGE.L);if(!D)return toast('板を5つ置いて�
 function sgeCopy(){const D=sgeTo(SGE.L);if(!D)return toast('板を5つ置いてからコピーしてね');const t=sgeLine(SGK[SGE.a],D),ok=()=>{AU.sfx('ok');toast('コピーしました')},fb=()=>{const e=document.createElement('textarea');e.value=t;document.body.appendChild(e);e.select();try{document.execCommand('copy');ok()}catch(x){toast('コピーできませんでした')}e.remove()};
 SGE.copied=t;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
 function sgeDraw(){if(!SGE)return;const a=SGE.a,K=SGK[a],L=SGE.L,art=window.DGMAPART&&DGMAPART[K];let h='',seg=[],n=0;
-const flush=()=>{if(seg.length>1)sgDots(seg).forEach(([x,y])=>{h+=`<i class="sgd" style="left:${x}%;top:${y}%"></i>`})};
+const flush=()=>{if(seg.length>1)sgDots(seg,sgA(K)).forEach(([x,y])=>{h+=`<i class="sgd" style="left:${x}%;top:${y}%"></i>`})};
 L.forEach(q=>{seg.push(q);if(q[2]){flush();seg=[q]}});flush();
 L.forEach((q,i)=>{if(q[2]){n++;h+=`<span class="sgp sgep" style="left:${q[0]}%;top:${q[1]}%"><img src="${sgPlate('gold')}" alt=""><b>${n}</b></span>`}h+=`<i class="sgec${i==L.length-1?' last':''}" style="left:${q[0]}%;top:${q[1]}%"></i>`});
-$('sgew').innerHTML=`<div class="sgm" id="sgem" onclick="sgeTap(event)"${art?` style="background-image:url(${art})"`:''}>${art?'':'<p class="sgld">読み込み中…</p>'}${h}</div>`;
+$('sgew').innerHTML=`<div class="sgm" id="sgem" onclick="sgeTap(event)" style="${sgA(K)==1?'aspect-ratio:1;image-rendering:auto;':''}${art?`background-image:url(${art})`:''}">${art?'':'<p class="sgld">読み込み中…</p>'}${h}</div>`;
 $('sgen').textContent=DPAL[a+1].n;$('sgel').disabled=a<=0;$('sger').disabled=a>=SGK.length-1;$('sges').textContent=`板 ${n}/5・曲がり角 ${L.length}${sgSaved()[K]?'・保存した値':''}`;$('sgeu').disabled=!SGE.h.length;$('sgep').disabled=!L.length||n>=5&&!L[L.length-1][2]}
 function sgLoad(){if(SGLD||window.DGMAPART)return;SGLD=1;const e=document.createElement('script');e.src='dgmapart.js';e.onload=()=>{if(BK)bkDraw();if(SG&&!$('osg').hidden)sgDraw();if(SGE&&!$('osge').hidden)sgeDraw()};e.onerror=()=>{SGLD=0};document.head.appendChild(e)}
 // 各階層の状態: cur=今の階層(金)、clr=クリア(水色)、ok=押せる(第1〜dgMaxF()階層と今の階層)
@@ -3036,10 +3058,12 @@ return{C,M,g,clr:f=>end||f<=(S.dgCk||0)||!!C&&f<C,ok:f=>f<=M||f==C,fr:f=>f!=C?1:
 // すごろく: キャラ(SG.f=立っている階層=選んだ階層)を ◀▶ で1マスずつ歩かせる。画面(エリア)はキャラのいるエリアに自動で切り替わる
 // SGW: 1マスを歩く時間(ミリ秒)、扉を出入りする時間、はねる高さ(px)・はねる間かく(横幅に対する%)
 const SGW={ms:700,door:450,hop:0,hl:2.6};
-function sgOpen(){sgLoad();const n=dgNext(),f=n?n.fl:DFL.max;SG={f,a:Math.ceil(f/DFL.area)-1,q:0,busy:0};AU.sfx('open');$('osg').innerHTML=`<h2 class="sgh">階層を選ぶ</h2><div class="sgw" id="sgw"></div><div class="sgs" id="sgs"></div><div class="sgn"><button class="wd" id="sgl" onclick="sgMove(-1)" aria-label="下の階層へ">◀</button><span id="sgdt"></span><button class="wd" id="sgr" onclick="sgMove(1)" aria-label="上の階層へ">▶</button></div><button class="wd sgx" onclick="sgBack()">もどる</button>`;view('osg');sgDraw()}
+function sgOpen(){sgLoad();const n=dgNext(),f=n?n.fl:DFL.max;SG={f,a:Math.ceil(f/DFL.area)-1,q:0,busy:0};AU.sfx('open');$('osg').innerHTML=`<h2 class="sgh">階層を選ぶ</h2><div class="sgw" id="sgw"></div><div class="sgs" id="sgs"></div><div class="sgn"><button class="wd" id="sgl" onclick="sgMove(-1)" aria-label="下の階層へ">◀</button><div class="sgc"><span id="sgdt"></span><button class="wd sgx" onclick="sgBack()">もどる</button></div><button class="wd" id="sgr" onclick="sgMove(1)" aria-label="上の階層へ">▶</button></div>`;view('osg');sgDraw()}
 function sgBack(){if(SG&&SG.busy)return;SG=null;dgEntry('今日はどこまで行く?ワン!')}
 // 折れ線の上に、等間かくで点を置く(縦横の比 3:4 で距離をはかる)。戻り値: [[x,y],...]
-function sgDots(pts){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],(pts[i][1]-pts[i-1][1])*4/3));const T=L[L.length-1],o=[];
+// 絵の縦横(高さ/幅)。water は正方形の新しい絵
+const sgA=K=>K=='water'?1:4/3;
+function sgDots(pts,ar=4/3){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],(pts[i][1]-pts[i-1][1])*ar));const T=L[L.length-1],o=[];
 for(let d=SGD.pad;d<=T-SGD.pad+.01;d+=SGD.gap){let i=1;while(i<L.length-1&&L[i]<d)i++;const k=(d-L[i-1])/(L[i]-L[i-1]||1);o.push([pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k])}return o}
 // キャラの立つ位置(5階は守護者の左どなり)、上の扉・1階の扉の位置
 const sgD=f=>sgP(SGK[Math.ceil(f/DFL.area)-1]),sgSt=f=>{const i=(f-1)%DFL.area,[x,y]=sgD(f).p[i];return i==4?[x-12,y]:[x,y]},
@@ -3048,17 +3072,17 @@ sgDoor=(f,top)=>{const p=sgD(f).p;return top?[50,p[4][1]-7]:[p[0][0]-13,p[0][1]-
 function sgNext(d){const I=sgInfo();for(let f=SG.f+d;f>=1&&f<=DFL.max;f+=d)if(I.ok(f))return f;return 0}
 function sgBtn(){if(!SG)return;$('sgl').disabled=SG.busy||!sgNext(-1);$('sgr').disabled=SG.busy||!sgNext(1)}
 function sgDraw(){if(!SG)return;const a=SG.a,K=SGK[a],D=sgP(K),I=sgInfo(),f0=a*DFL.area+1,P=DPAL[a+1],ga=GUA[f0+4],c=chr(),art=window.DGMAPART&&DGMAPART[K];let h='';
-for(let i=0;i<4;i++){const f=f0+i,ds=sgDots([D.p[i],...D.w[i],D.p[i+1]]),fr=I.fr(f),lit=I.clr(f)||f==I.C?Math.round(ds.length*fr):0;
-ds.forEach(([x,y],j)=>{h+=`<i class="sgd${j<lit?' on':''}" style="left:${x}%;top:${y}%"></i>`})}
+for(let i=0;i<4;i++){const f=f0+i,ds=sgDots([D.p[i],...D.w[i],D.p[i+1]],sgA(K)),fr=I.fr(f),lit=I.clr(f)||f==I.C?Math.round(ds.length*fr):0;
+ds.forEach(([x,y],j)=>{h+=`<i class="sgd${j<lit?' on':''}${I.clr(f)?' clr':''}" style="left:${x}%;top:${y}%"></i>`})}
 const gd=(S.dgCk||0)>=f0+4,G=ga&&window.GUARDART&&GUARDART[ga.k];
 if(G){const[x,y]=D.p[4];h+=`<img class="sgg${gd?'':' sh'}" src="${G.u}" alt="${gd?G.n:'???'}" style="left:${x}%;top:${y}%">`}
-D.p.forEach(([x,y],i)=>{const f=f0+i,k=f==I.C?'gold':I.clr(f)?'blue':'gray',ok=I.ok(f);h+=`<button class="sgp${SG.f==f?' sel':''}" data-f="${f}" style="left:${x}%;top:${y}%"${ok?` onclick="sgPick(${f})"`:' disabled'} aria-label="第${f}階層"><img src="${sgPlate(k)}" alt=""></button>`});
+D.p.forEach(([x,y],i)=>{const f=f0+i,k=f==I.C?'gold':I.clr(f)?'blue':'gray',ok=I.ok(f);h+=`<button class="sgp${SG.f==f?' sel':''}" data-k="${k}" data-f="${f}" style="left:${x}%;top:${y}%"${ok?` onclick="sgPick(${f})"`:' disabled'} aria-label="第${f}階層"><img src="${sgPlate(k)}" alt=""></button>`});
 const me=Math.ceil(SG.f/DFL.area)-1==a?sgSt(SG.f):null;
 if(c)h+=`<img class="sgme" id="sgme" src="${c.u}" alt="${c.n}" style="left:${me?me[0]:50}%;top:${me?me[1]:50}%${me?'':';opacity:0'}">`;
-$('sgw').innerHTML=`<div class="sgm"${art?` style="background-image:url(${art})"`:''}>${art?'':'<p class="sgld">読み込み中…</p>'}<div class="sgt wd"><b>${P.n}</b><small>第${f0}〜${f0+4}階層</small></div>${h}</div>`;
+$('sgw').innerHTML=`<div class="sgm${sgA(K)==1?' sq':''}" style="${sgA(K)==1?'aspect-ratio:1;image-rendering:auto;':''}${art?`background-image:url(${art})`:''}">${art?'':'<p class="sgld">読み込み中…</p>'}<div class="sgt wd"><b>${P.n}</b><small>第${f0}〜${f0+4}階層</small></div>${h}</div>`;
 AU.depth(a+1);$('sgdt').innerHTML=SGK.map((_,i)=>`<i class="${i==a?'on':''}"></i>`).join('');sgBtn();sgSel();const e=$('sgme');if(e&&me&&!SG.busy)e.scrollIntoView({block:'nearest'})}
 // キャラを折れ線 pts の上で歩かせる(ms ミリ秒)。1歩ごとに小さくはね、進む向きで左右の向きを変え、足音を鳴らす。op=[はじめ,おわり]の透明度
-function sgAnim(pts,ms,op){return new Promise(res=>{const e=$('sgme');if(!e||!SG)return res();const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],(pts[i][1]-pts[i-1][1])*4/3));
+function sgAnim(pts,ms,op){return new Promise(res=>{const e=$('sgme');if(!e||!SG)return res();const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],(pts[i][1]-pts[i-1][1])*sgA(SGK[SG.a])));
 const T=L[L.length-1]||1,t0=performance.now();let st=-1,fl=1;
 const fr=now=>{if(!SG||!e.isConnected)return res();const k=Math.min(1,(now-t0)/ms),d=k*T;let i=1;while(i<L.length-1&&L[i]<d)i++;const u=(d-L[i-1])/(L[i]-L[i-1]||1),
 x=pts[i-1][0]+(pts[i][0]-pts[i-1][0])*u,y=pts[i-1][1]+(pts[i][1]-pts[i-1][1])*u,dx=pts[i][0]-pts[i-1][0],n=Math.floor(d/SGW.hl);if(Math.abs(dx)>.3)fl=dx>0?-1:1;

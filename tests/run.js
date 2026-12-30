@@ -984,7 +984,7 @@ async function mapCheck(browser) {
   const pts = [[30, 90, 1], [60, 92, 0], [75, 72, 1], [20, 56, 1], [80, 40, 0], [76, 36, 1], [50, 17, 1]];
   for (const [x, y, pl] of pts) { await page.evaluate(y => { const w = $('sgew'); w.scrollTop = $('sgem').offsetHeight * y / 100 - w.clientHeight / 2; }, y); const m = await page.locator('#sgem').boundingBox(); await page.mouse.click(m.x + m.width * x / 100, m.y + m.height * y / 100); if (pl) await page.click('#sgep'); }
   const E = await page.evaluate(async () => { const r = { n: document.querySelectorAll('#osge .sgec').length, s: $('sges').textContent }; $('sgesv').click();
-    r.sv = JSON.parse(localStorage.getItem('walkmon-sgp') || '{}').water; S.dg = null; S.dgCk = 0; save(); sgOpen(); await new Promise(z => setTimeout(z, 200));
+    r.sv = JSON.parse(localStorage.getItem('walkmon-sgp2') || '{}').water; S.dg = null; S.dgCk = 0; save(); sgOpen(); await new Promise(z => setTimeout(z, 200));
     const b = $('osg').querySelector('.sgp[data-f="1"]'); r.pl = [parseFloat(b.style.left), parseFloat(b.style.top)]; r.w1 = sgP('water').w[0].length; $('ov').hidden = true; SG = null; return r; });
   add('設定: すごろくの位置合わせ(タップで角が増え、保存した値がすごろくに使われる)', n0 == 0 && E.n == 7 && /板 5\/5/.test(E.s) && E.sv && E.sv.p.length == 5 && Math.abs(E.pl[0] - 30) < .6 && Math.abs(E.pl[1] - 90) < .6 && E.pl[0] == E.sv.p[0][0] && E.w1 == 1,
     `全部消す → ${n0}個、タップ7回 → ${E.n}個「${E.s}」、保存 → 第1階層の板 ${E.pl.join(',')}%(保存 ${E.sv ? E.sv.p[0].join(',') : 'なし'})`);
@@ -2209,7 +2209,7 @@ async function dgCheck(browser) {
     $('dkgo').click(); await w(200); r.no = DG.fl; clearInterval(DG.iv); DG.run = 0;
     S.dg = null; S.dgCk = 10; save(); dgEntry(); $('dkpk').click(); await w(200); r.first = SG.a; r.ok = [];
     for (let a = 0; a < 10; a++) { SG.a = a; sgDraw(); r.ok.push(...[...$('osg').querySelectorAll('.sgp:not(:disabled)')].map(b => +b.dataset.f)); }
-    r.gold = SG.a = 2; sgDraw(); r.gold = [...$('osg').querySelectorAll('.sgp')].filter(b => /ffcf3a/i.test(decodeURIComponent(b.querySelector('img').src))).map(b => +b.dataset.f);
+    r.gold = SG.a = 2; sgDraw(); r.gold = [...$('osg').querySelectorAll('.sgp')].filter(b => b.dataset.k == 'gold').map(b => +b.dataset.f);
     r.h = Math.min(...[...$('osg').querySelectorAll('.sgn button,.sgx')].map(b => b.getBoundingClientRect().height));
     SG.a = 1; sgDraw(); $('osg').querySelector('.sgp[data-f="10"]').click(); await until(() => !SG.busy && SG.f == 10); r.cf = !!$('sgs').querySelector('#sgok'); $('sgok').click(); await w(300); r.st = { fl: DG.fl, hp: DG.hp == DG.mx, mp: DG.mp == DG.mmx, od: !$('od').hidden }; clearInterval(DG.iv); DG.run = 0; S.dg = null; return r;`, k);
   // すごろくの矢印: ▶で1マス上へ・◀で1マス下へ(エリアをまたぐと画面も切り替わる)。行けない階層(区切り5のときの第7階層)へは進めない
