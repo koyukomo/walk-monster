@@ -4339,12 +4339,12 @@ const GD=YK.g,dk=nf?null:DG.fl%DGCK?'stairs':GUA[DG.fl]?(GD&&GD.op?'door1':'door
 let sc,stX=null,ek=nf?ykFkKey(nf):dk,hx=hc,fy=gy,hs=1,hy=0,op=1,fl=-1;
 if(GD&&GD.st=='room'){const r=ykRoom(x,Y,AW,R,T);he.style.visibility='';const w=YKW.hw,ih=he.naturalWidth?w*he.naturalHeight/he.naturalWidth:w;he.style.width=w+'px';he.style.left=r.hx-w/2+'px';he.style.top=r.fy-ih+'px';he.style.transform='scaleX(-1)';if(!GD.px)he.style.opacity=1;$('dob').innerHTML='';return true}
 const bz=ek=='stairs'?YKW.bd+YKW.bg:0,bw=YK.bw,bu=bw?Math.min(1,(T-bw.t0)/bw.D):0;
-if(DG.bs&&YK.sf==DG.fl){sc=0;ek=null}else if(ek){const Le=ek=='stairs'?hc-st0+bz:/^door/.test(ek)?AW*YKG.dx-dcx:AW/2-(Y.pos.forkL[0]+Y.pos.forkR[0])/2*tw,N=Math.max(1,Math.ceil(((a1-a0)*YKW.px+Le)/step));stX=N*step;sc=(YK.vp-a0)*YKW.px+stX-Le-(a1-a0)*YKW.px+bz*bu}else sc=(YK.vp-a0)*YKW.px;
+if(DG.bs&&YK.sf==DG.fl){sc=0;ek=null}else if(ek){const Le=ek=='stairs'?Math.max(hc-st0,AW-tws)+bz:/^door/.test(ek)?Math.max(AW*YKG.dx-dcx,AW-tws):AW/2-(Y.pos.forkL[0]+Y.pos.forkR[0])/2*tw,N=Math.max(1,Math.ceil(((a1-a0)*YKW.px+Le)/step));stX=N*step;sc=(YK.vp-a0)*YKW.px+stX-Le-(a1-a0)*YKW.px+bz*bu}else sc=(YK.vp-a0)*YKW.px;
 const F=YK.fw;if(F&&F.t0&&ek&&ek!='stairs'){const k=T-F.t0,Lf=stX-sc,ex=F.c=='m'?AW+YKW.hw:Lf+Y.pos[F.c=='l'?'forkL':'forkR'][0]*tw,ey=Y.pos[F.c=='l'?'forkL':'forkR'][1]*H,d1=Math.abs(ex-hc)/YKW.fv*1000,up=F.c=='m'?0:YKW.fu,u=Math.min(1,k/d1),v=Math.min(1,Math.max(0,(k-d1)/Math.max(1,up)));
 hx=hc+(ex-hc)*u;fy=gy+(ey-gy)*v;hs=1-(1-YKW.fs)*v;op=1-v;fl=ex<hc?1:-1;const dd=Math.abs(hx-hc)+(gy-fy)*2,hl=SGW.hl/100*AW,n=Math.floor(dd/hl);if(k<d1+up){if(!rm)hy=Math.abs(Math.sin(dd/hl*Math.PI))*SGW.hop;if(n!=YK.st){YK.st=n;AU.sfx('step')}}else if(F.res){F.res();F.res=null}}
 else if(GD&&stX!=null){const Lf=stX-sc,ex=Lf+dcx,dby=Y.pos.door[3]*H;hx=hc+(ex-hc)*GD.wk;fy=gy+(dby-gy)*GD.in;hs=1-.45*GD.in;op=1-GD.in;if(GD.wk>0&&GD.wk<1&&!rm)hy=Math.abs(Math.sin(GD.wk*6*Math.PI))*SGW.hop}
-else if(YK.cl&&stX!=null){const n=YK.cl.n,k=Math.min(n,(T-YK.cl.t0)/YKW.sp),p=k/n,L0=hc-st0,L1=Math.min(L0,AW*.8-ps[n-1][0]*tws),e=p<.5?2*p*p:1-2*(1-p)*(1-p),tl=L0+(L1-L0)*e;sc=stX-tl;
-const i=Math.min(n-1,Math.floor(k)),u=k>=n?1:k-i,a0=i?[tl+ps[i-1][0]*tws,ps[i-1][1]*H]:[tl+st0,gy],a1=[tl+ps[i][0]*tws,ps[i][1]*H];
+else if(YK.cl&&stX!=null){const n=YK.cl.n,k=Math.min(n,(T-YK.cl.t0)/YKW.sp),p=k/n,tl=Math.max(hc-st0,AW-tws);sc=stX-tl;
+const i=Math.min(n-1,Math.floor(k)),u=k>=n?1:k-i,a0=i?[tl+ps[i-1][0]*tws,ps[i-1][1]*H]:[hc,gy],a1=[tl+ps[i][0]*tws,ps[i][1]*H];
 hx=a0[0]+(a1[0]-a0[0])*u;fy=a0[1]+(a1[1]-a0[1])*u;hy=k>=n?0:Math.sin(Math.PI*u)*YKW.sh;hs=1-(1-YKW.ss)*p}
 else if(bw&&bu<1&&!rm){const dd=bz*bu,hl=SGW.hl/100*AW,n=Math.floor(dd/hl);if(n!=YK.st){YK.st=n;AU.sfx('step')}hy=Math.abs(Math.sin(dd/hl*Math.PI))*SGW.hop}
 else if(wk&&!rm){YK.dd+=(YK.vp-v0)*YKW.px;const hl=SGW.hl/100*AW,n=Math.floor(YK.dd/hl);if(n!=YK.st){YK.st=n;AU.sfx('step')}hy=Math.abs(Math.sin(YK.dd/hl*Math.PI))*SGW.hop}
