@@ -20,6 +20,7 @@
 - `sgui.js` … すごろくの画面の部品の絵(点・板・枠・ボタン。window.SGUI と #osg 向けのCSSを足す)
 - `tests/run.js` … 自動テスト(Playwright)。`npm test` はふだん用(重いテストなし・約2分)、`npm run test:full` は全部。`npm test -- --only dungeon` でグループ指定(home / battle / dungeon / sound / other。カンマで複数)
 - `tests/balance.js` … ダンジョンのバランス測定(`npm run balance`)。`.claude/agents/tester.md` … テスト係サブエージェント
+- `btui.js` … バトル・ダンジョン歩き・リザルトの金枠と水の洞窟のバトル背景(window.BTUI。CSS もここで足す)
 - 外部サーバーへの通信はしない。外部ライブラリを足すときは事前にユーザーに相談する。
 
 ## 作業ルール

@@ -1638,6 +1638,7 @@ html[data-ty=rob] :is(.pet,.tpet,.dpet,#psp) .pm{filter:grayscale(.75) brightnes
 <script src="gemart.js"></script>
 <script src="decoart.js"></script><script src="decohd.js"></script><script src="decohd2.js"></script><script src="decohd3.js"></script><script src="decoicon.js"></script>
 <script src="sgui.js"></script>
+<script src="btui.js"></script>
 <script src="guardart.js"></script><script src="guardhd.js"></script>
 <script src="attrmark.js"></script>
 <script src="gachaart.js"></script>
@@ -2779,13 +2780,18 @@ const AW=a.clientWidth,w=AW*BGZ,h=w*im.naturalHeight/im.naturalWidth,ox=A.left+a
 rx=(VE.r-VE.l)*BGS/2,ry=rx*.28;
 a.style.background=`linear-gradient(rgba(0,0,0,${BGD}),rgba(0,0,0,${BGD})),radial-gradient(${rx.toFixed(1)}px ${ry.toFixed(1)}px at ${ecx.toFixed(1)}px ${eb.toFixed(1)}px,rgba(0,0,0,${BGA}),rgba(0,0,0,${(BGA*.6).toFixed(2)}) 55%,rgba(0,0,0,0)),url("${src}") ${X.toFixed(1)}px ${Y.toFixed(1)}px/${w.toFixed(1)}px ${h.toFixed(1)}px no-repeat,#000`;
 a.dataset.bgi=gr?'gr':'f'+fi;return 1}
+// エリアの背景の絵(btui.js の BTUI.bg)。敵の足もとを絵の岩場の高さに合わせ、枠をすきまなくおおう
+function abgArt(a,A,VE){const B=VE&&window.BTUI&&BTUI.bg[DPAL[dfp().pal].d];if(!B)return 0;const AW=a.clientWidth,AH=a.clientHeight,k=Math.max(AW/B.w,AH/B.h),w=B.w*k,h=B.h*k,eb=VE.b-A.top-a.clientTop,
+Y=Math.min(0,Math.max(AH-h,eb-B.y*h)),rx=(VE.r-VE.l)*BGS/2;
+a.style.background=`radial-gradient(${rx.toFixed(1)}px ${(rx*.28).toFixed(1)}px at ${((VE.l+VE.r)/2-A.left-a.clientLeft).toFixed(1)}px ${eb.toFixed(1)}px,rgba(0,0,0,${BGA}),rgba(0,0,0,${(BGA*.6).toFixed(2)}) 55%,rgba(0,0,0,0)),url("${B.u}") ${((AW-w)/2).toFixed(1)}px ${Y.toFixed(1)}px/${w.toFixed(1)}px ${h.toFixed(1)}px no-repeat,#08202c`;
+a.dataset.bgi='art';return 1}
 function abg(on){const a=$('ar'),c=$('abg');delete a.dataset.bgi;a.classList.toggle('px',!!on);c.hidden=!on;if(!on){a.style.background='';return}
 a.querySelectorAll('.spr img').forEach(i=>{if(!i.complete)i.addEventListener('load',()=>abg(1),{once:true})});
 const W=128,k=a.clientWidth/W;if(!k)return;const H=Math.ceil(a.clientHeight/k),A=a.getBoundingClientRect(),y0=A.top+a.clientTop,row=y=>H-(a.clientHeight-(y-y0))/k,
 VE=vis($('esp')),gy=Math.round(row(VE?VE.b:$('esp').getBoundingClientRect().bottom))+1,T=pxT(),P=PXP[T];
 const g=pxCv(c,W,H,k),{x,px,R}=g;
 // ダンジョン中: その層の洞くつ(ボス戦はボス部屋)
-if(BT.col){a.style.background=window.COLART?`#3a2614 url(${COLART.bg}) center/cover no-repeat`:'#3a2614'}else if(BT.dun&&DG&&abgImg(a,A,VE)){x.clearRect(0,0,W,H);const v=vis($('psp'));if(v)pxShadow(x,((v.l+v.r)/2-A.left-a.clientLeft)/k,row(v.b)-1,Math.max(3,(v.r-v.l)/k*.36));return}
+if(BT.col){a.style.background=window.COLART?`#3a2614 url(${COLART.bg}) center/cover no-repeat`:'#3a2614'}else if(BT.dun&&DG&&(abgArt(a,A,VE)||abgImg(a,A,VE))){x.clearRect(0,0,W,H);const v=vis($('psp'));if(v)pxShadow(x,((v.l+v.r)/2-A.left-a.clientLeft)/k,row(v.b)-1,Math.max(3,(v.r-v.l)/k*.36));return}
 else if(BT.dun&&DG){const Q=DPAL[dfp().pal],bs=!!DG.bs;a.style.background=`rgb(${Q.fog})`;dcave(x,W,H,{P:Q,cam:0,hw:bs?2.6:1.5,ch:bs?2:1.1,end:bs?9:1e9,cy:gy-H*.14,t:0,boss:bs})}else{
 a.style.background=P.sky[4];pxSky(g,W,gy,T,P);
 // 地面: 奥は細かく暗め、手前は大きいドット。しま模様は奥ほど細い(遠近)
