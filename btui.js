@@ -67,4 +67,6 @@ const msg=bd(U.msg,44,'14px'),navy=bd(U.navy,'40 56','16px 22px'),gold=bd(U.gold
 #od.yk .ykab span{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:2px}
 #od.yk .ykab small{width:100%;text-align:center}
 #od.yk .dch #dgn{position:absolute;left:0;right:0;margin:0;background:rgba(8,16,42,.94)}
+#od.yk .ykbar .ykup{flex:none;width:30px;font-style:normal;font-size:10px;font-weight:700;color:#5be07a;text-align:left;white-space:nowrap}
+@media (min-height:700px){#od.yk #dgn>b:not(.dfr),#od.yk #dgn>div{display:none}}
 `;document.head.appendChild(s)})(window.BTUI);
