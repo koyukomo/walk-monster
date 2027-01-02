@@ -60,7 +60,7 @@ const msg=bd(U.msg,44,'14px'),navy=bd(U.navy,'40 56','16px 22px'),gold=bd(U.gold
 #od.yk .ykab small{width:100%;text-align:center}
 #od.yk .dch #dgn{position:absolute;left:0;right:0;margin:0;background:rgba(8,16,42,.94)}
 #od.yk .ykbar .ykup{flex:none;width:30px;font-style:normal;font-size:10px;font-weight:700;color:#5be07a;text-align:left;white-space:nowrap}
-@media (min-height:640px){#od.yk #dgn>b:not(.dfr),#od.yk #dgn>div{display:none}}
+@media (min-height:640px){#od.yk #dgn>b:not(.dfr):has(+div),#od.yk #dgn>div{display:none}}
 #od.yk .ykm{position:absolute;left:10px;right:10px;height:auto;min-height:40px;margin:0;justify-content:center;text-align:center;z-index:2095;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 #od.yk .ykm::after{display:none}
 #od.yk .ykm.on,#od.yk:has(#dch:not([hidden])) .ykm{opacity:1;visibility:visible}
@@ -70,8 +70,8 @@ const msg=bd(U.msg,44,'14px'),navy=bd(U.navy,'40 56','16px 22px'),gold=bd(U.gold
 #od.yk .ykds b{color:#ffe27a;font-size:12px}
 #od.yk .ykm:empty{display:none}
 #od.yk .ykbt:not([hidden]){margin-top:auto;padding-top:6px;height:auto;min-height:58px;justify-content:flex-end}
-#od.yk .ykits{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;align-self:center}
-#od.yk .ykbt .ykit{position:relative;flex:1 0 50px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;${msg};border-image-width:9px;border-width:1px}
+#od.yk .ykits{flex:none;margin-top:auto;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#od.yk .ykits .ykit{color:#fff;padding:0;font-family:inherit;-webkit-tap-highlight-color:transparent;position:relative;flex:1 0 50px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;${msg};border-image-width:9px;border-width:1px}
 #od.yk .ykit i,#od.yk .ykit img,#od.yk .ykit canvas{width:26px;height:26px;image-rendering:pixelated}
 #od.yk .ykit small{font-size:9px;font-weight:700;color:#8dffb0;white-space:nowrap}
 #od.yk .ykit.mp small{color:#8fd4ff}
@@ -97,5 +97,13 @@ const msg=bd(U.msg,44,'14px'),navy=bd(U.navy,'40 56','16px 22px'),gold=bd(U.gold
 #od.yk .ykbt>.ykgo::after,#od.yk .ykbt>.ykmo::before{display:none}
 #od.yk .ykbt>.ykgo svg,#od.yk .ykbt>.ykmo svg,#od.yk .ykbt>.ykbk svg{width:19px;height:19px;margin:0;flex:none;filter:drop-shadow(0 1px 1px #000c)}
 #od.yk .ykbt>.ykbk small{position:static;font:inherit;color:inherit}
-@media (max-height:699px){#od.yk .dsc{height:334px}#od.yk .ykbt:not([hidden]):not(.ykfk){row-gap:4px}#od.yk .ykbt .ykit{height:48px}#od.yk .ykbt>.ykmo,#od.yk .ykbt>.ykgo,#od.yk .ykbt>.ykbk{height:46px}}
+@media (max-height:699px){#od.yk .dsc{height:334px}#od.yk .ykbt:not([hidden]):not(.ykfk){row-gap:4px}#od.yk .ykits .ykit{height:48px}#od.yk .ykbt>.ykmo,#od.yk .ykbt>.ykgo,#od.yk .ykbt>.ykbk{height:46px}}
+#od.yk .ykbt:not([hidden]):not(.ykfk){margin-top:8px}
+#od.yk .ykfk:not([hidden]){margin-top:8px;padding-top:0;height:52px;min-height:52px}
+/* 選択の窓は下の3ボタンの高さに収めて、アイテムを隠さない */
+#od.yk .dch{padding:0;border:0;border-image:none;border-radius:0;background:#0a1730;box-shadow:0 0 0 2px #0a1730}
+#od.yk .dch .dcb{gap:8px}
+#od.yk .dch .dcb button{height:52px;min-height:0;padding:0 2px;font-size:14px;line-height:1.2;border-image-width:12px 16px}
+#od.yk .dch .dcb button small{display:block;font-size:9.5px;margin-top:1px;white-space:nowrap}
+@media (max-height:699px){#od.yk .ykbt:not([hidden]):not(.ykfk){margin-top:4px}#od.yk .ykfk:not([hidden]){margin-top:4px;height:46px;min-height:46px}#od.yk .dch .dcb button{height:46px}}
 `;document.head.appendChild(s)})(window.BTUI);
