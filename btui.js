@@ -78,7 +78,7 @@ const msg=bd(U.msg,44,'14px'),navy=bd(U.navy,'40 56','16px 22px'),gold=bd(U.gold
 #od.yk .ykit.ws small{color:#ffe27a}
 #od.yk .ykit b{position:absolute;right:1px;top:0;min-width:15px;font-size:11px;line-height:15px;border-radius:8px;background:#c9861a;box-shadow:0 0 0 1px #ffe6a0;text-align:center}
 #od.yk .ykit.no{opacity:.4;filter:grayscale(1)}
-@media (min-height:700px){#od.yk .ykbt:not([hidden]):not(.ykfk){flex-wrap:wrap;row-gap:10px;justify-content:center;column-gap:28px}#od.yk .ykits{flex:0 0 100%}}
+@media (min-height:700px){#od.yk .ykbt:not([hidden]):not(.ykfk){flex-wrap:wrap;row-gap:10px;justify-content:center;column-gap:28px}}
 #od.yk button.prs{animation:ykprs .45s ease-out}
 @keyframes ykprs{0%{transform:scale(1)}20%{transform:scale(.84);filter:brightness(1.6) drop-shadow(0 0 10px #ffd66b)}55%{transform:scale(1.1);filter:brightness(1.25) drop-shadow(0 0 6px #ffd66b)}100%{transform:scale(1)}}
 .ykfx{position:fixed;z-index:3000;pointer-events:none;--c:#6dff9c}
