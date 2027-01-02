@@ -3933,10 +3933,11 @@ if(k=='foe'){DG.lb=DG.pg;const st=ev&&ev.st,rc=!st&&ev&&ev.rare?rarePick(DG.fl):
 bfight(e,DG.hp,async(win,inc,php)=>{DG.hp=Math.max(0,php);DG.mp=BT.mp;const g={};for(const x in inc){g[x]=Math.min(DWMAX,Math.max(1,Math.round(inc[x]*derew(DG.fl)*(st?DFS.rew:1))));dadd(x,g[x],1)}if(DG.hp<=0)return dend(0);const it=itDrop(st),ky=rc?rareKey(rc):null,cn=coinAdd(CNF.foe(DG.fl));dsave();await dres(e,g,it,ky,cn);ds.innerHTML='';view('od');dui();dm('撃退した! 🪙+'+cn+(ky&&!ky.dup?' '+rc.n+'のカギ(未確定)':'')+(it?' '+itMsg(it):''));dgo()},DAU,php=>{const rr=BT&&BT.rrun;DG.hp=Math.max(0,php);DG.mp=BT.mp;ds.innerHTML='';view('od');dui();dsave();dm(rr?en.n.replace(/^✨/,'')+'は逃げていった…':'うまく逃げきった!');dgo()},DG.mp);dreveal();return}
 // 分かれ道: 道を選ぶと、先にあるもの(DFW の重み)が分かる。近道は先のイベントを1〜2個飛ばす
 if(k=='frk'){DG.fkCur=ev;ds.innerHTML='';dm('分かれ道だ…');AU.sfx('fork');const yk=ykOn();if(yk)YK.fa=ev;
-const c=yk?await ykFork(ev):await dchoose((ev&&ev.p||['l','m','r']).map(x=>({k:x,t:DFN[x],s:'先は見えない'})),'frk',0,'m');DG.fkCur=null;dm(DFN[c]+'を進んだ…');if(yk&&YK)await ykForkGo(c);else{dfade();await wait(800)}
-const o=dfkPick();DG.fkL=o;
-if(o=='short'){const s=1+(Math.random()<.5?1:0),ah=DG.evs.filter(e=>!e.done);ah.slice(0,s).forEach(e=>e.done=1);const nx=DG.evs.find(e=>!e.done);DG.pg=Math.max(DG.pg,nx?nx.at-DSTEP.pg:dLen()-DSTEP.pg);
-DG.le=DG.pg;dm('近道だった! 先へ進んだ');AU.sfx('jump');dui();dsave();await wait(1500);return dgo()}
+const c=yk?await ykFork(ev):await dchoose((ev&&ev.p||['l','m','r']).map(x=>({k:x,t:DFN[x],s:'先は見えない'})),'frk',0,'m');DG.fkCur=null;const o=dfkPick();DG.fkL=o;let skipped=0;
+const skip=()=>{if(o!='short'||skipped)return;skipped=1;const s=1+(Math.random()<.5?1:0),ah=DG.evs.filter(e=>!e.done);ah.slice(0,s).forEach(e=>e.done=1);const nx=DG.evs.find(e=>!e.done);DG.pg=Math.max(DG.pg,nx?nx.at-DSTEP.pg:dLen()-DSTEP.pg);
+DG.le=DG.pg;if(YK)YK.vp=DG.pg};
+dm(DFN[c]+'を進んだ…');if(yk&&YK)await ykForkGo(c,skip);else{dfade();await wait(800)}
+if(o=='short'){skip();dm('近道だった! 先へ進んだ');AU.sfx('jump');dui();dsave();await wait(1500);return dgo()}
 if(o=='none'){dm('ただの道だった');dsave();await wait(900);return dgo()}
 return devent(o=='foe'?'foe':o=='heal'?(Math.random()<.5?'spr':'shr'):o,o=='foe'?{st:1}:{})}
 // 宝箱: ふつう(70%)と豪華(30%)。開けるとミミックのことがある。中身は回復アイテム(DBOXI)。豪華な宝箱は CHIP.box でチップ。やめれば何も起きない
@@ -4300,8 +4301,8 @@ if(DAU)dchAuto();else if(typeof window.DAUTO=='function')setTimeout(()=>done(win
 function ykFkLine(c){const ty=HKC[S.type]?S.type:'dra';if(S.stage<=1){const L=HKC[ty].hap.split('|');return L[Math.floor(Math.random()*L.length)]}return c=='m'?'このまま行こう！':S.stage==2?'コッチ、イク！':YKFL[S.type]||YKFL.dra}
 function ykSay(t){const e=$('ykbl');if(!t){e.hidden=true;return}e.innerHTML='<i></i><span></span>';e.querySelector('i').textContent=ykNm();e.querySelector('span').textContent=t;e.hidden=false}
 // 選んだ方へ進む: ひとこと → ひだり/みぎ=入口の下まで歩いて小道をのぼる(小さく・うすく)、まっすぐ=右へ歩いて画面の外 → 暗転して「階層名 階-区画」(区画+1)
-async function ykForkGo(c){const F=YK.fw={c,t0:0};ykSay(ykFkLine(c));await wait(YKW.bl);ykSay('');F.t0=performance.now();await new Promise(r=>{F.res=r;setTimeout(r,8000)});
-const f=$('ykf');f.className='ykf';f.style.transition='opacity '+YKW.bk+'ms';f.style.opacity=1;await wait(YKW.bk);if(!YK)return;YK.fa=null;YK.fw=null;ykTitle();await wait(YKW.tt)}
+async function ykForkGo(c,mid){const F=YK.fw={c,t0:0};ykSay(ykFkLine(c));await wait(YKW.bl);ykSay('');F.t0=performance.now();await new Promise(r=>{F.res=r;setTimeout(r,8000)});
+const f=$('ykf');f.className='ykf';f.style.transition='opacity '+YKW.bk+'ms';f.style.opacity=1;await wait(YKW.bk);if(!YK)return;YK.fa=null;YK.fw=null;if(mid)mid();ykTitle();await wait(YKW.tt)}
 // すすむ/とまる(DG.upz=自分で止めた)・もどる(=ひきかえす)・ステータス
 function ykGo(){if(!DG||!DG.run||DCQ)return;if(!DG.pause){if($('dbk').hidden)return;dstop();DG.upz=1;ykMsg('どうする?')}else if(DG.upz){DG.upz=0;dgo();$('ykm').textContent='';YK.wm=1}}
 // 歩く画面のアイテムボタン: 押すとその場で使う。アイコンがキャラまで飛んで、回復した量が浮かぶ

@@ -106,4 +106,11 @@ const msg=bd(U.msg,44,'14px'),navy=bd(U.navy,'40 56','16px 22px'),gold=bd(U.gold
 #od.yk .dch .dcb button{height:52px;min-height:0;padding:0 2px;font-size:14px;line-height:1.2;border-image-width:12px 16px}
 #od.yk .dch .dcb button small{display:block;font-size:9.5px;margin-top:1px;white-space:nowrap}
 @media (max-height:699px){#od.yk .ykbt:not([hidden]):not(.ykfk){margin-top:4px}#od.yk .ykfk:not([hidden]){margin-top:4px;height:46px;min-height:46px}#od.yk .dch .dcb button{height:46px}}
+/* 受付と歩数切れのボタン: 歩く画面と同じ金の縁 */
+#ov :is(#otr,#odn,#osh,#ogy,#oxc,#ocl) .big,#od.yk #dps.big{${navy};color:#ffeab0;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;text-align:center;line-height:1.3;text-shadow:0 2px 2px #000d;min-height:50px;border-image-width:13px 18px}
+#ov :is(#otr,#odn,#osh,#ogy,#oxc,#ocl) .big small,#od.yk #dps.big small{color:#cfe0ff;opacity:1;font-weight:700;text-shadow:0 1px 2px #000}
+#ov :is(#otr,#odn,#osh,#ogy,#oxc,#ocl) .big.ok,#od.yk #dps.big.ok{border-image-source:url(${U.gold});color:#fff;text-shadow:0 1px 2px #3a1c00,0 0 6px #3a1c00;filter:drop-shadow(0 0 7px rgba(255,200,70,.45))}
+#ov :is(#otr,#odn,#osh,#ogy,#oxc,#ocl) .big.ok small,#od.yk #dps.big.ok small{color:#fff}
+#ov :is(#otr,#odn,#osh,#ogy,#oxc,#ocl) .big:disabled,#od.yk #dps.big:disabled{opacity:.45;filter:grayscale(.8)}
+#ov :is(#otr,#odn,#osh,#ogy,#oxc,#ocl) .big:active:not(:disabled),#od.yk #dps.big:active:not(:disabled){transform:scale(.95);filter:brightness(1.4) drop-shadow(0 0 8px #ffd66b)}
 `;document.head.appendChild(s)})(window.BTUI);
