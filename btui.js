@@ -88,4 +88,14 @@ const msg=bd(U.msg,44,'14px'),navy=bd(U.navy,'40 56','16px 22px'),gold=bd(U.gold
 .ykfx.ring{width:90px;height:90px;border-radius:50%;border:4px solid var(--c);box-shadow:0 0 18px var(--c),inset 0 0 18px var(--c)}
 .ykfx.spk{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px var(--c)}
 .ykfx.num{font:900 24px/1 sans-serif;color:var(--c);-webkit-text-stroke:4px #06223a;paint-order:stroke fill;white-space:nowrap}
+#od.yk .ykbt:not([hidden]):not(.ykfk){flex-wrap:wrap;justify-content:center;column-gap:8px;row-gap:8px;margin-top:auto}
+#od.yk .ykbt:not(.ykfk) .ykits{flex:0 0 100%}
+#od.yk .ykbt>.ykmo,#od.yk .ykbt>.ykgo,#od.yk .ykbt>.ykbk{flex:1 1 0;width:auto;height:52px;min-width:0;margin:0;padding:0;position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;${navy};font:900 14px/1 'Zen Maru Gothic',sans-serif;letter-spacing:.06em;color:#ffeab0!important;text-shadow:0 2px 2px #000d}
+#od.yk .ykbt>.ykgo{flex-grow:1.35;font-size:16px;border-image-source:url(${U.gold});color:#fff!important;text-shadow:0 1px 2px #3a1c00,0 0 6px #3a1c00;filter:drop-shadow(0 0 8px rgba(255,200,70,.55))}
+#od.yk .ykbt>.ykgo.stop{border-image-source:url(${U.navy});color:#fff!important;text-shadow:0 0 8px #3cc4ff,0 1px 2px #000;filter:drop-shadow(0 0 9px rgba(70,200,255,.75))}
+#od.yk .ykbt>.ykgo.off{filter:grayscale(.7) brightness(.7)}
+#od.yk .ykbt>.ykgo::after,#od.yk .ykbt>.ykmo::before{display:none}
+#od.yk .ykbt>.ykgo svg,#od.yk .ykbt>.ykmo svg,#od.yk .ykbt>.ykbk svg{width:19px;height:19px;margin:0;flex:none;filter:drop-shadow(0 1px 1px #000c)}
+#od.yk .ykbt>.ykbk small{position:static;font:inherit;color:inherit}
+@media (max-height:699px){#od.yk .dsc{height:334px}#od.yk .ykbt:not([hidden]):not(.ykfk){row-gap:4px}#od.yk .ykbt .ykit{height:48px}#od.yk .ykbt>.ykmo,#od.yk .ykbt>.ykgo,#od.yk .ykbt>.ykbk{height:46px}}
 `;document.head.appendChild(s)})(window.BTUI);

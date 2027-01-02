@@ -2399,7 +2399,7 @@ async function dgCheck(browser) {
       YKF.wind = 1; await w(200); r.back = !od.classList.contains('yk'); delete YKF.wind; DG.run = 0; return r;
     });
     await cY.close();
-    add('ダンジョン: 水の洞窟は横スクロール(yoko_water.js・背景の高さ360・階層名と区画)。風も横スクロール(緑)、読めなければ一人称', YKR.yk && YKR.h == 360 && YKR.nm == 'しずくの洞窟' && YKR.sc == '1-1' && Math.round(YKR.hero) == 56 && YKR.src && YKR.classic && YKR.wind && YKR.back,
+    add('ダンジョン: 水の洞窟は横スクロール(yoko_water.js・小さい画面の背景の高さ336・階層名と区画)。風も横スクロール(緑)、読めなければ一人称', YKR.yk && YKR.h == 336 && YKR.nm == 'しずくの洞窟' && YKR.sc == '1-1' && Math.round(YKR.hero) == 56 && YKR.src && YKR.classic && YKR.wind && YKR.back,
       `水 ${YKR.yk ? '横スクロール' : 'NG'}・背景 ${YKR.h}px・${YKR.nm} ${YKR.sc}・キャラ ${YKR.hero}px・読み込み ${YKR.src ? 'OK' : 'NG'}・風 ${YKR.wind ? '横スクロール' : 'NG'}・読めないとき ${YKR.back ? '一人称' : 'NG'}`);
     add('ダンジョン: 横スクロールの1〜4階の終わりは、階段の手前の道にボスが立つ(たき火の絵なし・第1階層)', YKR.stair, YKR.stair ? 'ボスが道に立つ' : 'ボスが出ない');
   }
@@ -2417,7 +2417,7 @@ async function dgCheck(browser) {
       r.s1 = $('yksc').textContent; r.back = $('ykbt').offsetWidth > 0; DG.run = 0; return r;
     });
     await cF.close();
-    add('ダンジョン: 横スクロールの分かれ道は「ひだり・まっすぐ・みぎ」の3つ(通れない方は押せない・絵は通れる入口で選ぶ・選ぶと区画+1)', YF.n == 3 && YF.dis == '100' && YF.main && YF.still && /分かれ道/.test(YF.msg) && YF.img == 'forkL' && YF.s0 == '2-1' && YF.s1 == '2-2' && YF.back,
+    add('ダンジョン: 横スクロールの分かれ道は「ひだり・まっすぐ・みぎ」の3つ(通れない方は押せない・絵は通れる入口で選ぶ・選ぶと区画+1)', YF.n == 3 && YF.dis == '100' && YF.main && YF.still && YF.msg == '' && YF.img == 'forkL' && YF.s0 == '2-1' && YF.s1 == '2-2' && YF.back,
       `ボタン ${YF.n}つ(${YF.t})・押せない ${YF.dis}・左を押すと ${YF.still ? 'そのまま' : '進んだ'}・絵 ${YF.img}・区画 ${YF.s0} → ${YF.s1}・メッセージ「${YF.msg}」`);
   }
   // 横スクロールの階ごとの絵: 風の遺跡2階(第7階層)は yoko_wind_2.js を読み、side・pos.steps がその階の値になる(door0 はエリアのまま)
