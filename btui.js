@@ -47,4 +47,15 @@ const msg=bd(U.msg,44,'14px'),navy=bd(U.navy,'40 56','16px 22px'),gold=bd(U.gold
 #od.yk .ykrt .yrk{box-shadow:inset 0 1px 3px #000,0 0 0 1.5px #c9a24a,0 0 0 2.5px #3a2408}
 #od.yk .ykrt .yrn{border-color:#d9b25a;box-shadow:0 0 0 1px #3a2408,0 0 6px rgba(255,200,90,.45)}
 #snd.yks{border:0;background:url(${U.round}) center/100% 100% no-repeat;width:42px;height:42px}
+#od.yk .ykb{display:flex;flex-direction:column}
+#od.yk .ykb>*{flex-shrink:0}
+#od.yk .ykx{flex:1 1 0;min-height:0;container-type:size}
+#od.yk #ykxi{display:none;box-sizing:border-box;height:calc(100% - 7px);margin-top:7px;overflow:hidden;flex-direction:column;justify-content:center;gap:5px;text-align:center;font-size:12px;line-height:1.3;${msg}}
+@container (min-height:80px){#od.yk #ykxi{display:flex}}
+#od.yk #ykxi p{display:flex;justify-content:center;gap:16px;margin:0;color:#bfe3ff}
+#od.yk #ykxi b{margin-left:4px;color:#ffe27a;font-size:15px}
+#od.yk #ykxi h4{margin:0;font-size:11px;color:#ffd66b}
+#od.yk #ykxi div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+#od.yk #ykxi i{font-style:normal;font-weight:700;padding:1px 8px;border-radius:999px;border:1.5px solid var(--c,#ffd23a);color:var(--c,#ffd23a)}
+#od.yk #ykxi em{font-style:normal;color:#9cc7e8}
 `;document.head.appendChild(s)})(window.BTUI);
