@@ -4280,7 +4280,8 @@ const ykNm=()=>{const c=chr();return S.name||(c?c.n:'あなたのモンスター
 // 分かれ道の絵: 通れる入口で選ぶ(左右とも=fork、左が通れない=forkL、右が通れない=forkR)
 ykFkKey=e=>{const p=e.p||['l','m','r'];return p.includes('l')&&p.includes('r')?'fork':p.includes('l')?'forkR':'forkL'},
 ykFl=()=>(YKN[YK.d]||[])[(DG.fl-1)%DFL.area]||DPAL[dfp().pal].n;
-function ykMsg(t){if(!YK)return;YK.mt=performance.now();YK.wm=0;$('ykm').textContent=t}
+function ykMsg(t){if(!YK)return;YK.mt=performance.now();YK.wm=0;const e=$('ykm');e.textContent=t.replace(/^(?:強)?ボスを倒した! 攻略ボーナス獲得(?:・)?/,'ボス撃破! ').replace(/^(第\d+階層へ)。[\s\S]*/,'$1');
+e.classList.add('on');clearTimeout(ykMsg.t);ykMsg.t=setTimeout(()=>e.classList.remove('on'),2600)}
 // 暗転した画面に「階層名 階-区画」を出してから明るくする
 function ykTitle(){const f=$('ykf');f.querySelector('b').textContent=ykFl()+' '+((DG.fl-1)%DFL.area+1)+'-'+ykSec();f.style.transition='none';f.className='ykf tt';f.style.opacity=1;YK.blk=0;clearTimeout(ykTitle.t);
 ykTitle.t=setTimeout(()=>{f.style.transition='opacity '+YKW.tf+'ms';f.style.opacity=0;setTimeout(()=>f.classList.remove('tt'),YKW.tf)},YKW.tt)}
@@ -4326,6 +4327,7 @@ set($('ykhg'),DG.inc.hp?'+'+DG.inc.hp:'');set($('ykmg'),DG.inc.mp?'+'+DG.inc.mp:
 set($('ykab'),EV5.map(k=>`<span style="--c:${COL[k]}"><small>${SNM[k]}</small><b>${S.st[k]}</b>${DG.inc[k]?`<em>+${DG.inc[k]}</em>`:''}</span>`).join(''));
 set($('ykxi'),`<p>${n?`<span>分かれ道まで<b>${to(n.at)}歩</b></span>`:''}<span>${DG.fl%DGCK?'階段':'守護者'}まで<b>${to(L)}歩</b></span></p>${got?`<div>${got}</div>`:''}`);
 // ひと休みなどの説明の窓は、ゲージに重ならないように背景の上に出す
+const m=$('ykm');if(m.offsetParent){const t=Math.round($('dsc').getBoundingClientRect().top+48-m.offsetParent.getBoundingClientRect().top-m.offsetParent.clientTop)+'px';if(m.style.top!==t)m.style.top=t}
 const g=$('dgn'),c=$('dch');if(!g.hidden&&!c.hidden){const t=Math.round($('dsc').getBoundingClientRect().top+48-c.getBoundingClientRect().top-c.clientTop)+'px';if(g.style.top!==t)g.style.top=t}}
 // 1こま描く(dview から。横スクロールのエリアでなければ false)
 function ykFrame(T,V){const od=$('od'),P=DPAL[dfp().pal],Y0=DG.para?null:ykGet(P.d),on=Y0!==null,Y=Y0?ykFloorY(Y0,P.d):Y0;od.classList.toggle('yk',on);if(!on){YK=null;return false}od.classList.remove('para');
@@ -4336,7 +4338,7 @@ const tg=!DG.pause&&DG.sk!=null&&DG.sk<DSA()&&DG.s1>DG.s0?DG.s1:DG.pg;if(YK.vp>t
 const v0=YK.vp;YK.vp=Math.min(Math.max(tg,YK.vp),YK.vp+DSTEP.pg/(DSA()*.05)*dt);const wk=YK.vp>v0+1e-6&&!DG.bs;
 if(!DG.bs&&YK.fl!=DG.fl){YK.fl=DG.fl;YK.cl=null;YK.bw=null;YK.bc=0;ykTitle()}
 if(DG.bs&&YK.blk&&!YK.bc){YK.blk=0;YK.cl=null;const f=$('ykf');f.style.transition='opacity '+YKW.tf+'ms';f.style.opacity=0}
-if(wk&&!YK.wm&&performance.now()-YK.mt>1800&&!DCQ){$('ykm').textContent=ykNm()+'は 歩いている…';YK.wm=1}
+if(wk&&!YK.wm&&performance.now()-YK.mt>2600&&!DCQ){$('ykm').classList.remove('on');$('ykm').textContent=ykNm()+'は 歩いている…';YK.wm=1}
 ykUI();
 const a=$('dsc'),c=$('ykc'),AW=a.clientWidth,H=YKW.H,R=Math.min(2,devicePixelRatio||1),CW=Math.round(AW*R),CH=Math.round(H*R),hc=YKW.hx+YKW.hw/2,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(c.width!=CW||c.height!=CH){c.width=CW;c.height=CH}const x=c.getContext('2d'),he=$('ykh');
