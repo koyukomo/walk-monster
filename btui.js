@@ -50,12 +50,21 @@ const msg=bd(U.msg,44,'14px'),navy=bd(U.navy,'40 56','16px 22px'),gold=bd(U.gold
 #od.yk .ykb{display:flex;flex-direction:column}
 #od.yk .ykb>*{flex-shrink:0}
 #od.yk .ykx{flex:1 1 0;min-height:0;container-type:size}
-#od.yk #ykxi{display:none;box-sizing:border-box;height:calc(100% - 7px);margin-top:7px;overflow:hidden;flex-direction:column;justify-content:center;gap:5px;text-align:center;font-size:12px;line-height:1.3;${msg}}
-@container (min-height:80px){#od.yk #ykxi{display:flex}}
-#od.yk #ykxi p{display:flex;justify-content:center;gap:16px;margin:0;color:#bfe3ff}
-#od.yk #ykxi b{margin-left:4px;color:#ffe27a;font-size:15px}
-#od.yk #ykxi h4{margin:0;font-size:11px;color:#ffd66b}
+#od.yk #ykxi{display:none;box-sizing:border-box;height:calc(100% - 6px);margin-top:6px;overflow:hidden;flex-direction:column;justify-content:center;gap:4px;text-align:center;font-size:11px;line-height:1.2;${msg};border-image-width:9px;border-width:1px}
+@container (min-height:30px){#od.yk #ykxi{display:flex}}
+#od.yk #ykxi p{display:flex;justify-content:center;gap:14px;margin:0;color:#bfe3ff}
+#od.yk #ykxi b{margin-left:3px;color:#ffe27a;font-size:14px}
 #od.yk #ykxi div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
-#od.yk #ykxi i{font-style:normal;font-weight:700;padding:1px 8px;border-radius:999px;border:1.5px solid var(--c,#ffd23a);color:var(--c,#ffd23a)}
-#od.yk #ykxi em{font-style:normal;color:#9cc7e8}
+#od.yk #ykxi i{font-style:normal;font-weight:700;padding:0 8px;border-radius:999px;border:1.5px solid var(--c,#ffd23a);color:var(--c,#ffd23a)}
+@container (max-height:55px){#od.yk #ykxi div{display:none}}
+#od.yk .ykab{display:none}
+@media (min-height:700px){#od.yk .ykcd{height:auto;flex-wrap:wrap;row-gap:3px}
+#od.yk .ykab{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:100%;padding:0 2px 1px}}
+#od.yk .ykab span{display:flex;flex-direction:column;align-items:center;line-height:1.15;border-radius:6px;background:#06132acc;box-shadow:inset 0 0 0 1px #ffffff1f;padding:2px 0}
+#od.yk .ykab small{font-size:9px;font-weight:700;color:var(--c)}
+#od.yk .ykab b{font-size:12px;color:#fff}
+#od.yk .ykab em{font-style:normal;font-size:9px;font-weight:700;color:#5be07a;margin-left:2px}
+#od.yk .ykab span{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:2px}
+#od.yk .ykab small{width:100%;text-align:center}
+#od.yk .dch #dgn{position:absolute;left:0;right:0;margin:0;background:rgba(8,16,42,.94)}
 `;document.head.appendChild(s)})(window.BTUI);
