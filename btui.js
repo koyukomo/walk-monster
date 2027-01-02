@@ -71,13 +71,14 @@ const msg=bd(U.msg,44,'14px'),navy=bd(U.navy,'40 56','16px 22px'),gold=bd(U.gold
 #od.yk .ykm:empty{display:none}
 #od.yk .ykbt:not([hidden]){margin-top:auto;padding-top:6px;height:auto;min-height:58px;justify-content:flex-end}
 #od.yk .ykits{flex:none;margin-top:auto;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-#od.yk .ykits .ykit{color:#fff;padding:0;font-family:inherit;-webkit-tap-highlight-color:transparent;position:relative;flex:1 0 50px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;${msg};border-image-width:9px;border-width:1px}
+#od.yk .ykits .ykit{color:#fff;padding:0;font-family:inherit;-webkit-tap-highlight-color:transparent;position:relative;flex:1 0 46px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;${msg};border-image-width:9px;border-width:1px}
 #od.yk .ykit i,#od.yk .ykit img,#od.yk .ykit canvas{width:26px;height:26px;image-rendering:pixelated}
 #od.yk .ykit small{font-size:9px;font-weight:700;color:#8dffb0;white-space:nowrap}
 #od.yk .ykit.mp small{color:#8fd4ff}
 #od.yk .ykit.ws small{color:#ffe27a}
 #od.yk .ykit b{position:absolute;right:1px;top:0;min-width:15px;font-size:11px;line-height:15px;border-radius:8px;background:#c9861a;box-shadow:0 0 0 1px #ffe6a0;text-align:center}
 #od.yk .ykit.no{opacity:.4;filter:grayscale(1)}
+@media (max-height:699px){#od.yk .ykit.no{display:none}#od.yk .ykits .ykit{flex:0 0 52px}#od.yk .ykbt:not([hidden]){padding-top:0;min-height:56px;margin-top:4px}#od.yk .ykt{height:calc(119px + env(safe-area-inset-top,0px))}}
 @media (min-height:700px){#od.yk .ykbt:not([hidden]):not(.ykfk){flex-wrap:wrap;row-gap:10px;justify-content:center;column-gap:28px}}
 #od.yk button.prs{animation:ykprs .45s ease-out}
 @keyframes ykprs{0%{transform:scale(1)}20%{transform:scale(.84);filter:brightness(1.6) drop-shadow(0 0 10px #ffd66b)}55%{transform:scale(1.1);filter:brightness(1.25) drop-shadow(0 0 6px #ffd66b)}100%{transform:scale(1)}}
@@ -97,15 +98,16 @@ const msg=bd(U.msg,44,'14px'),navy=bd(U.navy,'40 56','16px 22px'),gold=bd(U.gold
 #od.yk .ykbt>.ykgo::after,#od.yk .ykbt>.ykmo::before{display:none}
 #od.yk .ykbt>.ykgo svg,#od.yk .ykbt>.ykmo svg,#od.yk .ykbt>.ykbk svg{width:19px;height:19px;margin:0;flex:none;filter:drop-shadow(0 1px 1px #000c)}
 #od.yk .ykbt>.ykbk small{position:static;font:inherit;color:inherit}
-@media (max-height:699px){#od.yk .dsc{height:334px}#od.yk .ykbt:not([hidden]):not(.ykfk){row-gap:4px}#od.yk .ykits .ykit{height:48px}#od.yk .ykbt>.ykmo,#od.yk .ykbt>.ykgo,#od.yk .ykbt>.ykbk{height:46px}}
+#od.yk .ykbt>.ykgo svg,#od.yk .ykbt>.ykgo svg *{fill:#fff;color:#fff}
+@media (max-height:699px){#od.yk#od>.dsc{height:336px}#od.yk .ykbt:not([hidden]):not(.ykfk){row-gap:4px}#od.yk .ykits .ykit{height:48px}#od.yk .ykbt>.ykmo,#od.yk .ykbt>.ykgo,#od.yk .ykbt>.ykbk{height:46px}}
 #od.yk .ykbt:not([hidden]):not(.ykfk){margin-top:8px}
 #od.yk .ykfk:not([hidden]){margin-top:8px;padding-top:0;height:52px;min-height:52px}
 /* 選択の窓は下の3ボタンの高さに収めて、アイテムを隠さない */
-#od.yk .dch{padding:0;border:0;border-image:none;border-radius:0;background:#0a1730;box-shadow:0 0 0 2px #0a1730}
-#od.yk .dch .dcb{gap:8px}
-#od.yk .dch .dcb button{height:52px;min-height:0;padding:0 2px;font-size:14px;line-height:1.2;border-image-width:12px 16px}
-#od.yk .dch .dcb button small{display:block;font-size:9.5px;margin-top:1px;white-space:nowrap}
-@media (max-height:699px){#od.yk .ykbt:not([hidden]):not(.ykfk){margin-top:4px}#od.yk .ykfk:not([hidden]){margin-top:4px;height:46px;min-height:46px}#od.yk .dch .dcb button{height:46px}}
+#od.yk#od .dch{padding:0;border:0;border-image:none;border-radius:0;background:#0a1730;box-shadow:0 0 0 2px #0a1730}
+#od.yk#od .dch .dcb{gap:8px}
+#od.yk#od .dch .dcb button{height:52px;min-height:0;padding:0 2px;font-size:14px;line-height:1.2;border-image-width:12px 16px}
+#od.yk#od .dch .dcb button small{display:block;font-size:9.5px;margin-top:1px;white-space:nowrap}
+@media (max-height:699px){#od.yk .ykbt:not([hidden]):not(.ykfk){margin-top:4px}#od.yk .ykfk:not([hidden]){margin-top:4px;height:46px;min-height:46px}#od.yk#od .dch .dcb button{height:46px}}
 /* 受付と歩数切れのボタン: 歩く画面と同じ金の縁 */
 #ov :is(#otr,#odn,#osh,#ogy,#oxc,#ocl) .big,#od.yk #dps.big{${navy};color:#ffeab0;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;text-align:center;line-height:1.3;text-shadow:0 2px 2px #000d;min-height:50px;border-image-width:13px 18px}
 #ov :is(#otr,#odn,#osh,#ogy,#oxc,#ocl) .big small,#od.yk #dps.big small{color:#cfe0ff;opacity:1;font-weight:700;text-shadow:0 1px 2px #000}
